@@ -2,7 +2,7 @@
 marp: true
 title: Criptografía - Postcuántica
 author: Juan Vera
-keywords: criptografía,cuántica,postcuántica
+keywords: criptografía,cuántica,postcuántica,PQC
 paginate: true
 footer: 
 headingDivider: 2
@@ -15,7 +15,7 @@ theme: marp-viu
     the YAML header: section: | */
 </style>
 
-# Criptografía Post-cuántica
+# Criptografía Post-cuántica PQC
 <!-- _class: first-slide -->
 
 Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
@@ -70,20 +70,50 @@ Factorizar este número con un computador actual lleva miles de años
 691387683147693147683148761364706946013746013681141213083928139
 ```
 
-Pero... ¿y si existiesen otro tipo de computadoras que lo factorizasen en horas?
+Pero... ¿y si alguien encuentra un algoritmo más rápido? ¿cuál es el algoritmo más rápido posible con las computadoras actuales? ¿y si existiesen otro tipo de computadoras?
 
 <!--
 Una clave pública RSA tiene entre el doble y el cuadruple de esta longitud
 -->
 
+---
+
+Amenazas contra la criptografía de clave pública actual:
+
+- Asume que P!=NP, y que puede protegerse a la mejora de la técnica aumentando el número de bits
+- ¿Y si alguien encuentra un algoritmo para factorizar lo suficientemente rápido aunque no sea general?
+- Nuevas computadoras que no se ven afectadas por los límites actuales: computación cuántica
+
+## noviembre-diciembre de 2026: ha pasado algo... que aún es secreto
+<!-- _class: with-warning smaller-font -->
+
+- El 16 de noviembre, Anthropic presentó un algoritmo cuántico que resuelve problemas de lattices, en los que se basa parte de la PQC. De todas formas el coste estimado es"galáctico": cirg.org/statements/1/
+- Algunos rumores apuntan a la solución del problema N=NP
+    - https://www.newscientist.com/article/2600542-two-ai-companies-reveal-earth-shattering-solutions-to-major-maths-problem/
+    - https://x.com/DanHollick/status/2126247678971437136 )
+- Algunos rumores apuntan a mejoras en la solución (es decir, obtener la clave privada a partir de la pública) del problema RSA-2048 o del problema P-256 (curvas elípticas): https://www.reddit.com/r/PromptEngineering/comments/1ycrhc0/i_asked_gemini_4_neon_to_reverseengineer_the/
+
+No sabemos qué  ha pasado ¿rotura de RSA o de curvas elípticas? ¿Mejora en la computación cuántica?, aún (diciembre 2026) es un secreto dentro de EEUU
+
+---
+<!-- _class: with-warning smaller-font -->
+
+CISA: "The latest generation of SI models—so-called “frontier” models—developed by U.S. companies has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics. These problem-solving capabilities have real implications for the digital security systems—often referred to as “cryptographic” systems—that secure our communications systems and other digital infrastructure."" [REF](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
+
+NIST: "First, **organizations should aggressively accelerate their planned transition to post quantum cryptography (PQC)**, emphasizing and prioritizing high-risk and critical applications and systems." [REF](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)
+
+Empresas IA: "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible" [REF](https://openai.com/index/joint-statement-post-quantum-cryptography/)
+
+El consejo es migrar inmediatamante a Criptografía Post-cuántica
+
 ## Hoy hablamos de...
 <!-- _class: cool-list toc -->
 
-1. [Computación Cuántica](#6)
-1. [Criptografía Post-cuántica](#27)
-1. [Ejemplo: ML-KEM](#37)
-1. [Migración a criptografía post-cuántica](#43)
-1. [Resumen y referencias](#52)
+1. [Computación Cuántica](#9)
+1. [Criptografía Post-cuántica](#30)
+1. [Ejemplo: ML-KEM](#40)
+1. [Migración a criptografía post-cuántica](#46)
+1. [Resumen y referencias](#56)
 
 # Computación Cuántica
 <!-- _class: lead -->
@@ -290,17 +320,17 @@ El vídeo contiene detalles físicos y matemáticos de cómo funciona en algorit
 
 - Solo mejora algunos problemas, otros los calculará tan rápido como la tradicional
 - Es muy cara
-- Hacer un qbit no es difícil, lo difícil es tener **muchos** sin errores:
-  - Ruido: un qbit es muy sensible al entorno y puede perder sus propiedades cuánticas (decoherencia)
-  - El ruido aumenta con el número de qbits: muchos qbits hacen el sistema inestable
-  - Soluciones: [usar tecnologías que permita qbits robustos](https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/), o [usar más qbits sencillos pero redundantes que se corrijan entre sí](https://1qbit.com/blog/quantum-computing/building-better-qubits/).
+- Hacer un qubit no es difícil, lo difícil es tener **muchos** sin errores:
+  - Ruido: un qubit es muy sensible al entorno y puede perder sus propiedades cuánticas (decoherencia)
+  - El ruido aumenta con el número de qubits: muchos qubits hacen el sistema inestable
+  - Soluciones: [usar tecnologías que permita qubits robustos](https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/), o [usar más qubits sencillos pero redundantes que se corrijan entre sí](https://1qbit.com/blog/quantum-computing/building-better-qubits/).
 - Necesitan temperaturas cercanas al cero absoluto
 - Lo más importante: no se ha demostrado que haya supremacía / ventaja cuántica
 
 > [What Are The Remaining Challenges of Quantum Computing?](https://thequantuminsider.com/2023/03/24/quantum-computing-challenges/) Matt Swayne.  March 24, 2023	
 
 <!--
-¿Cuántos qbits necsitamos? Se estima (2025) que se necesitan un millón de qbits para romper RSA en una semana: https://thequantuminsider.com/2025/05/24/google-researcher-lowers-quantum-bar-to-crack-rsa-encryption/
+¿Cuántos qubits necsitamos? Se estima (2025) que se necesitan un millón de qubits para romper RSA en una semana: https://thequantuminsider.com/2025/05/24/google-researcher-lowers-quantum-bar-to-crack-rsa-encryption/
 -->
 
 ## Supremacía/ventaja cuántica
@@ -327,7 +357,7 @@ El consenso en la comunidad científica es que sí, que acabará teniendo ventaj
 - En 2001, el número 15
 - En 2012, el número 143
 - En 2016, el número 200.099
-- En 2019, el número 1.099.551.473.989... pero usando computación tradicional para simplificar el problema a un tamaño manejable por los computadores cuánticos (3 qbits), y un número "con truco"
+- En 2019, el número 1.099.551.473.989... pero usando computación tradicional para simplificar el problema a un tamaño manejable por los computadores cuánticos (3 qubits), y un número "con truco"
 - En 2024, el número 8.219.999... sin apoyarse en computación tradicional
 
 Hay interés y dinero en demostrar la supremacía cuántica, toma cualquier noticia con precaución
@@ -350,7 +380,7 @@ Fíjate:
 
 - son anuncios y estimaciones, no demostraciones
 - seguramente estos números estarán obsoletos cuando leas esto
-- Durante 2025, todos los fabricantes redujeron las expectativas. Por ejemplo, en 2022, IBM planeaba alcanzar 4000 qbits para 2025. Ahora (2025), IBM planea alcanzar 1000 qbits en 2027.
+- Durante 2025, todos los fabricantes redujeron las expectativas. Por ejemplo, en 2022, IBM planeaba alcanzar 4000 qubits para 2025. Ahora (2025), IBM planea alcanzar 1000 qubits en 2027.
 
 -->
 
@@ -358,7 +388,7 @@ Fíjate:
 <!-- _class: with-success -->
 
 
-Se estima (2025) que se necesitan [un millón de qbits para romper RSA en una semana](https://thequantuminsider.com/2025/05/24/google-researcher-lowers-quantum-bar-to-crack-rsa-encryption/)
+Se estima (2025) que se necesitan [un millón de qubits para romper RSA en una semana](https://thequantuminsider.com/2025/05/24/google-researcher-lowers-quantum-bar-to-crack-rsa-encryption/)
 
 
 Dos referencias recientes, "una de cal y otra de arena":
@@ -371,7 +401,7 @@ Nota: "podría", "se estima"... en realidad no hay consenso
 Es probable que se alcance la supremacía cuántica en un futuro cercano
 
 
-# Criptografía Post-cuántica
+# Criptografía Post-cuántica (PQC)
 <!-- _class: lead -->
 
 ## Efectos de la computación cuántica en criptografía clásica
@@ -398,7 +428,7 @@ Recuerda:
 Aunque la criptografía simétrica resistirá, necesitamos sustituir la criptografía asimétrica
 -->
 
-## Criptografía post-cuántica
+## Criptografía post-cuántica (PQC)
 
 <style scoped>
 p:first-of-type {
@@ -735,6 +765,14 @@ AWS, Signal y otros ya permiten conectarse a sus servidores usando criptografía
 - [Chrome soporta ML-KEM desde la versión 131](https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html) (noviembre 2024)
 - [Se estima que el 70% del tráfico mundial de Internet](https://radar.cloudflare.com/post-quantum) (Cloudflare, 2026) ya usa criptografía post-cuántica
 
+## Cualquiera puede migrar a PQC
+
+Ejemplo de mi NAS privado
+
+![center w:20em](images/quantum/nas.png)
+
+Recuerda: la PQC es la criptografía que usarán las computadoras actuales para defenderse de las cuánticas, ya existe, y puedes migrar a ella ya mismo
+
 # Resumen y referencias
 <!-- _class: lead -->
 
@@ -755,6 +793,7 @@ AWS, Signal y otros ya permiten conectarse a sus servidores usando criptografía
 
 Criptografía post-cuántica:
 
+- [Curso de computación cuántica en la UNAM](https://www.youtube.com/watch?v=KKwjeJzKezw) y [parte 2](https://www.youtube.com/watch?v=Ik4NnZ6NLOk)
 - "Computación Cuántica: Cómo afectará a la Criptografía actual y cómo podemos adaptarnos", TFM de Alicia Marybel Díaz Zea en la VIU, 2022-2023
 - [Recomendaciones para una transición postcuántica segura](https://www.ccn.cni.es/index.php/es/docman/documentos-publicos/boletines-pytec/495-ccn-tec-009-recomendaciones-transicion-postcuantica-segura/file). CCN-TEC 009. Diciembre 2022
 - [How Quantum Computers Break Encryption | Shor's Algorithm Explained ](https://www.youtube.com/watch?v=lvTqbM5Dq4Q)
