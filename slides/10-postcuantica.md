@@ -742,7 +742,7 @@ En la figura, esquema híbrido de generación de clave: la clave es una combinac
 
 ![center w:40em](images/quantum/migracion.png)
 
-No sabemos cuándo llegará la computación cuántica, pero **ya podemos usar** criptografía post-cuántica
+No sabemos cuándo llegará la computación cuántica, pero **ya podemos usar** criptografía post-cuántica. También podemos usarla para defendernos de la nueva amenaza: los criptoanálisis apoyados por la inteligencia artificial
 
 
 <!--
@@ -766,6 +766,7 @@ AWS, Signal y otros ya permiten conectarse a sus servidores usando criptografía
 - [Se estima que el 70% del tráfico mundial de Internet](https://radar.cloudflare.com/post-quantum) (Cloudflare, 2026) ya usa criptografía post-cuántica
 
 ## Cualquiera puede migrar a PQC
+<!-- _class: with-info -->
 
 Ejemplo de mi NAS privado
 
@@ -793,7 +794,6 @@ Recuerda: la PQC es la criptografía que usarán las computadoras actuales para 
 
 Criptografía post-cuántica:
 
-- [Curso de computación cuántica en la UNAM](https://www.youtube.com/watch?v=KKwjeJzKezw) y [parte 2](https://www.youtube.com/watch?v=Ik4NnZ6NLOk)
 - "Computación Cuántica: Cómo afectará a la Criptografía actual y cómo podemos adaptarnos", TFM de Alicia Marybel Díaz Zea en la VIU, 2022-2023
 - [Recomendaciones para una transición postcuántica segura](https://www.ccn.cni.es/index.php/es/docman/documentos-publicos/boletines-pytec/495-ccn-tec-009-recomendaciones-transicion-postcuantica-segura/file). CCN-TEC 009. Diciembre 2022
 - [How Quantum Computers Break Encryption | Shor's Algorithm Explained ](https://www.youtube.com/watch?v=lvTqbM5Dq4Q)
@@ -807,6 +807,7 @@ Criptografía post-cuántica:
 
 Generales sobre computación cuántica:
 
+- [Curso de computación cuántica en la UNAM](https://www.youtube.com/watch?v=KKwjeJzKezw) y [parte 2](https://www.youtube.com/watch?v=Ik4NnZ6NLOk)
 - [Quantum Computing explained](https://www.nist.gov/quantum-information-science/quantum-computing-explained) NIST, 2025
 - [What is a Qubit? - A Beginner's Guide to Quantum Computing](https://www.youtube.com/watch?v=90za6mazNps)
 - [Quantum computing for the determined](https://www.youtube.com/playlist?list=PL1826E60FD05B44E4)
