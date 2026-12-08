@@ -17,7 +17,7 @@ theme: marp-viu
 	/* section footer { display: none; } */
 </style>
 
-# Anonimato y DeepWeb
+# Anonimato y Dark Web
 <!-- _class: first-slide -->
 
 Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
@@ -49,9 +49,9 @@ En este tema veremos cómo usar la criptografía para ofrecer el servicio de ano
 
 ![center](images/anom/top-tips-to-combat-voip-eavesdropping.jpg)
 
-El protocolo [TLS](A2-protocolos.html) asegura que nadie que escuche pasivamente una comunicación (*confidencialidad*). También evita ataques activos man-in-the-middle (*integridad*, *autenticación*)
+El protocolo [TLS](A2-protocolos.html) asegura que nadie que escuche pasivamente una comunicación pueda leerla (*confidencialidad*). También evita ataques activos man-in-the-middle (*integridad*, *autenticación*)
 
-**TLS no evita que se sepa quién habla con quién**: el cifrado se aplica en la capa de aplicación, no estamos cifrando los paquetes de red que incluyen IP origen e IP destino
+**TLS no evita que se sepa quién habla con quién**: el cifrado se aplica por encima de la capa de transporte, no estamos cifrando las cabeceras de los paquetes de red que incluyen IP origen e IP destino. Además, el nombre del servidor (SNI) viaja en claro, salvo que se use [ECH](https://blog.cloudflare.com/encrypted-client-hello/)
 
 **Anonimato**: impide que un tercero sepa quién está hablando con quién
 
@@ -99,12 +99,12 @@ Gran parte de la *cloud* pertenece a Amazon (AWS), o a Microsoft (Azure), o a Go
 - Tu ISP lo sabe
 - Tu servidor de DNS lo sabe
 - Tu gobierno, en el punto neutro, sabe todo lo que tenga que salir de tu ISP
-- Google, en el cable submarino, sabe todo lo que salga del país
-- El gobierno de destino, en su puntro neutro, sabe quién se está conectando
+- Quien intervenga el cable submarino (servicios de inteligencia, [como reveló Snowden](https://en.wikipedia.org/wiki/Tempora)) puede ver todo lo que salga del país
+- El gobierno de destino, en su punto neutro, sabe quién se está conectando
 - Amazon, propietaria de la cloud en el servidor destino sabe quién se conecta
 - El servidor destino sabe quién se conecta y qué se está diciendo
 
-Todos estos actores tienen la posibilidad de saber con quién te conectas, pero... ¿lo están haciendo realmente? [Great Chinese Firewall](https://en.wikipedia.org/wiki/Great_Firewall), [ECHELON](https://en.wikipedia.org/wiki/ECHELON), [Data Retention Directive](https://en.wikipedia.org/wiki/Data_Retention_Directive)...
+Todos estos actores tienen la posibilidad de saber con quién te conectas, pero... ¿lo están haciendo realmente? [Great Chinese Firewall](https://en.wikipedia.org/wiki/Great_Firewall), [ECHELON](https://en.wikipedia.org/wiki/ECHELON), [Data Retention Directive](https://en.wikipedia.org/wiki/Data_Retention_Directive) (anulada por el TJUE en 2014)...
 
 > https://euobserver.com/opinion/146376
 > https://www.eff.org/nsa-spying
@@ -134,9 +134,9 @@ En contra del anonimato:
 > https://www.pewresearch.org/internet/2017/03/29/the-future-of-free-speech-trolls-anonymity-and-fake-news-online/
 
 <!--
-No es el objetivo de este curso no es evangelizar sobre la conveniencia del anonimato en Internet. Ahí tienes algunos argumentos a favor y en contra y enlaces con discusiones y propuestas
+El objetivo de este curso no es evangelizar sobre la conveniencia del anonimato en Internet. Ahí tienes algunos argumentos a favor y en contra y enlaces con discusiones y propuestas
 
-Vamos de describir unas tecnologías que pueden usarse para objetivos terriblemente perversos pero también para proteger la libertad de las personas y para saber cómo trabajan los ciberdelincuentes. El uso que les des es responsabilidad tuya
+Vamos a describir unas tecnologías que pueden usarse para objetivos terriblemente perversos pero también para proteger la libertad de las personas y para saber cómo trabajan los ciberdelincuentes. El uso que les des es responsabilidad tuya
 -->
 
 ## Pero yo uso el modo incógnito del navegador...
@@ -147,11 +147,11 @@ Vamos de describir unas tecnologías que pueden usarse para objetivos terribleme
 
 ![bg left:40% width:100%](images/anom/incognito-mode2.png)
 
-En agosto de 2024, Google acuerda en una corte de EEUU que:
+En abril de 2024, Google acuerda ante un tribunal de EEUU que:
 
 - Informará a sus usuarios de que guarda datos de navegación también en el modo incógnito
 - Borrará los datos de navegación obtenidos hasta ahora
-- Bloqueará sus cookies incluso en el modo incógnito
+- Bloqueará las cookies de terceros en el modo incógnito durante 5 años
 - Nada de esto afecta fuera de EEUU, o a otros navegadores
 
 > [Google Agrees to Delete Data Collected from Users Browsing in Incognito Mode Following Settlement](https://www.bitdefender.com/blog/hotforsecurity/google-agrees-to-delete-data-collected-from-users-browsing-in-incognito-mode-following-settlement/?srsltid=AfmBOopIFUlXXpxRpugi4LRgQBi9sb738R7n5tVMXjfIl5gj-rI993CQ%2F%2F)
@@ -170,7 +170,7 @@ En agosto de 2024, Google acuerda en una corte de EEUU que:
 - No legítimo: no quiero que X sepa que soy yo quien le acosa
 
 <!--
-Hay mucha razones para querer anonimato en internet
+Hay muchas razones para querer anonimato en internet
 
 Un investigador de ciberseguridad usará constantemente redes anónimas para que los atacantes no sepan quién los está investigando
 -->
@@ -178,26 +178,28 @@ Un investigador de ciberseguridad usará constantemente redes anónimas para que
 ## Solución 1: servidores anónimos y adversarios
 <!-- _class: with-success -->
 
-[ProtonMail](https://protonmail.com/) es un servicio de correo anónimo: nunca le dirá a las autoridades quién envió un correo. **PERO** alguien controlando las comunicaciones sabe quién estaba conectado a ProtonMail a la hora de envío de un correo.
+[ProtonMail](https://proton.me/mail) es un servicio de correo cifrado y centrado en la privacidad, pero no anónimo: está sometido a la ley suiza. **ADEMÁS** alguien controlando las comunicaciones sabe quién estaba conectado a ProtonMail a la hora de envío de un correo.
 
-- ¿El adversario es tu pareja? Es suficiente el modo seguro del navegador
-- ¿Es tu empresa? La empresa tendrá acceso al firewall y sabe que te has conectado a Protonmail
-- ¿Es un gobierno? ProtonMail no enviará registros a ningún juez
+- ¿El adversario es tu pareja? Es suficiente el modo incógnito del navegador
+- ¿Es tu empresa? La empresa tendrá acceso al firewall y sabe que te has conectado a ProtonMail
+- ¿Es un gobierno? ProtonMail entregará los datos que tenga si se lo ordena un juez suizo, [como ya ha pasado](https://techcrunch.com/2021/09/06/protonmail-logged-ip-address-of-french-activist-after-order-by-swiss-authorities/)
 
-ProtonMail puede ser perfectamente válido para tus seguridad: es necesario "identificar a tú adversario" para decidir el mejor método de protección.
+ProtonMail puede ser perfectamente válido para tu seguridad: es necesario "identificar a tu adversario" para decidir el mejor método de protección.
 
 
 <!--
 Ojo: decidir la potencia que tiene tu adversario sirve para todos los sistemas de seguridad que hemos visto.
+
+Casos reales: en 2021 ProtonMail entregó a las autoridades suizas (a petición de Francia) la IP de un activista climático francés. En 2024 entregó a la policía española, a través de Suiza, el correo de recuperación de un activista catalán, lo que permitió identificarlo. ProtonMail no puede leer el contenido de los correos cifrados, pero sí tiene metadatos
 -->
 
 ## Solución 2: CROWDS y k-anonimato
 <!-- _class: with-success -->
 
 
-1. Organízate con amigos para crear una red de $k=6$ personas (tú y 5 más). $p=\frac{k-1}{k}=\frac{5}{6}$
-1. Si quieres descargar algo, con probabilidad $p$ le pides el favor a un amigo, y con probabilidad $1-p$ lo haces tú.
-1. El amigo hace lo mismo: con probabilidad $p$ le pasa el favor a otro (¡puedes ser tú!), y con probabilidad $1-p$ lo hace él.
+1. Organízate con amigos para crear una red de $k=6$ personas (tú y 5 más). Acordad una probabilidad de reenvío $p>\frac{1}{2}$, por ejemplo $p=\frac{3}{4}$
+1. Si quieres descargar algo, **siempre** le pasas la petición a un miembro al azar (¡puedes ser tú mismo!)
+1. Quien la recibe, con probabilidad $p$ le pasa el favor a otro miembro al azar, y con probabilidad $1-p$ hace él la petición.
 1. Así hasta que alguien hace la petición.
 
 El servidor no sabe quién de las $k$ personas ha hecho la petición: **k-anonimato**.
@@ -209,9 +211,11 @@ El servidor no sabe quién de las $k$ personas ha hecho la petición: **k-anonim
 <!--
 OJO: esto funciona si confiamos en todos los amigos. Ellos colaborarán porque les conviene, pero hay que estar seguros de que ninguno de ellos es realmente "un topo". En este caso, el k-anonimato se reduce
 
-CROWDS fue un sistema teórico, nunca se ha implementado como tal. Pero esta idea de k-anonimato se aprovecha en muchos otros sistemas. Además, el sistema de CROWDS es óptimo: no se puede tener más anonimato que el ofrecido por CROWDS.
+Fíjate: el primer paso es siempre un reenvío. Si quien inicia la petición pudiese hacerla directamente, el servidor recibiría muchas peticiones directas de él y podría identificarlo
 
-Problema principal de CROWDS: no es posible predecir cuánto tiempo tardará un mensaje en salir de la red. ¡Un mensaje puede estar rebotando dentro de CROWDS para siempre!
+CROWDS tuvo una implementación de AT&T, aunque nunca se usó masivamente. Pero esta idea de k-anonimato se aprovecha en muchos otros sistemas.
+
+Problema principal de CROWDS: no es posible predecir cuánto tiempo tardará un mensaje en salir de la red. De media, un mensaje da $1/(1-p)$ saltos, pero el número de saltos no está acotado
 -->
 
 ## K-anonimato
@@ -220,14 +224,14 @@ Problema principal de CROWDS: no es posible predecir cuánto tiempo tardará un 
 Paciente|Razón de ingreso|Peso|Ciudad
 --|--|--|--
 Juan Pérez|Cáncer de próstata|120Kg|Madrid
-Juan Rodríguez|Cáncer de próstata|60Kg|Villadangos del Páramgo
+Juan Rodríguez|Cáncer de próstata|60Kg|Villadangos del Páramo
 Fátima Bouazza|Gripe|50Kg|Casablanca
 Karima Pérez|COVID|50Kg|Casablanca
 Isabel Pérez|Cáncer de mama|60Kg|Madrid
 Lucia Rodríguez|Embarazo|50Kg|Madrid
 
-- "El paciente con cáncer": 3 de 5 pacientes. 3-anonimato
-- "Cáncer de próstata": 2 de 5 pacientes: 2-anonimato
+- "El paciente con cáncer": 3 de 6 pacientes. 3-anonimato
+- "Cáncer de próstata": 2 de 6 pacientes: 2-anonimato
 - "Agrupar enfermedades por ciudad": estás completamente identificado si eres de Villadangos
 - "Agrupar enfermedades por país": 2-anonimato
 - "Agrupar enfermedades por peso": estás completamente identificado si pesas 120Kg
@@ -253,7 +257,7 @@ Anonimizar bases de datos no es sencillo
 
 ![center w:25em](images/anom/kanonimato2.png)
 
-- Hay que evitar que se puedan correlar los "atributos clave" y los "sensibles" (nombre con enfermedad)
+- Hay que evitar que se puedan correlacionar los "atributos clave" y los "sensibles" (nombre con enfermedad)
 - Los "casi-identificadores" pueden dar suficiente información para identificar a una persona: hay que agruparlos en "clústeres de k-anonimato"
 
 La anonimización de bases de datos está fuera del área de estudio, pero usamos el mismo concepto: el anonimato no es absoluto, lo que buscamos es ser anónimos en un grupo de "k" personas
@@ -265,7 +269,7 @@ La anonimización de bases de datos está fuera del área de estudio, pero usamo
 
 - Contrata los servicios de alguien que hace las peticiones por ti. Por ejemplo: una VPN
 - La VPN hace las peticiones en nombre de sus $k$ clientes: $k$-anonimato para un observador externo
-- Ningún observador externo puede correlar peticiones que entran en la VPN y las que salen (¡siempre que haya suficientes entradas!)
+- Ningún observador externo puede correlacionar peticiones que entran en la VPN y las que salen (¡siempre que haya suficientes entradas!)
 
 Problema: ¿seguro que la VPN no está logueando qué hacemos?
 
@@ -281,9 +285,9 @@ Problema: ¿seguro que la VPN no está logueando qué hacemos?
 - No se guardan datos de pagos:
     - Prepagos: se paga antes del servicio
     - Sistemas de pago anónimos: bitcoin o incluso moneda real por correo
-    - No guardan logs (aunque esto lo dicen todos...)
+    - No guardan logs (aunque esto lo dicen todos...). En 2023 la [policía sueca registró Mullvad](https://mullvad.net/en/blog/mullvad-vpn-was-subject-to-a-search-warrant-customer-data-not-compromised) y se fue sin datos de usuarios
 
-> https://mullvad.net/en/vpn Es la que se usa en Firefox VPN
+> https://mullvad.net/en/vpn Es la que se usa en Mozilla VPN
 
 <!-- 
 
@@ -294,12 +298,14 @@ Fíjate: los usuarios pueden saber que realmente son anónimos porque cuando env
 -->
 
 ## Solución 4: Mix Networks
+<!-- _class: smaller-font -->
 
 ![center w:18em](https://upload.wikimedia.org/wikipedia/commons/4/4f/Red_de_mezcla.png)
 
 - "Encadenar VPNs entre sí": [Mix Network](https://en.wikipedia.org/wiki/Mix_network)
-- Propuestas por [David Chaum](https://en.m.wikipedia.org/wiki/David_Chaum) en 1981: [Untraceable electronic mail, return addresses, and digital pseudonyms](https://doi.org/10.1145%2F358549.358563), Chaum, David L. Communications of the ACM. (1981)
-- Es lo que se usa en Tor, Freenet, I2P..
+- Propuestas por [David Chaum](https://en.wikipedia.org/wiki/David_Chaum) en 1981: [Untraceable electronic mail, return addresses, and digital pseudonyms](https://doi.org/10.1145%2F358549.358563), Chaum, David L. Communications of the ACM. (1981)
+- Los mixes agrupan, reordenan y retrasan los mensajes para que no se puedan correlacionar entradas y salidas. Ejemplos: Mixminion, Loopix, [Nym](https://nym.com/)
+- Tor e I2P son una variante de baja latencia que no retrasa mensajes: *onion routing*
 
 # Redes mix/onion: Tor
 <!-- _class: lead -->
@@ -352,7 +358,7 @@ Image: https://www.silicon.es/wp-content/uploads/2013/10/Fuente-Shutterstock_Aut
 
 
 <!--
-Deep y dark web a veces se confunden. Esta es una propuesta de definiciones muy utilizada en la literatura para distinguie la web normal que no puedes encontrar en Google, porque es privada, de la web que no puede ser accedida con normalidad.
+Deep y dark web a veces se confunden. Esta es una propuesta de definiciones muy utilizada en la literatura para distinguir la web normal que no puedes encontrar en Google, porque es privada, de la web que no puede ser accedida con normalidad.
 -->
 
 ## Navegación normal
@@ -361,16 +367,16 @@ Deep y dark web a veces se confunden. Esta es una propuesta de definiciones muy 
 - Pero hay muchos actores que saben que estoy hablando con un servidor
 - Y el servidor lo sabe todo
 
-![right:60% bg w:100%](images/anom/tor-https-1-png)
+![right:60% bg w:100%](images/anom/tor-https-1.png)
 
 > https://www.eff.org/pages/tor-and-https
 
 <!--
-Como hemos estado viendo en todas estas sesiones, HTTPS ofrece confidecialidad, autenticidad e integridad: nadie sabe qué noticia estoy leyendo de elpais.com
+Como hemos estado viendo en todas estas sesiones, HTTPS ofrece confidencialidad, autenticidad e integridad: nadie sabe qué noticia estoy leyendo de elpais.com
 
 - Excepto elpais.com, que sabe qué IP tengo y qué leo, y lo puede compartir con cualquiera
 - Mi ISP también sabe que estoy conectándome a elpais.com
-- Y los IXP, servidores de cloud, ISP destino... tienen que saber que yo estoy conectándome con elpais.com para poder enrutar mis mensajes. Auque no sepan qué página descargo, todo ellos saben que alguna página será. Incluso pueden sospechar cuál es midiendo tamaño de la conexión, tiempos de lectura...
+- Y los IXP, servidores de cloud, ISP destino... tienen que saber que yo estoy conectándome con elpais.com para poder enrutar mis mensajes. Aunque no sepan qué página descargo, todos ellos saben que alguna página será. Incluso pueden sospechar cuál es midiendo tamaño de la conexión, tiempos de lectura...
 -->
 
 ## Navegación anónima
@@ -380,12 +386,12 @@ Como hemos estado viendo en todas estas sesiones, HTTPS ofrece confidecialidad, 
 - Los actores saben que alguien está usando Tor
 - Todos saben qué servidor está respondiendo
 
-![right:60% bg w:100%](images/anom/tor-https-3-png)
+![right:60% bg w:100%](images/anom/tor-https-3.png)
 
 > https://www.eff.org/pages/tor-and-https
 
 <!--
-- Si usamos comunicaciones anónimas como Tor, todo el mundo verás que hay alguien en Tor intentando conectarse a algún sitio. Pero ningún actor conoce todos los datos: la IP del cliente y la IP del servidor.
+- Si usamos comunicaciones anónimas como Tor, todo el mundo verá que hay alguien en Tor intentando conectarse a algún sitio. Pero ningún actor conoce todos los datos: la IP del cliente y la IP del servidor.
 - OJO: si utilizamos un usuario y contraseña... elpais.com sabe quiénes somos aunque no sepa en qué IP estamos, y se lo puede contar a cualquiera
 
 Fíjate que en este ejemplo el usuario es anónimo, pero el servidor no: veremos cómo anonimizar al servidor en el siguiente capítulo
@@ -406,7 +412,7 @@ Fíjate que en este ejemplo el usuario es anónimo, pero el servidor no: veremos
 > https://www.wordfence.com/learn/the-tor-network-faq/
 
 <!--
-Este esquema se parece un poco a CROWDS, pero Alice puede controlar la longitud del circuito. Normalmente es 3 ó 4 saltos. Alice cambiará el circuido cada 10 minutos, aproximadamente. O más bien: el servicio de Tor de Alice cambiará el circuito automáticamente, sin que Alice tenga que hacer nada
+Este esquema se parece un poco a CROWDS, pero Alice puede controlar la longitud del circuito. En Tor son 3 saltos (6 para los servicios onion). Alice cambiará el circuito cada 10 minutos, aproximadamente. O más bien: el servicio de Tor de Alice cambiará el circuito automáticamente, sin que Alice tenga que hacer nada
 
 Alice debería buscar relays en países bien diferenciados, y quizá aquellos entre los que no haya "buen intercambio de datos", es decir, entre diferentes "bloques mundiales"
 -->
@@ -423,10 +429,12 @@ Alice debería buscar relays en países bien diferenciados, y quizá aquellos en
     - Nadie más que $2$ puede descifrar $m_2$
 - Alice puede hacer esto varias veces para mejorar su anonimato: Alice envía un mensaje $m_1=E_{pk1}(2|m_2)$ a $1$ para que lo abra y se lo reenvíe a $2$, que lo abrirá y lo reenviará a $3$, que lo abrirá y lo reenviará a Bob.
 
-![bg right:30%](https://upload.wikimedia.org/wikipedia/commons/8/8e/Nina_Rusa._Mu%C3%B1eca_Rusa.JPG)
+![bg right:20%](https://upload.wikimedia.org/wikipedia/commons/8/8e/Nina_Rusa._Mu%C3%B1eca_Rusa.JPG)
 
 <!--
 Una explicación más detallada de la transparencia anterior: el enrutamiento onion es como un ogro, tiene capas. También es como las muñecas rusas, una dentro de otra.
+
+Simplificación: este es el modelo didáctico (Chaum y el onion routing original). Tor no cifra cada mensaje con la clave pública de cada relay: construye el circuito paso a paso, acuerda una clave simétrica con cada relay (handshake ntor sobre X25519) y después cifra las capas con AES, que es mucho más rápido
 -->
 
 ---
@@ -444,7 +452,7 @@ Esta es la transparencia anterior, pero con explicación gráfica del enrutamien
 ![center w:35em](images/anom/onion-routing.png)
 
 <!--
-El sistema funciona también como una mix network: hay mucha gente usándolo a la vez, así que no es fácil correlar las entradas y las salidas de la red ni siquiera para un adversario muy poderoso que sea capaz de monitorizar varios nodos (gobiernos)
+Como hay mucha gente usando Tor a la vez, no es fácil correlacionar las entradas y las salidas de la red. Pero, a diferencia de una mix network, Tor no retrasa ni reordena los mensajes: un adversario muy poderoso que monitorice la entrada y la salida (gobiernos) puede correlacionarlas por tiempos y tamaños
 
 ¿Qué pasaría si el sistema solo tuviese un usuario? ¡Un adversario que vea un mensaje en Tor sabría de quién es!
 
@@ -458,7 +466,7 @@ Ejemplo: visitando google.com con el navegador Tor (navegador basado en Firefox)
 
 Observa:
 
-- El circuito de relays es de cuatro eslabones
+- El circuito tiene tres relays: entrada (Guard), intermedio y salida
 - Google se piensa que estamos en Suiza porque el nodo de salida está en Suiza
 - Curiosidad: ¡el nodo de entrada (Guard) cambia solo cada 2 o 3 meses!
 
@@ -481,9 +489,9 @@ Observa:
 ![center w:25em](images/anom/onion-services-bb.png)
 
 <!--
-Piensa en la temporada 2 de Breaking Bad, cuanto Walter quiere hablar con un traficante (que no sabe que es Gus):
+Piensa en la temporada 2 de Breaking Bad, cuando Walter quiere hablar con un traficante (que no sabe que es Gus):
 
-- Walter utiliza a Saul para contactar con el traficante. En realidad Saul "conoce a alquien que conoce a alguien", pero no conoce directamente a Gus. Esto es un servicio de directorio, y "alquien que conoce a alquien" las personas que aceptan mensajes en nombre de Gus.
+- Walter utiliza a Saul para contactar con el traficante. En realidad Saul "conoce a alguien que conoce a alguien", pero no conoce directamente a Gus. Esto es un servicio de directorio, y "alguien que conoce a alguien" son las personas que aceptan mensajes en nombre de Gus.
 - Cuando le vuelve el mensaje a Walter, Gus y Walter quedan en un sitio "neutral": Los Pollos Hermanos. Este es el rendezvous
 -->
 
@@ -493,10 +501,10 @@ Piensa en la temporada 2 de Breaking Bad, cuanto Walter quiere hablar con un tra
 ![center](images/anom/hidden-services.png)
 
 1. Crea un par de claves público/privada
-1. Crea dirección .onion (hash de la clave pública)
-1. Escoge un intermediario
-1. Publica en base de datos distribuida dirección .onion e intermediario
-1. Pregunta periódicamente al intermediario si hay mensajes para ti
+1. Crea dirección .onion (codifica la clave pública)
+1. Escoge varios intermediarios (puntos de introducción) y mantiene circuitos Tor abiertos con ellos
+1. Publica en base de datos distribuida dirección .onion e intermediarios
+1. Los intermediarios le reenvían las peticiones de conexión que lleguen
 1. Cuando llegue un mensaje (intento de conexión y punto de encuentro), crea un canal Tor hasta el punto de encuentro
 
 > https://medium.com/axon-technologies/hosting-anonymous-website-on-tor-network-3a82394d7a01
@@ -504,12 +512,12 @@ Piensa en la temporada 2 de Breaking Bad, cuanto Walter quiere hablar con un tra
 ---
 ![w:18em](images/anom/tor-onion-services-1.png) ![w:18em](images/anom/tor-onion-services-2.png)
 
-- Cuando un servidor quiere ofrecer un servicio, crea una dirección .onion (ejemplo: https://www.bbcnewsv2vjtpsuy.onion/) y se escoge un nodo intermediario
-- La dirección .onion está relacionadac con el hash de una clave pública creada ad-hoc por el servidor, y podemos validar que el servidor que nos responde es el que buscamos
-- La dirección .onion y el nodo intermediario se publican en una [tabla de hash distribuida](https://es.wikipedia.org/wiki/Tabla_de_hash_distribuida)
+- Cuando un servidor quiere ofrecer un servicio, crea una dirección .onion (ejemplo: https://www.bbcweb3hytmzhn5d532owbu6oqadra5z3ar726vq5kgwwn6aucdccrad.onion/) y escoge varios nodos intermediarios
+- La dirección .onion (versión 3) contiene la clave pública ed25519 creada ad-hoc por el servidor, así que podemos validar que el servidor que nos responde es el que buscamos
+- La dirección .onion y los nodos intermediarios se publican en una [tabla de hash distribuida](https://es.wikipedia.org/wiki/Tabla_de_hash_distribuida)
 
 <!--
-Las direcciones .onion tiene normalmente algunos caracteres al azar detrás de ellas. Eso es porque los servicios de directorio en realidad están distribuidos (tablas de hash distribuidas) y las direcciones .onion se comportan como un hash. Normalmente, creas una dirección .onion que empiece con un nombre identificable, como bbcnewsXXXXXXX, mediante la tarea laboriosa de crear pares de claves publico/privada cuyo hash tengan la cadena que buscamos. No siempre tendremos tiempo ni recursos para esto.
+Las direcciones .onion tienen normalmente muchos caracteres al azar. Eso es porque una dirección .onion v3 (56 caracteres) es la propia clave pública ed25519 codificada en base32, más una suma de control y la versión. Las antiguas direcciones v2 (16 caracteres) eran un hash truncado de la clave pública, pero dejaron de funcionar en 2021. Puedes crear una dirección .onion que empiece con un nombre identificable, como bbcwebXXXXXXX, mediante la tarea laboriosa de crear muchos pares de claves público/privada hasta encontrar una cuya codificación empiece por la cadena que buscamos. No siempre tendremos tiempo ni recursos para esto.
 -->
 
 ---
@@ -527,9 +535,9 @@ Las direcciones .onion tiene normalmente algunos caracteres al azar detrás de e
 - Alice también
 - El *rendezvous* conecta las dos conexiones Tor
 
-> https://2019.www.torproject.org/docs/onion-services.html.en
+> https://community.torproject.org/onion-services/overview/
 
-## DuckDuck Go
+## DuckDuckGo
 
 ![center w:30em](images/anom/anom-duckduckgo.png)
 
@@ -546,7 +554,7 @@ Las direcciones .onion tiene normalmente algunos caracteres al azar detrás de e
 
 ## ¿Pero quién mantiene los nodos de Tor?
 
-Los nodos al final enrutaran mensajes que es muy posible que sean ilegales. ¿Quién querría hacer algo así?
+Los nodos al final enrutarán mensajes que es muy posible que sean ilegales. ¿Quién querría hacer algo así?
 
 - Gente que quiere apoyar el proyecto
 - Gente que piensa que quiere apoyar el proyecto, pero venderá tu información ante cualquier problema
@@ -560,10 +568,11 @@ No deberías fiarte de un nodo Tor. El sistema asume que los nodos Tor no son fi
 ## Vulnerabilidades
 
 - En una red Tor no eres anónimo si anuncias quién eres: no las uses para acceder a Facebook
-- Un observador sabe que estás usando una red Tor: los nodos de entrada y salidas son públicos
-    - El emisor envía el primer paquete a un nodo Tor público
+- Un observador sabe que estás usando una red Tor: los nodos de entrada y salida son públicos
+    - El emisor envía el primer paquete a un nodo Tor público. Para evitarlo: *bridges* no públicos y *pluggable transports* (obfs4, Snowflake, WebTunnel) que disfrazan el tráfico Tor
     - El receptor sabe que la petición viene de un nodo Tor
-- *Timing attacks*: un adversario poderoso (estado) puede intentar correlar las entradas y salidas de la red: usa nodos en países diferentes
+- El nodo de salida ve el tráfico en claro si no usas HTTPS
+- *Timing attacks*: un adversario poderoso (estado) puede intentar correlacionar las entradas y salidas de la red: usa nodos en países diferentes
 - *Sybil attacks*: un adversario poderoso puede controlar muchos nodos Tor y por tanto atraer gran parte de su tráfico, debilitando el anonimato del sistema
 
 > https://github.com/Attacks-on-Tor/Attacks-on-Tor
@@ -573,10 +582,10 @@ No deberías fiarte de un nodo Tor. El sistema asume que los nodos Tor no son fi
 Imagina un circuito con tres nodos Tor 1-2-3:
 
 - Si un adversario controla los tres nodos, nadie que use ese circuito es anónimo
-- Si un adversario controla el 1 y 3 (nodos de entrada y salida), puede intentar correlar entradas y salidas: puede (probabilidad) que descubra identidades
+- Si un adversario controla el 1 y 3 (nodos de entrada y salida), puede intentar correlacionar entradas y salidas: puede (probabilidad) que descubra identidades
 - Si un adversario controla un nodo, aprende datos estadísticos, pero es poco probable que aprenda identidades
 
-¡Cuantos más uses, menos probable es que un solo adversario los controle todos!
+Lo peligroso es que un adversario controle a la vez la entrada y la salida, no todos los nodos: añadir más saltos aumenta la latencia pero no protege de esta correlación. Por eso Tor usa 3 saltos y un nodo de entrada (*guard*) fijo durante meses
 
 ---
 
@@ -594,24 +603,25 @@ Ejemplos de relays Tor existentes cuando preparaba estas transparencias. La mayo
 -->
 
 ## Recomendaciones de uso
+<!-- _class: smaller-font -->
 
 1. No envíes información personal
     1. No uses Tor para conectarte a Facebook, Google, Twitter...: ¡te estás identificando!
     1. No uses Tor para búsquedas Google (o cosas similares): te perfilarán
 1. Mantén Tor actualizado
 1. Evita que te perfilen (*fingerprinting*). Tor está diseñado para que todos sus usuarios tengan el mismo perfil. ¡No hagas nada que cambie el perfil!
-    1. No cambies tamaño de ventana, ni la maximices
-    1. No instales plugins nuevos
-    1. Borra cookies y otros datos
+    1. No cambies tamaño de ventana, ni la maximices (Tor Browser lo mitiga con *letterboxing*)
+    1. No instales extensiones nuevas
+    1. Borra cookies y otros datos: cierra el navegador o usa "Nueva identidad"
 
 ![bg right:20%](images/generic/photo-1484480974693-6ca0a78fb36b.webp)
 
 > [The Web Never Forgets](https://www.esat.kuleuven.be/cosic/publications/article-2457.pdf) ACM SIGSAC Conference on Computer and Communications Security November 2014
 
 <!--
-Hay muchos sistemas para perfilar: no hay mucha gente en el mundo que tenga una pantalla de  800x600, con un navegador con soporte de AVI345 y que use Linux Debian 9. Un navegador envía toda esta información al servidor nada más presentarse!
+Hay muchos sistemas para perfilar: no hay mucha gente en el mundo que tenga una pantalla de 800x600, con un navegador con soporte de AVI345 y que use Linux Debian 9. ¡Un navegador envía toda esta información al servidor nada más presentarse!
 
-El navegador Tor intenta no enviar nada de esto, y utiliza un User-Agent cambiante. Pero eso no evita que la web pueda identificarte por los plugins que tengas instalados o el tamaño de tu ventana. ¡No cambies estas cosas!
+El navegador Tor intenta no enviar nada de esto, y utiliza el mismo User-Agent para todos sus usuarios. Pero eso no evita que la web pueda identificarte por los plugins que tengas instalados o el tamaño de tu ventana. ¡No cambies estas cosas!
 
 > Photo: https://unsplash.com/photos/RLw-UC03Gwc
 -->
@@ -621,20 +631,22 @@ El navegador Tor intenta no enviar nada de esto, y utiliza un User-Agent cambian
 
 Usaremos el sistema propuesto en España como ejemplo, pero es similar al de otros países
 
-## Sistemas anónimo de verificación de edad
+## Sistema anónimo de verificación de edad
 
-En 2024, la AEPD propuso un [Decálogo de Principios](https://www.aepd.es/guias/decalogo-principios-verificacion-edad-proteccion-menores.pdf) con las siguientes características (seleccionadas)
+En 2023, la AEPD propuso un [Decálogo de Principios](https://www.aepd.es/guias/decalogo-principios-verificacion-edad-proteccion-menores.pdf) con las siguientes características (seleccionadas)
 
 1. garantizar que no es posible la identificación, el seguimiento o la localización de menores a través de Internet
 1. anónima para los proveedores de servicios de Internet y terceras entidades
 1. garantizar la no vinculación de la actividad de una persona entre distintos servicios
 
-En julio de 2024, el gobierno de España [presentó el sistema OID4VP](https://digital.gob.es/dam/es/portalmtdfp/comunicacion/notas-de-prensa/20240701-NdP_verificacion_edad.pdf)
+En julio de 2024, el gobierno de España [presentó un sistema basado en el protocolo OID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) (*OpenID for Verifiable Presentations*). La UE prepara un sistema similar dentro de la cartera de identidad digital europea (EUDI Wallet)
+
+> [Nota de prensa](https://digital.gob.es/dam/es/portalmtdfp/comunicacion/notas-de-prensa/20240701-NdP_verificacion_edad.pdf)
 
 ![bg right:30%](images/anom/contenidosensible.png)
 
 <!--
-AEPD: Agencia Española de Protección de Datos personanales
+AEPD: Agencia Española de Protección de Datos personales
 -->
 
 ## Protocolo de Verificación de edad: OID4VP
@@ -645,11 +657,11 @@ AEPD: Agencia Española de Protección de Datos personanales
 
 <!--
 
-1. Para acceder al contenido restringido, el usario necesita previamente una "credencial de mayoría de edad" y un dispositivo móvil con una aplicación especial "Cartera Digital"
-2. Para cada credencial que quiera solicitar, "Cartera Digital" general un par de claves público/privada. La clave privada nunca sale del dispositivo
-3. Se solicita al emidor de credenciales (el gobierno) una credencial, y se envía la clave pública
+1. Para acceder al contenido restringido, el usuario necesita previamente una "credencial de mayoría de edad" y un dispositivo móvil con una aplicación especial "Cartera Digital"
+2. Para cada credencial que quiera solicitar, "Cartera Digital" genera un par de claves público/privada. La clave privada nunca sale del dispositivo
+3. Se solicita al emisor de credenciales (el gobierno) una credencial, y se envía la clave pública
 4. El emisor envía la credencial firmada con su propia clave privada, con un tiempo de validez
-5. El usuario acceder a un contenido protegido. El proveedor solicita prueba con un protocolo desafío/respuesta (tema autenticación)
+5. El usuario accede a un contenido protegido. El proveedor solicita prueba con un protocolo desafío/respuesta (tema autenticación)
 6. El dispositivo responde al desafío, y solo puede hacerlo si tiene la clave privada asociada a la clave pública
 7. El proveedor verifica la respuesta y da acceso
 
@@ -663,11 +675,11 @@ AEPD: Agencia Española de Protección de Datos personanales
 
 ## Análisis y asunciones
 
-- ¿Qué sabe cada participantes?
+- ¿Qué sabe cada participante?
     - El gobierno sabe cuántos certificados has pedido
     - El gobierno no sabe dónde has usado los certificados
     - El proveedor no tiene información de la identidad de la persona que le presenta el certificado
-    - Cada certificado es idealmente de un solo uso, así que no puede correlarse con otras peticiones otros días
+    - Cada certificado es idealmente de un solo uso, así que no puede correlacionarse con otras peticiones otros días
 - ¿Qué asunciones se hacen?
     - Que el proveedor de contenidos colabora y no permitirá el acceso si la evidencia no es verificable
     - Que el gobierno no preguntará a los proveedores de contenidos qué certificados se han usado
@@ -678,7 +690,7 @@ AEPD: Agencia Española de Protección de Datos personanales
 ## Referencias
 
 - Proyecto Tor, incluido su navegador: https://www.torproject.org/
-- Tor y el Onion Routing, de tejedoresdelweb: http://tejedoresdelweb.com/w/TOR
+- Onion services, Tor Project: https://community.torproject.org/onion-services/overview/
 - How Tor works?, by Hussein Nasser: https://www.youtube.com/watch?v=gIkzx7-s2RU
 - Is Tor Trustworthy and Safe? https://restoreprivacy.com/tor/
 - How do onion addresses exactly work? https://tor.stackexchange.com/questions/672/how-do-onion-addresses-exactly-work/674#674
