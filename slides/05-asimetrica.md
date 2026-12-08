@@ -7,6 +7,7 @@ paginate: true
 footer:
 headingDivider: 2
 theme: marp-viu
+math: mathjax
 ---
 
 <style>

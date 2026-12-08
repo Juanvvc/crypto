@@ -419,7 +419,7 @@ BlueLiv is a company from Barcelona specialized in Threat Intelligence, acquired
 
 The perfect solution: sender signs the email, the receiver only accepts emails from trusted parties
 
-![bg right w:100%](images/BEC/pgp-process.png)
+![bg right:40% w:100%](images/BEC/pgp-process.png)
 
 Bad news: PGP and S/MIME are rarely used in real life!
 
