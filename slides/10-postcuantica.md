@@ -27,14 +27,14 @@ Fases de establecimiento de una sesión TLS (https). [Cifrado híbrido](A2-proto
 
 1. **Autenticación** de servidor mediante intercambio de certificados y firma digital (criptografía de clave pública, RSA/ECDSA)
 1. **Acuerdo** de los parámetros de seguridad
-1. **Establecimiento de clave compartida** mediante criptografía asimétrica. Opciones: [Diffie-Hellman](05-asimetrica.html) o [Encapsulación de clave](https://www.williamhaks.com/es/glosario/palabra/kem-key-encapsulation-mechanism) (RSA, DSA)
+1. **Establecimiento de clave compartida** mediante criptografía asimétrica. Opciones: [Diffie-Hellman](05-asimetrica.html) o [Encapsulación de clave](https://www.williamhaks.com/es/glosario/palabra/kem-key-encapsulation-mechanism) (RSA, ML-KEM)
 1. **Cifrado simétrico** de la comunicación AES/ChaCha con la clave anterior
 
 La criptografía asimétrica es fundamental para establecer una conexión segura
 
 ---
 
-La seguridad de la [Criptografía asimétrica](05-asimetrica.html) se basa en que no conocemos algoritmos rápidos para resolver problemas matemáticos como la factorización de números primos:
+La seguridad de la [Criptografía asimétrica](05-asimetrica.html) se basa en que no conocemos algoritmos rápidos para resolver problemas matemáticos como la factorización de un número entero en sus factores primos:
 
 $15 = 5 \cdot 3$
 
@@ -73,38 +73,38 @@ Factorizar este número con un computador actual lleva miles de años
 Pero... ¿y si alguien encuentra un algoritmo más rápido? ¿cuál es el algoritmo más rápido posible con las computadoras actuales? ¿y si existiesen otro tipo de computadoras?
 
 <!--
-Una clave pública RSA tiene entre el doble y el cuadruple de esta longitud
+Este número tiene 882 dígitos (unos 2900 bits). Como referencia, el módulo de una clave RSA-2048 tiene 617 dígitos y el de RSA-4096, 1234 dígitos
 -->
 
 ---
 
 Amenazas contra la criptografía de clave pública actual:
 
-- Asume que P!=NP, y que puede protegerse a la mejora de la técnica aumentando el número de bits
+- Asume que no existen algoritmos eficientes para factorizar o calcular logaritmos discretos (P≠NP es necesario pero no suficiente), y que puede protegerse de la mejora de la técnica aumentando el número de bits
 - ¿Y si alguien encuentra un algoritmo para factorizar lo suficientemente rápido aunque no sea general?
 - Nuevas computadoras que no se ven afectadas por los límites actuales: computación cuántica
 
 ## noviembre-diciembre de 2026: ha pasado algo... que aún es secreto
 <!-- _class: with-warning smaller-font -->
 
-- El 16 de noviembre, Anthropic presentó un algoritmo cuántico que resuelve problemas de lattices, en los que se basa parte de la PQC. De todas formas el coste estimado es"galáctico": cirg.org/statements/1/
-- Algunos rumores apuntan a la solución del problema N=NP
+- El 16 de noviembre, Anthropic presentó un algoritmo cuántico que resuelve problemas de lattices, en los que se basa parte de la PQC. De todas formas el coste estimado es "galáctico": <https://cirg.org/statements/1/>
+- Algunos rumores apuntan a la solución del problema P=NP
     - https://www.newscientist.com/article/2600542-two-ai-companies-reveal-earth-shattering-solutions-to-major-maths-problem/
-    - https://x.com/DanHollick/status/2126247678971437136 )
+    - https://x.com/DanHollick/status/2126247678971437136
 - Algunos rumores apuntan a mejoras en la solución (es decir, obtener la clave privada a partir de la pública) del problema RSA-2048 o del problema P-256 (curvas elípticas): https://www.reddit.com/r/PromptEngineering/comments/1ycrhc0/i_asked_gemini_4_neon_to_reverseengineer_the/
 
-No sabemos qué  ha pasado ¿rotura de RSA o de curvas elípticas? ¿Mejora en la computación cuántica?, aún (diciembre 2026) es un secreto dentro de EEUU
+No sabemos qué ha pasado ¿rotura de RSA o de curvas elípticas? ¿Mejora en la computación cuántica?, aún (diciembre 2026) es un secreto dentro de EEUU
 
 ---
 <!-- _class: with-warning smaller-font -->
 
-CISA: "The latest generation of SI models—so-called “frontier” models—developed by U.S. companies has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics. These problem-solving capabilities have real implications for the digital security systems—often referred to as “cryptographic” systems—that secure our communications systems and other digital infrastructure."" [REF](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
+CISA: "The latest generation of AI models—so-called “frontier” models—developed by U.S. companies has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics. These problem-solving capabilities have real implications for the digital security systems—often referred to as “cryptographic” systems—that secure our communications systems and other digital infrastructure." [REF](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
 
 NIST: "First, **organizations should aggressively accelerate their planned transition to post quantum cryptography (PQC)**, emphasizing and prioritizing high-risk and critical applications and systems." [REF](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)
 
 Empresas IA: "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible" [REF](https://openai.com/index/joint-statement-post-quantum-cryptography/)
 
-El consejo es migrar inmediatamante a Criptografía Post-cuántica
+El consejo es migrar inmediatamente a Criptografía Post-cuántica
 
 ## Hoy hablamos de...
 <!-- _class: cool-list toc -->
@@ -113,14 +113,14 @@ El consejo es migrar inmediatamante a Criptografía Post-cuántica
 1. [Criptografía Post-cuántica](#30)
 1. [Ejemplo: ML-KEM](#40)
 1. [Migración a criptografía post-cuántica](#46)
-1. [Resumen y referencias](#56)
+1. [Resumen y referencias](#57)
 
 # Computación Cuántica
 <!-- _class: lead -->
 
 Una introducción a vista de pájaro
 
-<!-- Nota: no pretenderé explicar cómo funciona la computación cuántica, sinó cómo afectará a la criptografía del futuro próximo -->
+<!-- Nota: no pretenderé explicar cómo funciona la computación cuántica, sino cómo afectará a la criptografía del futuro próximo -->
 
 ## Computación cuántica
 
@@ -149,6 +149,10 @@ John Clarke, Michel H. Devoret y John M. Martinis ganaron [el premio Nobel de f�
 La unidad de la computación cuántica es el Qubit, que puede existir en múltiples estados simultáneamente. 0 y 1 a la vez: *superposición*, hasta que el sistema colapsa
 
 Intuitivamente: podemos aprovechar la superposición "para probar muchas soluciones a la vez con un solo Qubit"
+
+<!--
+Cuidado: esta intuición es solo una aproximación. Al medir solo obtenemos un resultado al azar. La ventaja real de los algoritmos cuánticos viene de la interferencia: se diseñan para que las amplitudes de las respuestas incorrectas se cancelen y las de la respuesta correcta se refuercen
+-->
 
 > [Computación Cuántica: la Guía completa WIRED](https://es.wired.com/articulos/computacion-cuantica-la-guia-completa-wired-computadoras-qubits)
 > [Quantum Computing explained](https://www.nist.gov/quantum-information-science/quantum-computing-explained) NIST, 2025
@@ -189,11 +193,11 @@ No se parece en nada a la programación tradicional... Ejemplo: circuito cuánti
 ![bg right:40%](https://upload.wikimedia.org/wikipedia/commons/6/6e/Complexity_subsets_pspace.svg)
 
 <!--
-Recordatorio: "problema complejo" no significa necesariamente problema difícil. Hay una rama de las matemáticas que estudia los problemas complejos, y tienen que ver con cuánto aumementan los recursos necesarios para resolver un problema (tiempo, memoria = dinero) cuando aumenta el tamaño del problema.
+Recordatorio: "problema complejo" no significa necesariamente problema difícil. Hay una rama de las matemáticas que estudia los problemas complejos, y tienen que ver con cuánto aumentan los recursos necesarios para resolver un problema (tiempo, memoria = dinero) cuando aumenta el tamaño del problema.
 
-Por ejemplo, factorizar números primos es un problema complejo. No porque sea difícil (no lo es), sino porque el tiempo necesario para factorizar un número aumenta exponencialmente con su tamaño
+Por ejemplo, factorizar un número entero es un problema complejo. No porque sea difícil (no lo es), sino porque el tiempo necesario para factorizar un número aumenta muy rápidamente (de forma superpolinomial) con su tamaño
 
-Si un problema no es complejo, utilizar computación cuántica para solucionarlo en "matar moscas a cañonazos"
+Si un problema no es complejo, utilizar computación cuántica para solucionarlo es "matar moscas a cañonazos"
 
 Por eso es poco probable que veamos computadoras cuánticas en nuestros hogares: en nuestra vida diaria no necesitamos resolver problemas matemáticamente complejos
 -->
@@ -219,14 +223,14 @@ Es poco probable que tengamos una computadora cuántica en nuestros escritorios
 
 ![center w:20em](images/quantum/q-key-distribution.png)
 
-En esta clase no hablaremos de criptografía cuántica sinó de la post-cuántica, que definiremos más adelante
+En esta clase no hablaremos de criptografía cuántica sino de la post-cuántica, que definiremos más adelante
 
 > https://en.wikipedia.org/wiki/Quantum_cryptography
 
 <!--
 La criptografía cuántica utiliza los principios cuánticos para crear un canal de comunicaciones seguro. ¡No se necesita una computadora cuántica para usar la criptografía cuántica
 
-En el ejemplo, se usa un canal cuántico para distribuir una clave criptográfica tradicional que se puede usar, por ejemplo, para AES. En un canal cuántico, "el acto de medir cambia lo que se mide" (principio de incertidumbre), así que Alice y Bob se darán cuanta si hay alguien escuchando el canal, y no usarán esa clave para cifrar
+En el ejemplo, se usa un canal cuántico para distribuir una clave criptográfica tradicional que se puede usar, por ejemplo, para AES. En un canal cuántico, "el acto de medir cambia lo que se mide" (principio de incertidumbre), así que Alice y Bob se darán cuenta si hay alguien escuchando el canal, y no usarán esa clave para cifrar
 
 En esta clase no hablaremos de criptografía cuántica
 -->
@@ -238,7 +242,7 @@ La computación cuántica permite ejecutar algoritmos de búsquedas más rápida
 - Entrenamientos de inteligencia artificial
 - Sistemas de optimización industrial
 - Sistemas de recomendación de compras y finanzas
-- **Resolve los problemas matemáticos en los que se basa la criptografía actual mucho más rápido de lo esperado**
+- **Resuelve los problemas matemáticos en los que se basa la criptografía actual mucho más rápido de lo esperado**
 
 ![bg left:40%](images/quantum/ibm-q.jpg)
 
@@ -251,6 +255,7 @@ Para pensar: ¿realmente necesitamos resolver algoritmos de optimización tan r�
 -->
 
 ## Recordatorio: la seguridad actual está basada en la fuerza bruta
+<!-- _class: smaller-font -->
 
 - AES-128: fortaleza 128: hay que probar $2^{128}$ claves para encontrar la clave válida
 - Crecimiento exponencial de la fortaleza:
@@ -259,15 +264,17 @@ Para pensar: ¿realmente necesitamos resolver algoritmos de optimización tan r�
     - Aumentar n bits, número de claves x$2^n$
 - En RSA, se usan claves de al menos 2048 bits
 - "¿Aumenta la potencia de los PCs tradicionales? No pasa nada, aumentamos el tamaño de la clave"
-- ...pero esto no nos sirve con computación cuántica: la dificultad de la fuerza bruta ya no crece exponencialmente con el tamaño de la clave
+- ...pero la computación cuántica cambia las reglas:
+    - Cifrado simétrico y hashes (Grover): la dificultad sigue creciendo exponencialmente, pero más despacio ($2^{n/2}$ en vez de $2^n$)
+    - Criptografía asimétrica (Shor): la dificultad pasa a crecer de forma polinomial, y aumentar el tamaño de clave ya no sirve
 
 ## Algoritmos ejecutados por computadoras cuánticas
 <!-- _class: with-info -->
 
-Algoritmos de interés para criptogafía:
+Algoritmos de interés para criptografía:
 
 - [Algoritmo de Grover](https://es.wikipedia.org/wiki/Algoritmo_de_Grover) (1996)
-- [Algoritmo de Shor](https://es.wikipedia.org/wiki/Algoritmo_de_Shor) (1999)
+- [Algoritmo de Shor](https://es.wikipedia.org/wiki/Algoritmo_de_Shor) (1994)
 
 Estos algoritmos tienen el potencial de romper la criptografía que estamos utilizando actualmente
 
@@ -278,30 +285,30 @@ Cuando tengamos un computador cuántico... ¡ya sabremos usarlo!
 ## Algoritmo de Grover
 <!-- _class: with-info -->
 
- Búsqueda exahustiva en una secuencia no ordenada con mejora cuadrática. 
+ Búsqueda exhaustiva en una secuencia no ordenada con mejora cuadrática. 
  
  Efecto: "raíz cuadrada de tiempo" de los algoritmos clásicos. AES-128 en $O(2^{64})$
 
  ![center w:17em](images/quantum/grover.png)
 
- El algoritmo de Grover debilita la criptografía de clave privada y hashes (AES, SHA256...) diviendo su fortaleza entre 2
+ El algoritmo de Grover debilita la criptografía de clave privada y hashes (AES, SHA256...) dividiendo entre 2 su fortaleza en bits
 
 > https://www.researchgate.net/figure/A-comparison-of-Grover-Long-algorithm-with-different-success-rates-1-d-2-The-query_fig3_356928043
 
 ## Algoritmo de Shor
 <!-- _class: with-warning -->
 
-Permite encontrar factores de un número de una manera eficiente. RSA, ECC y D-H en $O(polinomimal)$
+Permite factorizar números enteros y calcular logaritmos discretos de manera eficiente. RSA, ECC y D-H en tiempo polinomial
 
 ![center w:19em](images/quantum/shor.png)
 
-El algoritmo de Shor **rompe** la criptografía de clave pública (D-H, RSA...)
+El algoritmo de Shor **rompe** la criptografía de clave pública (D-H, RSA, curvas elípticas...)
 
 > https://www.researchgate.net/figure/Shors-algorithm-has-exponential-acceleration-effect-compared-with-classical-algorithm_fig1_359643607
 
 
 <!--
-Fíjate: da igual que aumentemos el tamaño de la clave, llega un momento en que resolver RSA se vuelve casi constante, independientemente de cuántos bits tenga la clave
+Fíjate: con el algoritmo clásico el tiempo crece de forma subexponencial con el tamaño de la clave, mientras que con Shor crece de forma polinomial (aproximadamente cúbica). Aumentar el tamaño de la clave ya no es una defensa útil
 -->
 
 ---
@@ -316,7 +323,7 @@ El vídeo contiene detalles físicos y matemáticos de cómo funciona en algorit
 
 -->
 
-## Inconvenientes de las computación cuántica
+## Inconvenientes de la computación cuántica
 
 - Solo mejora algunos problemas, otros los calculará tan rápido como la tradicional
 - Es muy cara
@@ -325,7 +332,7 @@ El vídeo contiene detalles físicos y matemáticos de cómo funciona en algorit
   - El ruido aumenta con el número de qubits: muchos qubits hacen el sistema inestable
   - Soluciones: [usar tecnologías que permita qubits robustos](https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/), o [usar más qubits sencillos pero redundantes que se corrijan entre sí](https://1qbit.com/blog/quantum-computing/building-better-qubits/).
 - Necesitan temperaturas cercanas al cero absoluto
-- Lo más importante: no se ha demostrado que haya supremacía / ventaja cuántica
+- Lo más importante: no se ha demostrado una supremacía / ventaja cuántica en problemas útiles, como romper la criptografía
 
 > [What Are The Remaining Challenges of Quantum Computing?](https://thequantuminsider.com/2023/03/24/quantum-computing-challenges/) Matt Swayne.  March 24, 2023	
 
@@ -355,10 +362,10 @@ El consenso en la comunidad científica es que sí, que acabará teniendo ventaj
 <!-- _class: with-warning -->
 
 - En 2001, el número 15
-- En 2012, el número 143
-- En 2016, el número 200.099
+- En 2012, el número 143 (computación adiabática, no Shor)
+- En 2016, el número 200.099 (*quantum annealing*, no Shor)
 - En 2019, el número 1.099.551.473.989... pero usando computación tradicional para simplificar el problema a un tamaño manejable por los computadores cuánticos (3 qubits), y un número "con truco"
-- En 2024, el número 8.219.999... sin apoyarse en computación tradicional
+- En 2024, el número 8.219.999 (*quantum annealing*, no Shor)
 
 Hay interés y dinero en demostrar la supremacía cuántica, toma cualquier noticia con precaución
 
@@ -393,8 +400,8 @@ Se estima (2025) que se necesitan [un millón de qubits para romper RSA en una s
 
 Dos referencias recientes, "una de cal y otra de arena":
 
-- Propuesta de algoritmo con menos circuitos de los estimados (<1450 logical qubits) [Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations](https://scholar.google.com//citations?view_op=view_citation&hl=en&user=7M3eap4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=7M3eap4AAAAJ:gVv57TyPmFsC) R Babbush, A Zalcman, C Gidney, M Broughton… - arXiv preprint arXiv:2603.28846, 2026. **El descifrado de RSA puede estar más cerca de los estimado.**
-- A lo mejor 128 bits son suficientes: [Quantum Computers Are Not a Threat to 128-bit Symmetric Keys](https://words.filippo.io/128-bits/) **La criptografía cuántica podría no afectar al cifrado simétrico**
+- Propuesta de algoritmo con menos circuitos de los estimados (<1450 logical qubits) [Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations](https://scholar.google.com//citations?view_op=view_citation&hl=en&user=7M3eap4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=7M3eap4AAAAJ:gVv57TyPmFsC) R Babbush, A Zalcman, C Gidney, M Broughton… - arXiv preprint arXiv:2603.28846, 2026. **La rotura de las curvas elípticas puede estar más cerca de lo estimado.**
+- A lo mejor 128 bits son suficientes: [Quantum Computers Are Not a Threat to 128-bit Symmetric Keys](https://words.filippo.io/128-bits/) **La computación cuántica podría no afectar en la práctica al cifrado simétrico**
 
 Nota: "podría", "se estima"... en realidad no hay consenso
 
@@ -409,7 +416,7 @@ Es probable que se alcance la supremacía cuántica en un futuro cercano
 
 Algoritmo|Tipo|Algoritmo|Defensa
 --|--|--|--
-AES|Simétrico|Grover|⚠ Tamaño de claves x2
+AES|Simétrico|Grover|⚠ Tamaño de claves x2 (en la práctica, AES-128 podría bastar)
 SHA2|Función de hash|Grover|⚠ Tamaño de salida x1.5
 RSA|Asimétrico, firmas|Shor|☠ Rota, reemplazar
 D-H|Asimétrico, intercambio de claves|Shor|☠ Rota, reemplazar
@@ -421,7 +428,7 @@ Aunque no sepamos cuándo llegará el computador cuántico, ya tenemos que estar
 Recuerda:
 
 - El cifrado simétrico (AES, ChaCha) y el hash se puede romper simplemente buscando qué texto original daría un cifrado/hash. Eso es una búsqueda exhaustiva, y la computación cuántica puede hacer más rápidamente que la tradicional
-- La seguridad de RSA se basa en que no sabemos hacer factorización de números primos rápidamente con computadoras clásicas, pero sí que sabremos resolverlo muy rápidamente con computadoras cuánticas
+- La seguridad de RSA se basa en que no sabemos factorizar números enteros rápidamente con computadoras clásicas, pero sí que sabremos resolverlo muy rápidamente con computadoras cuánticas
 - D-H se basa en el problema del logaritmo discreto y tiene el mismo problema
 - Los sistemas de curvas elípticas también tendrán el mismo problema
 
@@ -455,13 +462,14 @@ Observa:
 Fíjate bien: llamamos criptografía post-cuántica a la criptografía que ejecutarán las computadoras clásicas, no las cuánticas
 -->
 
-## ¿Cuándo tiempo nos queda?
+## ¿Cuánto tiempo nos queda?
 
 [![center w:22em](images/quantum/predicciones.png)](https://globalriskinstitute.org/publication/2023-quantum-threat-timeline-report/)
 
 En realidad, no nos queda tiempo: "Store now, decrypt later" [1](https://www2.deloitte.com/us/en/pages/about-deloitte/articles/press-releases/harvest-now-decrypt-later-attacks-pose-security-concern-quantum-computing.html), [2](https://www.siliconrepublic.com/enterprise/quantum-apocalypse-store-now-decrypt-later-encryption)
 
 > [2023 Quantum Threat Timeline Report](https://globalriskinstitute.org/publication/2023-quantum-threat-timeline-report/), Global Risk Institute, diciembre 2023
+> [2024 Quantum Threat Timeline Report](https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/), Global Risk Institute, diciembre 2024 (edición actualizada)
 
 ## Problemas matemáticos en los que se basa la criptografía post-cuántica
 
@@ -477,19 +485,19 @@ En realidad, no nos queda tiempo: "Store now, decrypt later" [1](https://www2.de
 
 Familia|Ventajas|Inconvenientes
 --|--|--
-Retículos|Rápido y claves pequeñas|Son muy nuevas
-Isogenias|Claves pequeñas, texto cifrado pequeño|Muy lentas
+Retículos|Rápido y claves pequeñas|Menos estudiadas que códigos y hashes
+Isogenias|Claves pequeñas, texto cifrado pequeño|Muy lentas. SIKE roto en 2022
 Códigos|Rápidas y texto cifrado pequeño, muy estudiadas|Claves muy grandes
-Basadas en hash|Clve pequeña, muy estudiadas|Firmas muy grandes, lentas
-Multivariante|Rápidas y claves privadas pequeñas|Clave pública muy grande
+Basadas en hash|Clave pequeña, muy estudiadas|Firmas muy grandes, lentas
+Multivariante|Rápidas y claves privadas pequeñas|Clave pública muy grande. Rainbow roto en 2022
 
 ## Concurso del NIST
 
-En 2016, el NIST (instituo de estandarización de EEUU), [convocó un concurso](https://csrc.nist.gov/projects/post-quantum-cryptography) para evaluar los mejores algoritmos post-cuánticos que le presentasen. Se centró en:
+En 2016, el NIST (instituto de estandarización de EEUU), [convocó un concurso](https://csrc.nist.gov/projects/post-quantum-cryptography) para evaluar los mejores algoritmos post-cuánticos que le presentasen. Se centró en:
 
 - Mecanismos de encapsulación de claves o KEM (*Key Encapsulation
-Mechanism*), para sustituir a Diffie-Hellman
-- Firmas digitales, para sustituir a RSA
+Mechanism*), para sustituir a Diffie-Hellman/ECDH y al transporte de claves con RSA
+- Firmas digitales, para sustituir a RSA y ECDSA
 
 <!--
 EL intercambio de claves clásico podría hacerse acordando una clave (Diffie-Hellman) o simplemente enviando una clave simétrica cifrada con RSA. Esto último es lo que se llama "encapsulamiento de clave"
@@ -513,17 +521,19 @@ El NIST ya ha publicado (agosto de 2024) los estándares post-cuánticos:
 Tipo|Nombre|Problema matemático|Notas
 --|--|--|--
 KEM|CRYSTALS-Kyber|Retículo estructurado|**Seleccionado por el NIST: FIPS 203**. Ahora llamado **ML-KEM**
-KEM|FrodoKEM|Retículo no estructurado|⚠ Descartado por el NIST por lento, pero otras entidades aún lo recomiendan|Sigue en concurso del NIST
-KEM|BIKE|Códigos cuasi-ciclicos|No presentado en tercera ronda, pero será evaluado
-KEM|HQC|Códigos cuasi-ciclicos|No presentado en tercera ronda, pero será evaluado
-KEM|Classic McEliece|Códigos de Goppa|⚠ Clave demasiado grande
+KEM|FrodoKEM|Retículo no estructurado|⚠ No seleccionado por el NIST (lento), pero recomendado por BSI y ANSSI
+KEM|HQC|Códigos cuasi-cíclicos|**Seleccionado por el NIST (2025)** como KEM de respaldo de ML-KEM
+KEM|BIKE|Códigos cuasi-cíclicos|⚠ Llegó a la 4ª ronda, no seleccionado
+KEM|Classic McEliece|Códigos de Goppa|⚠ Clave demasiado grande. No seleccionado por el NIST, en estandarización ISO
 KEM|SIKE|Isogenias|☠ [Roto con computación tradicional](https://eprint.iacr.org/2022/975) en 2022
-Firma|CRYSTALS-Dilithium|Retículo estructurado|**Seleccionado por el NIST: FIPS 204**
-Firma|Falcon|Retículo estructurado|⚠ Descartado por el NIST
-Firma|SPHINCS+|Funciones de hash|**Seleccionado por el NIST: FIPS 205**
-Firma|XMSS|Funciones de hash|⚠ Descartado por el NIST por no ser general, pero recomendado para aplicaciones específicas
+Firma|CRYSTALS-Dilithium|Retículo estructurado|**Seleccionado por el NIST: FIPS 204**. Ahora llamado **ML-DSA**
+Firma|Falcon|Retículo estructurado|**Seleccionado por el NIST: FIPS 206**. Ahora llamado **FN-DSA**
+Firma|SPHINCS+|Funciones de hash|**Seleccionado por el NIST: FIPS 205**. Ahora llamado **SLH-DSA**
+Firma|XMSS, LMS|Funciones de hash|Fuera del concurso. Estandarizados en NIST SP 800-208 (firmas con estado), para aplicaciones específicas como firmware
 
-<!-- Todos estos algoritmos están bajo un estudio constante y se están descubriendo ataques existosos a algunos de ellos. Cada uno tiene ventajas y desventajas: manejo de estados, tiempos muy largos, claves largas...  -->
+El NIST mantiene abierta una ronda adicional para nuevos algoritmos de firma
+
+<!-- Todos estos algoritmos están bajo un estudio constante y se están descubriendo ataques exitosos a algunos de ellos. Cada uno tiene ventajas y desventajas: manejo de estados, tiempos muy largos, claves largas...  -->
 
 ## Comparativas
 <!-- _class: smaller-font -->
@@ -532,17 +542,17 @@ Comparativa con RSA-2048: intercambio de claves
 
 Algoritmo|Tamaño clave|Tamaño cifrado|Tiempo cifrado|Tiempo KeyGen
 --|--|--|--|--
-Kyber512|x4|x4|x1|x4000
+Kyber512|x4|x4|x1|x1/4000 (mucho más rápido)
 
-Comparativa con [Ed25519 (ECDA)](https://en.wikipedia.org/wiki/EdDSA): firmas
+Comparativa con [Ed25519 (EdDSA)](https://en.wikipedia.org/wiki/EdDSA): firmas
 
-Algoritmo|Tamaño clave|Tamaño cifrado|Tiempo firmado|Tiempo verificar
+Algoritmo|Tamaño clave|Tamaño firma|Tiempo firmado|Tiempo verificar
 --|--|--|--|--
 Dilithium2|x40|x40|x5|x0.5
 Falcon512|x30|x10|x8|x0.5
 SPHINCS+128|x1|x100|x500|x7
 
-Observa: buscamos las curvas elípticas para conseguir una criptografía asimétrica eficiente, y los nuevos protocolos son aún más ineficientes
+Observa: buscábamos las curvas elípticas para conseguir una criptografía asimétrica eficiente, y los nuevos protocolos son menos eficientes, sobre todo en tamaño
 
 > Fuente: charla "Criptografía postcuántica: presente y futuro" de Adrián Ranea en Jornadas CCN-CERT 2023
 
@@ -552,20 +562,20 @@ Observa: buscamos las curvas elípticas para conseguir una criptografía asimét
 
 *Module-Lattice-Based Key-Encapsulation Mechanism*. [FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf)
 
-## ML-KEM (CRISTALS Kyber) - FIPS 203
+## ML-KEM (CRYSTALS Kyber) - FIPS 203
 
 - Nombre oficial: *Module-Lattice-Based Key-Encapsulation Mechanism*
-- Nombre común: CRISTALS Kyber
-- Mecanismo de encapsulación de clave: dos personas que no se han visto nunca pueda tener una clave común que luego usarán en AES (o similar)
+- Nombre común: CRYSTALS Kyber
+- Mecanismo de encapsulación de clave: dos personas que no se han visto nunca puedan tener una clave común que luego usarán en AES (o similar)
 - "Sustituto" postcuántico de Diffie-Hellman / ECDH
-- Basado en el problema ["Aprendizaje con errores"](https://en.wikipedia.org/wiki/Learning_with_errors)
+- Basado en el problema ["Aprendizaje con errores"](https://en.wikipedia.org/wiki/Learning_with_errors) (en concreto, su variante sobre módulos: *Module-LWE*)
 
 > [CRYSTALS-Kyber](https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf). Roberto Avanzi, Joppe Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck, Peter Schwabe, Gregor Seiler, Damien Stehlé. Agosto 4, 2021
 > [Learning with errors: Encrypting with unsolvable equations](https://www.youtube.com/watch?v=K026C5YaB3A) Chalk Talk, 2023. Explicación sencilla
 > [CRYSTALS Kyber : The Key to Post-Quantum Encryption](https://medium.com/@hwupathum/crystals-kyber-the-key-to-post-quantum-encryption-3154b305e7bd), Udara Pathum, 2024. Explicación completa
 
 <!--
-A continuación vamos a explicar muy por encima en qué consiste el problema del aprendizaje con errores, dejándo detalles fuera.
+A continuación vamos a explicar muy por encima en qué consiste el problema del aprendizaje con errores, dejando detalles fuera.
 
 El primer enlace es la propuesta que se envió al NIST, el segundo enlace es una explicación sencilla en la que hemos basado esta sección, el tercer enlace incluye una versión más completa
 
@@ -615,7 +625,7 @@ K_{pub} & =
 $$
 
 - Hemos introducido ligeros errores en la igualdad. Por ejemplo, la primera ecuación resulta en 8 en vez de 11
-- Ya no es un sistema lineal y obtener la clave privada a partir de la pública no es fácil, ni siquiera para un computador cuántico
+- Ya no podemos resolverlo como un sistema lineal: los métodos como la eliminación de Gauss amplifican los errores. Obtener la clave privada a partir de la pública no es fácil, y no se conoce ningún algoritmo cuántico práctico que lo haga
 
 ## Cifrado y descifrado
 <!-- _class: two-columns-list smaller-font -->
@@ -632,24 +642,22 @@ $$
 1. Cifrar un 1: el emisor escoge varias ecuaciones de la clave pública al azar, las suma y añade 44 (recuerda: mod 89, 44 es la mitad de 89)
     - $E(1) = \{ 30x + 67y + 53z + 24w + 44 = 63 \}$
 
-1. Descifrar un 0: el receptor sustituye los valores de su clave privada y comprueba si el error está "cerca" de 0
-    - $D(E(0), K_{priv}) =  81, real=79, error=2$
-1. Descifrar un 1: el receptor sustituye los valores de su clave privada y comprueba que si el error está "cerca" de 44
-    - $D(E(1), K_{priv}) =  34, real=79, error=45$
+1. Descifrar un 0: el receptor sustituye los valores de su clave privada y comprueba si la diferencia está "cerca" de 0
+    - $30 \cdot 10 + 67 \cdot 82 + 53 \cdot 50 + 24 \cdot 5 \mod 89 = 20$; $19 - 20 = -1$, cerca de 0
+1. Descifrar un 1: el receptor sustituye los valores de su clave privada y comprueba si la diferencia está "cerca" de 44
+    - $63 - 20 = 43$, cerca de 44
 
-El receptor descifra "0" si el error está cerca de 0 y "1" si el error está cerca de la mitad del módulo. Hay una pequeña probabilidad de que el error sera mayor que la mitad del módulo y el descifrado sea incorrecto
+El receptor descifra "0" si la diferencia está cerca de 0 y "1" si está cerca de la mitad del módulo. Hay una pequeña probabilidad de que la suma de errores sea mayor que la mitad del módulo y el descifrado sea incorrecto
 
-## Uso y comparación de D-H
+## Uso y comparación con D-H
 <!-- _class: smaller-font -->
 
 - De esta manera, bit a bit, un emisor puede enviar qué clave AES se utiliza el resto de la comunicación: encapsulación de clave
-- Valores reales: 256 variables, módulo 3329
-- Comparado con ECDH...
-    - Hay una pequeña probabilidad de descifrar incorrectamente
-    - Le lleva el doble de tiempo
-    - El triple de procesado / energía
-    - 70 veces más datos intercambiados
-    - Clave de tamaño x4
+- Valores reales: polinomios de 256 coeficientes, módulo 3329. ML-KEM cifra los 256 bits de la clave a la vez, no bit a bit
+- Comparado con ECDH (X25519)...
+    - Hay una pequeña probabilidad de descifrar incorrectamente (despreciable en la práctica)
+    - Velocidad de cálculo similar o incluso superior
+    - Unas 35 veces más datos intercambiados (ML-KEM-768)
     - **Resistente a la computación cuántica**
 
 > https://en.wikipedia.org/wiki/Kyber
@@ -668,12 +676,12 @@ Imagen: https://blog.cloudflare.com/content/images/2022/10/image3.png
 - Los mecanismos que firman firmware en los dispositivos físicos
 - Los mecanismos de intercambio de claves simétricas
 - Los mecanismos de firma digital
-- Cifrado simétrico: doblar el tamaño de la clave
+- Cifrado simétrico: preferir claves de 256 bits (AES-128 se considera aún aceptable)
 
 > [The state of the post-quantum Internet](https://blog.cloudflare.com/pq-2024/), Bas Westerbaan. Marzo 2024
 
 <!--
-El firmaware de los dispositivos físicos como hardware de red (routers, por ejemplo) tiene que poder actualizarse de forma segura por décadas... y se solaparán con la (probable) llegada de la computación cuántica
+El firmware de los dispositivos físicos como hardware de red (routers, por ejemplo) tiene que poder actualizarse de forma segura por décadas... y se solaparán con la (probable) llegada de la computación cuántica
 
 El principal ataque es "guarda ahora, descifra después": quizá los atacantes están guardando ahora las comunicaciones, esperando a que llegue la computación cuántica
 -->
@@ -681,7 +689,7 @@ El principal ataque es "guarda ahora, descifra después": quizá los atacantes e
 ## Tiempo de transición
 
 
-- Aún no existe una computadora cuántica con la potencia suficiente como para romper RSA, ni se sabe cuándo la tendremos: [Quantum threat timeline report](https://globalriskinstitute.org/publication/2023-quantum-threat-timeline-report/)
+- Aún no existe una computadora cuántica con la potencia suficiente como para romper RSA, ni se sabe cuándo la tendremos: [Quantum threat timeline report](https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/)
 - Existe una ["carrera cuántica"](https://www.wired.com/story/quantum-supremacy-google-china-us/) que están llevando China, USA, Europa por ser los primeros en tener una tecnología útil
 - Problema: *store now, decrypt later*
 - Históricamente, las transiciones son lentas: 3DES, MD5, TLSv1 aún están entre nosotros más de una década después de que no se recomiende su uso
@@ -697,14 +705,35 @@ La recomendación es empezar ya con la transición
 
 > [Recomendaciones para una transición postcuántica segura](https://www.ccn.cni.es/index.php/es/docman/documentos-publicos/boletines-pytec/495-ccn-tec-009-recomendaciones-transicion-postcuantica-segura/file). CCN-TEC 009. Diciembre 2022
 
+## Calendarios oficiales de transición
+<!-- _class: with-warning -->
+
+Las agencias ya han puesto fechas a la retirada de RSA y las curvas elípticas:
+
+Fecha|NIST (EEUU)|Unión Europea
+--|--|--
+Finales de 2026|-|Empezar la transición: inventario y planes nacionales
+2030|RSA/ECC de 112 bits obsoletos|Migrar los sistemas de alto riesgo y las infraestructuras críticas
+2035|RSA/ECC prohibidos|Migrar todos los sistemas que sea posible
+
+Las declaraciones de noviembre-diciembre de 2026 piden **acelerar** estos calendarios
+
+> [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/ipd), NIST, noviembre 2024
+> [Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography), Comisión Europea y Estados miembros, junio 2025
+
+<!--
+NIST IR 8547: los algoritmos con 112 bits de seguridad (RSA-2048, P-224...) quedan obsoletos (deprecated) en 2030, y todos los algoritmos RSA, ECDSA, ECDH... quedan prohibidos (disallowed) en 2035
+
+La hoja de ruta europea pide que todos los estados miembros empiecen la transición antes de finales de 2026, que los casos de alto riesgo estén migrados en 2030 y el resto, tanto como sea posible, en 2035
+-->
+
 ## Retos de implementación
 
 - Los nuevos algoritmos no están soportados por sistemas antiguos: servidores, clientes, hardware...
 - No son tan eficientes como los algoritmos clásicos
-- Los nuevos algoritmos son más complejos, y eso también significa que son más difícil de implementar  y proteger
+- Los nuevos algoritmos son más complejos, y eso también significa que son más difíciles de implementar y proteger
     - Retículos: pequeña probabilidad de fallos en el descifrado
-    - Retículos: necesitan generadores aleatorios gaussianos
-    - FALCON: aritmética en coma flotante
+    - FALCON: necesita muestreo gaussiano y aritmética en coma flotante
     - BIKE: descifra en tiempo variable
     - XMSS: necesita guardar estado entre firmas
 
@@ -728,7 +757,7 @@ En la figura, esquema híbrido de generación de clave: la clave es una combinac
 
 1. Determinar la información que debo proteger y hasta cuándo.
     - Cifrado: largos periodos
-    - Firma: hasta caducidad de certificado (unos 2 años)
+    - Firma: hasta caducidad de certificado (200 días desde marzo de 2026, 100 en 2027 y 47 en 2029), pero décadas en firmware y documentos firmados
 1. Realizar un inventario exhaustivo de productos y cifradores que empleo para proteger mi información y mis activos.
 1. Analizar si tales productos y cifradores son o no resistentes a la computación cuántica.
 1. Establecer un plan de migración a las soluciones híbridas
@@ -747,13 +776,14 @@ No sabemos cuándo llegará la computación cuántica, pero **ya podemos usar** 
 
 <!--
 
-Para firmar las actualizaciones de firmaware se recomienda utilizar ya firmados post-cuánticos. El hardware puede estar funcionando durante décadas, muy posiblemente hasta después de que existan las computadoras cuánticas
+Para firmar las actualizaciones de firmware se recomienda utilizar ya firmas post-cuánticas. El hardware puede estar funcionando durante décadas, muy posiblemente hasta después de que existan las computadoras cuánticas
 
-Los sitemas híbridos utilizan tanto criptografía cuánticas como post-cuántica, adaptando primero los algoritmos que puedan ser más sencillos (como D-H)
+Los sistemas híbridos utilizan tanto criptografía clásica como post-cuántica, adaptando primero los algoritmos que puedan ser más sencillos (como D-H)
 
 -->
 
 ## Ejemplos de migración
+<!-- _class: smaller-font -->
 
 AWS, Signal y otros ya permiten conectarse a sus servidores usando criptografía post-cuántica
 
@@ -761,7 +791,9 @@ AWS, Signal y otros ya permiten conectarse a sus servidores usando criptografía
 - Amazon AWS: https://aws.amazon.com/security/post-quantum-cryptography/
 - Google: https://security.googleblog.com/2024/08/post-quantum-cryptography-standards.html
 - Microsoft: https://www.microsoft.com/en-us/research/project/post-quantum-tls/
-- Linux/OpenSSH: [Open Quantum Safe](https://openquantumsafe.org/)
+- OpenSSH: `mlkem768x25519-sha256` por defecto desde la versión 10.0 (abril 2025)
+- OpenSSL 3.5 (abril 2025): soporta ML-KEM, ML-DSA y SLH-DSA
+- Bibliotecas de código abierto: [Open Quantum Safe](https://openquantumsafe.org/)
 - [Chrome soporta ML-KEM desde la versión 131](https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html) (noviembre 2024)
 - [Se estima que el 70% del tráfico mundial de Internet](https://radar.cloudflare.com/post-quantum) (Cloudflare, 2026) ya usa criptografía post-cuántica
 
@@ -778,24 +810,27 @@ Recuerda: la PQC es la criptografía que usarán las computadoras actuales para 
 <!-- _class: lead -->
 
 ## Resumen
-<!-- _class: smaller-font -->
+<!-- _class: smallest-font -->
 
-- La computación cuántica resuelve unos problemas muy concretos más rápidamente que la computación tradicional
+- La computación cuántica resuelve unos problemas muy concretos más rápidamente que la computación clásica
 - Cuando llegue la computación cuántica:
-    - AES, ChaCha, criptografía simétrica: deberá **doblar el tamaño de las claves usadas**
+    - AES, ChaCha, criptografía simétrica: se recomiendan **claves de 256 bits**, aunque 128 bits podría bastar en la práctica
     - SHA, funciones de hash: deberán **casi doblar los bits de salida**
     - RSA, D-H, curvas elípticas, criptografía asimétrica, intercambio de claves y firmado: **obsoleta**, hay que buscar alternativas
 - **Criptografía post-cuántica**: sistemas criptográficos que usarán **las computadoras clásicas** para protegerse de las hipotéticas computadoras cuánticas
-- Agosto de 2024: el NIST ya ha estandarizado los algoritmos post-cuánticos que recomienda, y se espera que el resto de agencias tengan opiniones similares
+- Agosto de 2024: el NIST estandarizó ML-KEM, ML-DSA y SLH-DSA, y después ha seleccionado FN-DSA (Falcon) y HQC. El resto de agencias tienen opiniones similares
+- NIST y UE: RSA y curvas elípticas deben estar retirados en 2035, y los sistemas críticos ya en 2030
 - No sabemos cuándo llegará la computación cuántica, pero **ya podemos usar** criptografía post-cuántica. El periodo de transición puede ser muy largo y se recomienda empezar ya la migración a criptografía post-cuántica
 
 ## Referencias
-<!-- _class: smaller-font -->
+<!-- _class: smallest-font -->
 
 Criptografía post-cuántica:
 
 - "Computación Cuántica: Cómo afectará a la Criptografía actual y cómo podemos adaptarnos", TFM de Alicia Marybel Díaz Zea en la VIU, 2022-2023
 - [Recomendaciones para una transición postcuántica segura](https://www.ccn.cni.es/index.php/es/docman/documentos-publicos/boletines-pytec/495-ccn-tec-009-recomendaciones-transicion-postcuantica-segura/file). CCN-TEC 009. Diciembre 2022
+- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/ipd), NIST, noviembre 2024
+- [Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography), UE, junio 2025
 - [How Quantum Computers Break Encryption | Shor's Algorithm Explained ](https://www.youtube.com/watch?v=lvTqbM5Dq4Q)
 - [Deep dive into a post-quantum key encapsulation algorithm](https://blog.cloudflare.com/post-quantum-key-encapsulation/), Goutam Tamvada, Sofía Celi, 2022
 - [A look at the latest post-quantum signature standardization candidates](https://blog.cloudflare.com/another-look-at-pq-signatures/), Bas Westerbaan, Luke Valenta. Noviembre 2024
