@@ -1,6 +1,7 @@
 ---
 marp: true
 title: Criptografía - Business Email Compromise
+author: Juan Vera
 keywords: criptografía, bec, email, autenticación
 paginate: true
 footer: '[Inicio](index.html)'
@@ -49,9 +50,9 @@ Esta presentación está en inglés
 
 1. [Business Email Compromise (BEC)](#4)
 1. [Types of Business Email Compromise (BEC)](#13)
-1. [Investigating a BEC](#22)
-1. [Prevention](#33)
-1. [References](#52)
+1. [Investigating a BEC](#23)
+1. [Prevention](#34)
+1. [References](#55)
 
 # Business Email Compromise (BEC)
 <!-- _class: lead -->
@@ -101,7 +102,7 @@ Your boss
 - The order is signed by your boss
 - You transfer the money
 - ...
-- A couple of days later, your boss calls you about a unauthorized money transfer you made to some unregistered location 
+- A couple of days later, your boss calls you about an unauthorized money transfer you made to some unregistered location 
 
 ---
 
@@ -109,11 +110,11 @@ Do you believe you would never fall for this?
 
 - [Lithuanian Man Sentenced To 5 Years In Prison For Theft Of Over $120 Million In Fraudulent Business Email Compromise Scheme](https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business), Google and Facebook, 2013-2015
 - ['CEO Spoofing' costs drug company $50 million](https://www.fox9.com/news/ceo-spoofing-costs-drug-company-50-million), 2015
-- [Hackers siphon $47 million out of tech company's accounts](https://www.fox9.com/news/ceo-spoofing-costs-drug-company-50-million), 2015
 - [Unusual CEO Fraud via Deepfake Audio Steals US$243,000 From UK Company](https://www.trendmicro.com/vinfo/us/security/news/cyber-attacks/unusual-ceo-fraud-via-deepfake-audio-steals-us-243-000-from-u-k-company), 2019
 - [Un mail, una llamada y 4 millones robados a la EMT de València que volaron a Hong Kong: así fue el 'fraude del CEO' más salvaje de España ](https://www.eldiario.es/comunitat-valenciana/llamada-fabulosa-millones-emt-valencia_1_1243386.html), 2019
 - [Social engineering. CEO fraud of 9 million euros in the phishing scam to the biopharmaceutical company Zendal](https://kymatio.com/en/social-engineering-ceo-fraud-of-9-million-euros-in-the-phishing-scam-to-the-biopharmaceutical-company-zendal/), 2020.
 - [460,242 euro invoice due to pay to the Bilbao Club](https://www.majorcadailybulletin.com/news/local/2021/12/10/94245/mallorca-crime-alleged-ceo-scam-spain.html), 2021
+- [Finance worker pays out $25 million after video call with deepfake 'chief financial officer'](https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html), Arup, 2024
 
 Most of them are covered up by the companies and never hit the news
 
@@ -130,7 +131,10 @@ Most of them are covered up by the companies and never hit the news
 
 If you work for a large company, you are receiving BEC attacks
 
+According to the FBI, BEC caused losses of about $2.8 billion in the US in 2024
+
 > https://abnormalsecurity.com/blog/bec-vec-attacks
+> [FBI Internet Crime Report 2024](https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf)
 
 ---
 
@@ -141,9 +145,9 @@ If you work for a large company, you are receiving BEC attacks
 > https://mashable.com/article/gilbert-chikli-scam
 
 <!--
-Gilbert Chickli is an international cyberattacker specialized in this kind of scam. He has a huge team and he was able to steal millions of euros. His method is still in use today.
+Gilbert Chikli is an international cyberattacker specialized in this kind of scam. He has a huge team and he was able to steal millions of euros. His method is still in use today.
 
-There is movie about his life: Je Compte sur Vous
+There is a movie about his life: Je Compte sur Vous
 -->
 
 # Types of Business Email Compromise (BEC)
@@ -152,10 +156,10 @@ There is movie about his life: Je Compte sur Vous
 ---
 
 - [**The Bogus Invoice Scheme**](https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/business-email-compromise-bec-schemes): attackers pretend to be suppliers requesting payments to an account owned by fraudsters
-- [**CEO Fraud**](https://www.knowbe4.com/ceo-fraud): Attackers pose as the company CEO or any executive, requesting them to "urgent and silently" transfer money to the account they control
+- [**CEO Fraud**](https://www.knowbe4.com/ceo-fraud): Attackers pose as the company CEO or any executive, requesting employees to "urgently and silently" transfer money to the account they control
 - **Account Compromise**: An executive or employee's email account is hacked and used to request invoice payments to vendors listed in their email contacts
 - **Attorney Impersonation**: Attackers pretend to be a lawyer or someone from the law firm supposedly in charge of crucial and confidential matters
-- [**Pay-roll fraud**](https://www.proofpoint.com/us/blog/cybersecurity-essentials/understanding-bec-scams-payroll-diversion): Attackers pretend to be an employee that just changed the bank account, and request the next payroll payment to be done in the new bank account
+- [**Payroll fraud**](https://www.proofpoint.com/us/blog/cybersecurity-essentials/understanding-bec-scams-payroll-diversion): Attackers pretend to be an employee who has just changed their bank account, and request the next payroll payment to be done in the new bank account
 
 > https://www.trendmicro.com/vinfo/us/security/definition/business-email-compromise-(bec)
 
@@ -184,21 +188,21 @@ There is movie about his life: Je Compte sur Vous
 - The first email may be from a legit **email address**
     - ... but not necessarily a legit **email server** 
 - `Reply-to` is changed
-- Addresses similar to real ones to distinguish themselves:
+- Addresses similar to real ones, so that victims confuse them:
     - `worker@bigconnpany.com` instead of `worker@bigcompany.com`
     - `worker@bigcompany.us` instead of `worker@bigcompany.com`
     - `goodworker@bigcompany.com` instead of `good.worker@bigcompany.com`
 
 <!--
 
-Question: this only work in a very precise moment: near the end of the service, when billing is about to be exchanged and trust is already built between the two parties. How does the attacker now about the perfect moment?
+Question: this only works in a very precise moment: near the end of the service, when billing is about to be exchanged and trust is already built between the two parties. How does the attacker know about the perfect moment?
 
 - Infiltration
 - Luck
 - Assistance from an insider
 - Patience
 
-If the attacker infiltrates the infrastructure, most probably, all real emails between the two parties are going to "disappear". Check for automatic mail rules!. Beware: the compromised infrastructure maybe the victim's infrastructure or the other end of the communication!
+If the attacker infiltrates the infrastructure, most probably, all real emails between the two parties are going to "disappear". Check for automatic mail rules!. Beware: the compromised infrastructure may be the victim's infrastructure or the other end of the communication!
 
 -->
 
@@ -210,7 +214,7 @@ If the attacker infiltrates the infrastructure, most probably, all real emails b
 <!--
 Impersonation example: man-in-the-middle
 
-The attacker sends an email to both ends with similar addresses but not quite the same. The text is "send further communications to..." or the "reply-to address is changed. i.e
+The attacker sends an email to both ends with similar addresses but not quite the same. The text is "send further communications to..." or the "reply-to" address is changed.
 
 Corporate or publicly available email accounts of employees related to finance are either spoofed or compromised
 
@@ -255,7 +259,7 @@ Some acting is usually involved. Someone might call you!
 
 > Other examples: <https://www.tessian.com/blog/covid-19-real-life-examples-of-opportunistic-phishing-emails-2/>
 
-## Sextorsion
+## Sextortion
 
 ![center](images/BEC/bec6.png)
 
@@ -279,7 +283,7 @@ Some acting is usually involved. Someone might call you!
 - Are we compromised, or was it the other side of the communications?
 - When did the intrusion begin?
 - For how long did the threat actor maintain access?
-- What did the threat actor learned?
+- What did the threat actor learn?
 - Is the actor still inside?
 - Is someone internal involved? 
 - How to prevent future attacks?
@@ -289,7 +293,7 @@ Some acting is usually involved. Someone might call you!
 
 ![bg left:40%](images/generic/pexels-photo-5428832.webp)
 
-<!-- backpground: https://www.pexels.com/photo/question-marks-on-paper-crafts-5428832/ Leeloo the first, free to use-->
+<!-- background: https://www.pexels.com/photo/question-marks-on-paper-crafts-5428832/ Leeloo the first, free to use-->
 
 ---
 
@@ -300,10 +304,10 @@ Some acting is usually involved. Someone might call you!
 
 The attackers know exactly when to attack. They know...
 
-- which person they have to contact
-- When the CEO is away the office and cannot be reached
+- Which person they have to contact
+- When the CEO is away from the office and cannot be reached
 - The precise moment they have to change bank accounts
-- All the partied involved
+- All the parties involved
 
 How did the attacker send the first email?
 
@@ -314,8 +318,11 @@ A BEC attack usually begins as a phishing attack, and inboxes are controlled sin
 ## Entry points for attackers:
 
 - Phishing emails to get credentials
-- 2FA attacks / social engineering
-- Old protocols that do not support 2FA
+- 2FA attacks / social engineering:
+    - Adversary-in-the-middle phishing (Evilginx...) that steals session cookies
+    - MFA fatigue: flooding the victim with push notifications until they accept
+    - OAuth consent and device code phishing
+- Old protocols that do not support 2FA (Microsoft disabled basic authentication in Exchange Online in 2022)
 - [InfoStealers](https://en.wikipedia.org/wiki/Infostealer) (virus)
 - Direct modification of emails!
 - Internal help!
@@ -328,7 +335,7 @@ A BEC attack usually begins as a phishing attack, and inboxes are controlled sin
     - Rules to delete emails
 - Identifying suspicious login activity
 - Permission changes on existing or newly created accounts
-- Assessing which emails or data has been accessed and/or ex-filtrated is critical for  determining the impact on an organization
+- Assessing which emails or data have been accessed and/or exfiltrated is critical for determining the impact on an organization
 - Threat intelligence is an important part of the investigative process
 
 ## Control of the inbox
@@ -342,18 +349,19 @@ Email Collection : https://attack.mitre.org/techniques/T1114/
 1. Is 2FA activated? Even with 2FA: is legacy authentication activated?
 1. Was the device (not the account) compromised?
 
-![bg contrast:0.1 brightness:1.9](https://technofaq.org/wp-content/uploads/2019/08/word-image-31-600x378.png)
+![bg contrast:0.1 brightness:1.9](images/BEC/technofaq-email-collection.png)
 
 <!--
-When an attacker access an account, he forwards emails to his own account. He is not interested only in past emails, also in future emails: when a deal is going to be closed, is there any additional email thread I must be aware...
+When an attacker accesses an account, he forwards emails to his own account. He is not interested only in past emails, also in future emails: when a deal is going to be closed, is there any additional email thread I must be aware...
 
-Most of the times, they even hide this emails. His objective is that the victim won't receive any email from the other side, he is going to control all emails.
+Most of the times, they even hide these emails. His objective is that the victim won't receive any email from the other side, he is going to control all emails.
 -->
 
 ## Where are the logs?
 
 - On-premises: Exchange, dovecot...
-- "In the cloud": Google Workspace, Microsoft 365... they usually have [audit logs](https://support.google.com/a/answer/4579579?hl=en) and [litigation modes](https://docs.microsoft.com/en-us/microsoft-365/compliance/create-a-litigation-hold?view=o365-worldwide). Warning: [they cost extra](https://workspace.google.com/pricing.html) and they must be activated BEFORE the incident
+- "In the cloud": Google Workspace, Microsoft 365... they usually have [audit logs](https://support.google.com/a/answer/4579579?hl=en) and [litigation hold](https://learn.microsoft.com/en-us/purview/ediscovery-create-a-litigation-hold). Warning: advanced logs and long retention [cost extra](https://workspace.google.com/pricing.html) and they must be activated BEFORE the incident
+- Since 2023, Microsoft includes more logs (such as `MailItemsAccessed`) in its basic license, with 180 days of retention
 
 ![bg right:40% w:100%](images/BEC/ransom-o365logs.png)
 
@@ -370,21 +378,24 @@ Attackers may use fake documents to "prove" their claims
 ![bg right](images/BEC/digitally-signed.pdf.png)
 
 <!--
-Notice: you MUST check digital signatures, is not not enough to see them: they can be a drawing!
+Notice: you MUST check digital signatures, it is not enough to see them: they can be a drawing!
 -->
 
 # Prevention
 <!-- _class: lead -->
 
 ## Best prevention: awareness!
+<!-- _class: smaller-font -->
 
-- Train your users to identify BEC attacks, specially HR and finance
+- Train your users to identify BEC attacks, especially HR and finance
 - Set up a process to validate changes of bank account for suppliers/clients/employees
     - Request (and check!) official documents
-    - Validate a request with a trusted contact
+    - Validate a request through another channel: call a phone number you already knew, not the one in the email
+    - Require two people to approve large transfers
+- Agree on code words to defeat deepfake calls
 - Tell your bank to check the identity of international money transfers
 
-![bg left](images/BEC/training.png)
+![bg left:40%](images/BEC/training.png)
 
 ## Threat intelligence
 
@@ -394,22 +405,23 @@ https://en.wikipedia.org/wiki/Cyber_threat_intelligence
 - Identify the registration of domains similar to your name: McDonals, ChinaExpor...
 - Identify leaked passwords
 
-![center](https://www.realwire.com/twitter_writeitfiles/Blueliv-logo.jpg)
 
 <!--
-BlueLiv is a company from Barcelona specialized in Threat Intelligence. If I'm not mistaken, they have open positions for students
+BlueLiv is a company from Barcelona specialized in Threat Intelligence, acquired by Outpost24 in 2022
 -->
 
 
-## Signing / encrypting emails: PGP
+## Signing / encrypting emails: PGP and S/MIME
+<!-- _class: smaller-font -->
 
-Your contacts send their public keys to you manually. All communications from a contact must be signed using one of the accepted keys.
+- **PGP**: your contacts send their public keys to you manually. All communications from a contact must be signed using one of the accepted keys.
+- **S/MIME**: the same idea, but using X.509 certificates issued by a CA ([PKI](07-pki.html)). Integrated in Outlook and common in companies
 
-The perfect solution: sender signs the email, the receiver only accept emails from trusted parties
+The perfect solution: sender signs the email, the receiver only accepts emails from trusted parties
 
 ![bg right w:100%](images/BEC/pgp-process.png)
 
-Bad news: PGP is rarely used in real life!
+Bad news: PGP and S/MIME are rarely used in real life!
 
 > https://docs.deistercloud.com/mediaContent/Axional%20development%20libraries.20/Server%20side%20javascript.50/AX%20Library.10/crypt/media/PGP.png
 
@@ -417,15 +429,19 @@ Bad news: PGP is rarely used in real life!
 
 ![center](images/pki/mailvelope.png)
 
-Tools: Mailvelope, Flowcrypt, KPGP...
+Tools: Mailvelope, Flowcrypt, Thunderbird (built-in OpenPGP), Gpg4win...
 
-<!-- This is an example of mailvelope, a commertial solution for Gmail-->
+<!-- This is an example of Mailvelope, an open-source browser extension for webmail such as Gmail-->
+
 
 ## Protecting the channel, not the emails
 
 Protecting emails end-to-end is not going to happen in the near future
 
 Current solution: protecting emails in the middle
+
+- Protect the channel between servers: TLS (STARTTLS, MTA-STS, DANE)
+- Authenticate the sending domain: SPF, DKIM, DMARC
 
 ![center w:40em](images/BEC/email_process.png)
 
@@ -435,11 +451,11 @@ Ideally, we should be able to protect emails from one side to the other. Since P
 
 Process to send an email:
 
-1. a user sends the email to the mail server controlled by his company
-2. the sender email sender sends the email to the receiver server. Here, it is possible to have several "jumps" between different servers due to aliases, groups or forwards.
+1. a user sends the email to the mail server controlled by their company
+2. the sender email server sends the email to the receiver server. Here, it is possible to have several "jumps" between different servers due to aliases, groups or forwards.
 3. The receiver server sends the email to the final recipients
 
-Three tecnologies protect the communications between servers: SPF, DKIM and DMARC
+TLS between servers (STARTTLS, and MTA-STS or DANE to make it mandatory) protects the confidentiality of the channel. Three technologies authenticate the sending domain: SPF, DKIM and DMARC
 
 Image source: > https://statics.esputnik.com/photos/shares/Blog/images/AMP/image4.png
 
@@ -451,11 +467,11 @@ Image source: > https://statics.esputnik.com/photos/shares/Blog/images/AMP/image
 
 The email protocol is SMTP
 
-There is an envelope, many headers and the body (ww or w/o attachments)
+There is an envelope, many headers and the body (with or without attachments)
 
 Most email clients only show the body and some headers, but not the envelope
 
-Notice: the sender and receivers in the envelope are real, the ones in the header maybe not
+Notice: both the envelope sender (`MAIL FROM`) and the header sender (`From:`) can be forged. SPF checks the envelope, but not the header
 
 Impersonation: setting any fake address in the header is "easy"
 
@@ -473,7 +489,7 @@ Sender: the DNS includes **the list of IP addresses of email servers** allowed t
 
 Receiver: check in the DNS if the IP of the email sender is authorized to send emails on behalf of the sender (**envelope**)
 
-![bg right:60% w:100%](https://miro.medium.com/max/700/1*sfV9EFiQJ_1v7FWu9uvF8A.png)
+![bg right:60% w:100%](images/BEC/spf-process.png)
 
 > [Short Primer on SPF, DKIM, and DMARC](https://medium.com/@pendraggon87/short-primer-on-spf-dkim-and-dmarc-9827eb2f359d)
 > [SPF Records For ClickDimensions
@@ -503,7 +519,7 @@ universidadviu.com. TXT "v=spf1 mx ip4:5.57.227.88 include:spf.planeta.es includ
 ...
 ```
 
-- Emails from `universidadviu.com` can be send from IP `5.57.227.88` and whatever is configured in `spf.planeta.es` or `_spf.explore-blue.com`
+- Emails from `universidadviu.com` can be sent from IP `5.57.227.88` and whatever is configured in `spf.planeta.es` or `_spf.explore-blue.com`
 - If you receive an email NOT from these IPs:
     - `~all` means soft fail and `-all` means hard fail. Your email client might show warnings for soft fail and classify the email as spam for hard fails.
     - `+all` means allow all mail to pass and `?all` means neutral. Not recommended, equivalent to not having SPF
@@ -516,7 +532,7 @@ The receiving **server** checks the digital signature of the sending **server**
 
 Your server (not you!) authenticates the content received from the sending **server**, not the sending **user**!
 
-i.e.: your email provider authenticates than an email sent from <someone@gmail.com> was not modified since it left `gmail.com`
+i.e.: your email provider authenticates that an email sent from <someone@gmail.com> was not modified since it left `gmail.com`
 
 ![bg right:40% w:90%](images/BEC/dkim-process.png)
 
@@ -548,32 +564,19 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blackboard.com;
 
 ## Verification process
 
-- Get the body content, run canocalization algorithm `c`, calculate the hash value (`bh`). Check.
+- Get the body content, run canonicalization algorithm `c`, calculate the hash value (`bh`). Check.
 - Concatenate the headers in `h` and the `dkim` header (removing `b` but not `bh`)
 - Download the server's public key from DNS using `d` and `s` (next slide)
 - Validate the digital signature
 
 ---
 
-Digital signature:
+Public key of the server, published in the DNS as `<selector>._domainkey.<domain>`:
 
 ```
-> dig blackboard.com TXT
+> dig sep2018._domainkey.blackboard.com TXT
 ...
-blackboard.com.		28800	IN	TXT	"v=spf1 include:
-_netblocks.blackboard.com ...
-
-> dig spf.blackboardconnect.com TXT
-...
-spf.blackboardconnect.com. 1800	IN	TXT	"v=spf1
-ip4:34.215.79.96
-ip4:34.213.216.156
-...
-DNS Record - sep2018._domainkey.blackboard.com
-Selector - sep2018
-Domain - blackboard.com 
-
-20210112.estudiantat-upc-edu.20210112.gappssmtp.com. 3600 IN TXT
+sep2018._domainkey.blackboard.com. 3600 IN TXT
 v=DKIM1;k=rsa;g=*;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvs5qVO9zW6c
 82vTZNGUA9YYZKfoxtSXGdG/+QEHe0Kg9D0wIuHobngn/+NmvYSmZ2KtdnQssTF93MhXBlQ8jX3
 mjndj0tIaW6Snsm0+q68sJdzA7NtJBr4ljcEQRjq3jI6RQUrhs9gJ1DaKtws3SXMR8M72pQIbku
@@ -605,16 +608,17 @@ Google uses another DKIM signature that uses other headers. This is probably a s
 
 > https://mailarchive.ietf.org/arch/msg/apps-discuss/_blROpC5GpEPk96nBqKoNUaO5rg/
 
-## DMRC: Domain-based Message Authentication, Reporting & Conformance
+## DMARC: Domain-based Message Authentication, Reporting & Conformance
 
-![center](https://dmarc.org/wp-content/uploads/2015/02/DMARC-2015-logo-small-202x110.png)
+![center](images/BEC/dmarc-logo.png)
 
 - An email authentication, policy, and reporting protocol
-- SPF + DKIM + check envelope and from header match
+- Passes if SPF **or** DKIM passes **and** its domain is aligned with the domain in the `From:` header
 - With DMARC you can tell the world how to handle the unauthorized use of your email domains by instituting a policy in your DNS
     - `p=none`: monitors your email traffic. No further actions are taken.
     - `p=quarantine`: sends unauthorized emails to the spam folder.
     - `p=reject`: unauthorized email doesn’t get delivered at all.
+- Since 2024, Google and Yahoo (and Microsoft since 2025) require SPF, DKIM and DMARC from bulk senders
 
 > https://dmarc.org/
 
@@ -628,7 +632,7 @@ Google uses another DKIM signature that uses other headers. This is probably a s
 
 Graphically shows to the user that the email passes DMARC
 
-It is configured in the DNS, fter a certification process
+It is configured in the DNS, after a certification process
 
 ![center w:30em](images/BEC/BIMI.png)
 
@@ -638,9 +642,9 @@ It is configured in the DNS, fter a certification process
 Technology|Use|If not configured...
 --|--|--
 SPF|Check the IP of the sender is allowed to send emails from this domain (envelope)|Anyone in the Internet can send an email "from" mycompany.com
-DKIM|Digital signature of emails sent from a domain (headers)|Anyone in the middle could change emails sent from mycompany.com
-DMARC|Check headers=envelope. Inform receivers about the recommended actions|Receivers "don't know what to do" if a email from mycompany.com doesn't pass SPF or DKIM
--|-|Emails from mydomain.com are going to be classified as "spam" or "suspicious" automatically
+DKIM|Digital signature of emails sent from a domain (headers and body)|Anyone in the middle could change emails sent from mycompany.com
+DMARC|Check that the `From:` header is aligned with SPF or DKIM. Inform receivers about the recommended actions|Receivers "don't know what to do" if an email from mycompany.com doesn't pass SPF or DKIM
+None|-|Emails from mycompany.com are going to be classified as "spam" or "suspicious" automatically
 
 List of authorized IPs, public key and policies are announced in the domain's DNS entry
 
@@ -652,19 +656,19 @@ Do not whitelist emails "from mycompany.com" if mycompany.com has not configured
 
 ## The bad news...
 
-- PGP is rarely used in real life
+- PGP and S/MIME are rarely used in real life
 - These mechanisms do not protect against an email sent from `macdonalds.com`: the attackers can configure SPF and DKIM too!
 - "*SPF passed*" means the envelope is allowed to send on behalf of that domain, **not the header**
-- "*DMARC passed*" means that all headers are ok, but it says nothing about the body: **the email can still contain malware**
+- "*DMARC passed*" means that the domain in the `From:` header is authenticated, but it says nothing about the rest of the email: **the email can still contain malware or a fraudulent request**
 
 ```
 Delivered-To: juan.vera@professor.universidadviu.com
 (...)
 Received: from out208-194.dm.aliyun.com (...)
-Received-SPF: pass (google.com: domain of prod@aliyun.com designates 340.505.208.394 as permitted sender)
+Received-SPF: pass (google.com: domain of prod@aliyun.com designates 203.0.113.194 as permitted sender)
 ...
 From: "Paul" <prod@kairo.com>
-Return-Path: "Paul" <prod@aliyun.com>
+Return-Path: <prod@aliyun.com>
 To: <juan.vera@professor.universidadviu.com>
 ```
 
@@ -676,7 +680,7 @@ To: <juan.vera@professor.universidadviu.com>
     - Si el atacante ha conseguido crear cuentas: b0ss@company.com también pasará el DKIM de company.com
     - Si el atacante ha conseguido las credenciales de boss@company.com pasará el DKIM de company.com
 
-Notice: the envelope is not shown by most email clients, we have to check directly in the SMTP server of inspect some of the headers that the server added. The SPF checks the envelope, and we can find the domain of the envelope there. Notice that, in the example, envelope and from header do not match
+Notice: the envelope is not shown by most email clients, we have to check directly in the SMTP server or inspect some of the headers that the server added. The SPF checks the envelope, and we can find the domain of the envelope there. Notice that, in the example, envelope and from header do not match
 -->
 
 ## Recommendations
@@ -689,14 +693,14 @@ Notice: the envelope is not shown by most email clients, we have to check direct
 </style>
 
 1. **Admins**
-    - Enable 2FA, disable legacy login
+    - Enable phishing-resistant MFA (FIDO2, passkeys), disable legacy login
     - Enable mailbox auditing
     - Regularly, check automatic rules
     - Train your users
 1. **Users**
     - Check the address of the other participant in the communication
     - Be careful if the address changes
-    - Be careful if the language of the other participants change
+    - Be careful if the language of the other participants changes
     - Many email clients do alert when an address changes
     - Many email clients do alert if an Internet header is spoofed
 
@@ -706,7 +710,8 @@ Notice: the envelope is not shown by most email clients, we have to check direct
 ---
 
 - [What is Business Email Compromise (BEC)? How Does it Work? ](https://www.tessian.com/blog/bec-business-email-compromise/), Tessian 2021
-- [Business Email Compromise](https://www.fbi.gov/scams-and-safety/common-scams-and-crimes/business-email-compromise) FBI 
+- [Business Email Compromise](https://www.fbi.gov/scams-and-safety/common-scams-and-crimes/business-email-compromise) FBI
+- [FBI Internet Crime Report 2024](https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf)
 - [Business Email Compromise Guide for O365](https://github.com/PwC-IR/Business-Email-Compromise-Guide/tree/main) - PwC 2021
 - [Phishing investigation](https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-phishing) - Microsoft 2023
 - [Anatomy of a Business Email Compromise Investigation](https://www.magnetforensics.com/blog/anatomy-of-a-business-email-compromise-investigation/?utm_source=Pardot&utm_medium=Email&utm_campaign=2021_MonthlyNewsletterDecember) - Magnet Forensics 2021

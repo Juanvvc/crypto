@@ -47,7 +47,7 @@ En este tema veremos cómo usar la criptografía para ofrecer el servicio de ano
 ---
 <!-- _class: with-success -->
 
-![center](images/anom/top-tips-to-combat-voip-eavesdropping.jpg)
+![center w:20em](images/anom/top-tips-to-combat-voip-eavesdropping.jpg)
 
 El protocolo [TLS](A2-protocolos.html) asegura que nadie que escuche pasivamente una comunicación pueda leerla (*confidencialidad*). También evita ataques activos man-in-the-middle (*integridad*, *autenticación*)
 
