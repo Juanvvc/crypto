@@ -32,10 +32,10 @@ Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
 
 1. [Introducción al cifrado de discos](#3)
 1. [BitLocker](#18)
-1. [FileVault](#28)
-1. [LUKS](#32)
-1. [Dispositivos USB y Pendrives](#36)
-1. [Recomendaciones](#42)
+1. [FileVault](#29)
+1. [LUKS](#33)
+1. [Dispositivos USB y Pendrives](#37)
+1. [Recomendaciones](#43)
 
 # Introducción al cifrado de discos
 <!-- _class: lead -->

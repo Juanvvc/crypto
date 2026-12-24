@@ -74,14 +74,14 @@ Intereses:
 
 ## Intrucciones de uso de las transparencias
 
-- Acceso directo HTML: <http://juanvvc.github.io/crypto>
+- Acceso directo HTML: <https://juanvvc.github.io/crypto>
     - Pulsa `p` para notas de presentación
     - Puedes "Imprimir a PDF" las presentaciones si usas Chrome o Edge, pero no en Firefox o Safari
 - Código Markdown: <https://github.com/juanvvc/crypto>
 
 Es muy recomendable seguir los enlaces que aparecen en la presentación
 
-[![Licencia de Creative Commons](https://i.creativecommons.org/l/by/4.0/88x31.png)](http://creativecommons.org/licenses/by/4.0/)
+[![Licencia de Creative Commons](images/generic/cc-by-88x31.png)](https://creativecommons.org/licenses/by/4.0/)
 
 ![bg right:40% w:100%](images/guia-transparencias.png)
 

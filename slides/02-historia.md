@@ -4,7 +4,7 @@ title: Criptografía - Historia de la criptografía
 author: Juan Vera
 keywords: historia,criptografía,cesar,vigenere,enigma,vernam,one-time-pad
 paginate: true
-footer:
+footer: '[Inicio](index.html)'
 headingDivider: 2
 theme: marp-viu
 math: mathjax
@@ -19,7 +19,9 @@ math: mathjax
 # Historia de la criptografía
 <!-- _class: first-slide -->
 
-Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
+Juan Vera del Campo
+
+<juan.vera@professor.universidadviu.com>
 
 ---
 
@@ -62,7 +64,7 @@ Los petisos en realidad hablan en español, pero usan su propio sistema de escri
 
 ## Textos Aljamiados
 
-![bg left:60%](https://upload.wikimedia.org/wikipedia/commons/8/83/Poema_de_Yusuf.jpg)
+![bg left:60%](images/historia/Poema_de_Yusuf.jpg)
 
 La [aljamía o alyamía](https://es.wikipedia.org/wiki/Aljam%C3%ADa) es la escritura con caracteres árabes de una lengua no árabe
 
@@ -81,7 +83,7 @@ Decimos que un cifrado es bueno si no podemos distinguirlo de una broma
 
 <!--
 
-El manuscrito Voynich podría ser una broma de textos sin sentido. Los expertos parecen hacer descartado que el manuscrito Voynich tenga un cifrado simple como el César. Aún así, han analizado los textos y han encontrado que siguen pautas estadísticas de un lenguaje real. El misterio sigue abierto.
+El manuscrito Voynich podría ser una broma de textos sin sentido. Los expertos parecen haber descartado que el manuscrito Voynich tenga un cifrado simple como el César. Aún así, han analizado los textos y han encontrado que siguen pautas estadísticas de un lenguaje real. El misterio sigue abierto.
 
 Imagen: https://upload.wikimedia.org/wikipedia/commons/9/93/Voynich_Manuscript_%2832%29.jpg
 
@@ -107,17 +109,17 @@ Existe una clave que es la que protege el mensaje. Idealmente: el mensaje no pue
 
 <!--
 
-¿Recordáis la máxima de Shanon y los principios de Kerckhoffs? "El adversario conoce el sistema". Es decir: los único que debe ser secreto (a parte del mensaje, claro) es la clave de cifrado/descifrado. Se tiene que asumir que el adversario conoce las funciones e() y d()
+¿Recordáis la máxima de Shannon y los principios de Kerckhoffs? "El adversario conoce el sistema". Es decir: lo único que debe ser secreto (aparte del mensaje, claro) es la clave de cifrado/descifrado. Se tiene que asumir que el adversario conoce las funciones e() y d()
 
 Aún no estaban preocupados de identificar con quién estaban hablando: "si conoce la clave, será un interlocutor legítimo".
 
-Nota: ¿Cifrar o encriptar? En este curso llamaremos a la ciencia "criptogafía" y al acto "cifrado". Encontrarás gente que utiliza "encriptar" como sinónimo de "cifrar". La RAE ha aceptado recientemente el verbo "encriptar", pero la polémica sobre si usar o no ese verbo sigue abierta en nuestro sector.
+Nota: ¿Cifrar o encriptar? En este curso llamaremos a la ciencia "criptografía" y al acto "cifrado". Encontrarás gente que utiliza "encriptar" como sinónimo de "cifrar". La RAE recoge el verbo "encriptar", pero la polémica sobre si usar o no ese verbo sigue abierta en nuestro sector.
 -->
 
 ## Mecanismos clásicos de cifrado
 
 - Cifrados por **sustitución**: cambiar una letra por otra.
-    - Monoalfabéticos: mismo algoritmo para toda las letras
+    - Monoalfabéticos: mismo algoritmo para todas las letras
     - Polialfabéticos: algoritmos diferentes para cada letra
     - Características: **confusión**, S-boxes
 - Cifrados por **transposición**: mover letras de sitio
@@ -165,20 +167,20 @@ Fíjate:
 - En el segundo caso, las letras A y L se cifran diferente cada vez
 - En el tercer caso, son las mismas letras pero desordenadas
 
-El cifrado con XOR es un tipo de cifrado polialfabético
+El cifrado XOR con una clave que se repite es un tipo de cifrado polialfabético
 -->
 
 ## Transposición: escítala griega
 
-![bg left:40% w:90%](https://upload.wikimedia.org/wikipedia/commons/5/51/Skytale.png)
+![bg left:40% w:90%](images/historia/Skytale.png)
 
 - Dos varas del mismo grosor
-- Envío: se enrolla una cinta de forma espiral a uno de los bastones y se escribía el mensaje longitudinalmente.
+- Envío: se enrollaba una cinta de forma espiral a uno de los bastones y se escribía el mensaje longitudinalmente.
 - Recepción: se enrollaba la cinta en la vara gemela para leer el mensaje original
 - https://es.wikipedia.org/wiki/Esc%C3%ADtala
 
 <!-- 
-Recordad: la criptografía quiere mejorar la dispersión y la difusión del mensaje original. La transposición simple como la de la escítala ayuda en ambos casos.
+Recordad: la criptografía busca confusión y difusión. La transposición simple, como la de la escítala, aporta difusión: reparte cada letra del mensaje original por el texto cifrado.
 
 Prácticamente todos los algoritmos actuales de cifrado simétrico utilizan sistemas de transposición como uno de los pasos del cifrado.
 
@@ -193,7 +195,7 @@ Imagen: https://upload.wikimedia.org/wikipedia/commons/5/51/Skytale.png
 - Es más antiguo que los romanos: incluso [la Biblia](https://es.wikipedia.org/wiki/Atbash) incluye palabras con cifrado de sustitución
 
 <!--
-Desde tiempos de los romanos, el cifrado por excelencia hasta la década de los '70  ha sido algún tipo de cifrado por sustitución más o menos complejo. Los estudiaremos a continuación con más detalle en el resto de capítulos
+Desde tiempos de los romanos, el cifrado por excelencia hasta la década de los '70 ha sido algún tipo de cifrado por sustitución más o menos complejo. Los estudiaremos a continuación con más detalle en el resto de capítulos
 
 Imagen: https://upload.wikimedia.org/wikipedia/commons/2/2b/Caesar3.svg
 -->
@@ -218,8 +220,8 @@ Fuerza bruta, análisis frecuencial y fortaleza de un algoritmo
 
 ## Historia
 
-- Leyenda: Julio César lo usaba para comunicarse con sus generales
-- Como todos los cifrados de sustitución monalfabética, se descifra con facilidad y en la práctica no ofrece apenas seguridad en la comunicación.
+- Según Suetonio, Julio César lo usaba con un desplazamiento de 3 letras para comunicarse con sus generales
+- Como todos los cifrados de sustitución monoalfabética, se descifra con facilidad y en la práctica no ofrece apenas seguridad en la comunicación.
 
 El cifrado César forma parte de sistemas más complejos de cifrado y su estudio sirve para entender por qué los cifrados fallan.
 
@@ -259,7 +261,7 @@ $$
 ## Descifrado
 
 $$
-m' = d(k, d) = c - k \mod {26} = e(26 - k \mod 26, c)
+m' = d(k, c) = c - k \mod {26} = e(26 - k \mod 26, c)
 $$
 
 Giramos la tabla. Fíjate: para $k=3$, el descifrado es equivalente a cifrar con $k'=26-3=23$:
@@ -289,7 +291,7 @@ Fuerza bruta y algoritmos rotos
 
 ## Descifrar un texto probando todas las claves posibles
 
-**Ataque de fuerza bruta**: probar todas las  claves hasta que encontremos la "buena":
+**Ataque de fuerza bruta**: probar todas las claves hasta que encontremos la "buena":
 
 ![center](images/conceptos/bruteforce.png)
 
@@ -299,7 +301,7 @@ $0\leq k < 26$ , así que podemos probar las 26 claves una a una: **ataque de fu
 
 > https://www.imperva.com/learn/application-security/brute-force-attack/
 
-<!-- Observación en el César clásico, de media, tenemos que probar solo 13 claves: ¡la mitad! -->
+<!-- Observación: en el César clásico, de media, tenemos que probar solo 13 claves: ¡la mitad! -->
 
 ---
 
@@ -314,13 +316,13 @@ Descifrada una carta encriptada de las guerras carlistas escrita en Bizkaia
 <!--
 José Ramón Cuesta, archivero, investigador y escritor, que explica que el mensaje "está codificado mediante el sistema de sustitución simple o de letras emparejadas". Para poder interpretarlo hay que sustituir cada letra por su par. Cada vez que aparece una a hay que sustituirla por una eme, la be por una ene y la ce por una o. Y así de forma sucesiva.
 
-Es decir, es un César con k=12. Fíjate en algunas curiosidades típicas en el ámbito militar para simplificar el proceso de cifrado manual:
+Es decir, es un César con k=12. Como el alfabeto reducido tiene 24 letras, desplazar 12 es su propio inverso: cifrar y descifrar es lo mismo, y por eso son "letras emparejadas". Fíjate en algunas curiosidades típicas en el ámbito militar para simplificar el proceso de cifrado manual:
 
 "no tiene en cuenta la uve, sustituida por la be, que es representada por la ene. Tampoco consta la ka ni la eñe. La u sirve para representar tanto la i latina como la i griega."
 
 Estas simplificaciones de letras dependen de la lengua original. Fíjate también que para interpretar el texto necesitas información de contexto, porque son telegramas y no novelas. Estas características (letras de menos, jerga) ya no las estudia la criptografía moderna aunque sí que sean necesarias para interpretar correctamente un mensaje, y fueron importantes para descifrar textos en el pasado. Por ejemplo con la máquina enigma, como veremos más tarde.
 
-Además, la forma del papel sugiere que estaba oculto en algún sitio y tenía esa forma para que no fuese reconocible. Sí que hay un rama de la criptografía moderna que estudia cómo ocultar un mensaje: la esteganografía.
+Además, la forma del papel sugiere que estaba oculto en algún sitio y tenía esa forma para que no fuese reconocible. Sí que hay una rama de la criptografía moderna que estudia cómo ocultar un mensaje: la esteganografía.
 -->
 
 
@@ -348,16 +350,18 @@ Images: free for commercial use:
 
 Posibles defensas contra la fuerza bruta:
 
-- **Cerradura**: aumentando el tamaño de la clave, el atacante pasará más tiempo intentanto abrir la cerradura
+- **Cerradura**: aumentando el tamaño de la clave, el atacante pasará más tiempo intentando abrir la cerradura
 - **Tarjeta**: limitamos el número de intentos antes de bloquear la tarjeta, o hacemos que cada intento cueste dinero
 
-Que el descifrado sea costoso tiene el problema de que también le costará al receptor, que descifra legítimamente. Actualmente no se recomienda esta estrategia
+Que el descifrado sea costoso tiene el problema de que también le costará al receptor, que descifra legítimamente. En el cifrado no se recomienda esta estrategia
 
 Estrategia actual: **obligar al atacante a que tenga que probar muchas claves**
 
 <!--
 
-Por supuesto, el atacante puede intentar usar una llave maestra, o robar el PIN con ingeniería social. Ese tipo de ataques o bien es "romper un algoritmo" o bien "usar canales laterales". No vamos a considerarlos por ahora, vamos a considerar que los sistemas se usan cómo se han diseñado
+Excepción: con las contraseñas sí hacemos que cada intento sea costoso. Las funciones como bcrypt o Argon2 son lentas a propósito: al usuario legítimo le da igual esperar un instante, pero el atacante que prueba millones de contraseñas tarda millones de veces más. Lo veremos en el [tema 11](11-autenticacion.html).
+
+Por supuesto, el atacante puede intentar usar una llave maestra, o robar el PIN con ingeniería social. Ese tipo de ataques o bien es "romper un algoritmo" o bien "usar canales laterales". No vamos a considerarlos por ahora, vamos a considerar que los sistemas se usan como se han diseñado
 
 -->
 
@@ -373,11 +377,11 @@ Contraseñas: podemos aumentar el tamaño de clave aumentando tanto el número c
 
 Tipo|Ejemplo|# de claves diferentes|Tamaño en bits
 --|--|--|--
-PIN de 4 números|3659|10000|$log_2(10000)\approx13\ bits$|
-4 letras mayúsculas|CASA|614656|$log_2(614656)\approx\ 19 bits$
-4 letras + especiales|Ca*4|33362176|25 bits
-5 letras + especiales|Ca*4S|2535525376|32 bits
-41 letras + especiales|o18uIo=...9f89fdA!S|$10^{77}$|256 bits
+PIN de 4 números|3659|$10^4$|$\log_2(10^4)\approx 13$ bits
+4 letras mayúsculas|CASA|$27^4 = 531\,441$|$\log_2(531\,441)\approx 19$ bits
+4 caracteres cualesquiera|Ca*4|$76^4\approx 3{,}3\cdot 10^7$|25 bits
+5 caracteres cualesquiera|Ca*4S|$76^5\approx 2{,}5\cdot 10^9$|31 bits
+41 caracteres cualesquiera|o18uIo=...9f89fdA!S|$10^{77}$|256 bits
 54 mayúsculas|KJASWE...SAJKSAJF|$10^{77}$|256 bits
 77 números|923821321...12998|$10^{77}$|256 bits
 
@@ -387,11 +391,13 @@ Medir las claves en bits nos permite comparar "su fortaleza": mismo número de b
 
 <!--
 
+"Caracteres cualesquiera": 76 símbolos posibles (27 mayúsculas, 27 minúsculas, 10 números y 12 caracteres especiales)
+
 Fíjate en estos casos:
 
-- a mismo número de caracteres, mayores posibilidades (números...) aumenta el tamaño en bits
-- a mismo número de posibilidades, aumentar el número de caracter aumenta el tamaño en bits
-- una contraseña de 54 letras mayúsculas tiene el mismo número de bits que una contraseña de letras minúsculas, mayúscuas, números y caracteres especiales: misma seguridad
+- con el mismo número de caracteres, aumentar los símbolos posibles (añadir números...) aumenta el tamaño en bits
+- con los mismos símbolos posibles, aumentar el número de caracteres aumenta el tamaño en bits
+- una contraseña de 54 letras mayúsculas tiene el mismo número de bits que una de 41 caracteres con minúsculas, mayúsculas, números y caracteres especiales: misma seguridad
 
 -->
 
@@ -403,7 +409,7 @@ Cada vez que aumentamos un bit se dobla el número de claves posibles
 
 Eso tiene un crecimiento exponencial: rápidamente llegamos a números enormes
 
-Veremos que claves de 256 bits es el estándar actual para tamaño de clave
+Las claves simétricas actuales tienen 128 o 256 bits
 
 
 ![bg left](images/historia/rice.jpg)
@@ -412,26 +418,26 @@ Veremos que claves de 256 bits es el estándar actual para tamaño de clave
 
 ## Fuerza bruta
 
-- En una CPU "estándar" se prueban 1.000.000 clave/CPU/s
-- es decir: $10^6$ clave/CPU/s
-- es decir: se prueban $10^9$ claves/s en 1000 CPU
-- es decir: se prueban 3.6 * $10^{12}$ claves/h en 1000 CPU
-- en AWS EC2 una *c4.large* cuesta 10 céntimos/h
-- es decir $3.6\ 10^{11}$ claves/€/h
+Hagamos cuentas con cifras redondas:
+
+- Una CPU prueba unas $10^7$ claves por segundo
+- Alquilar una CPU en la nube cuesta unos 0,36 €/h, es decir, $10^{-4}$ € por segundo
+- Con 1 € pagamos $10^4$ segundos de CPU: **1 € ≈ $10^{11}$ claves**
+- Con 1000 CPU en paralelo tardamos 1000 veces menos, pero el coste es el mismo
 
 Si tenemos capacidad de diseñar/fabricar $d()$ en hardware ([ASIC](https://en.wikipedia.org/wiki/Application-specific_integrated_circuit)) los costes bajan después de un periodo de amortización
 
-<!-- Estos cálculos están desactualizados y son más rápidos cada año. En cualquier caso sirven para hacernos una idea de lo rápido que pueden hacer fuerza bruta los ordenadores actuales -->
+<!-- Son cifras redondas para hacer cuentas, no medidas reales: una CPU con instrucciones AES puede ser más rápida, una GPU mucho más, y los precios cambian cada año. En cualquier caso sirven para hacernos una idea del orden de magnitud -->
 
 ---
 
-Alquilando equipos en la nube por segundos, con un euro cada segundo podemos probar $10^{11}$ claves
+Con un euro podemos probar $10^{11}$ claves
 
-Si estimamos que nuestro "secreto" vale 1000 €: nos hacen falta un sistema criptográfico que permita escoger entre $10^{14}$ claves diferentes para guardar el secreto durante una hora. 
+Si nuestro "secreto" vale 1000 €, al atacante le sale rentable gastar hasta 1000 €: $10^{14}$ claves. Un sistema con menos claves no protege ese secreto
 
-Nota que $10^{14}\approx 2^{48}$. Se dice que este sistema tiene una fortaleza de 48 bits: un atacante tiene que probar $2^{48}$ claves si quiere romperlo por fuerza bruta
+Nota que $10^{14}\approx 2^{47}$. Se dice que este sistema tiene una fortaleza de 47 bits: un atacante tiene que probar $2^{47}$ claves si quiere romperlo por fuerza bruta
 
-Observa: aumentando el número de bits de la clave aumentamos exponencialmente el tiempo necesario para romper el sistema. Con 128 bits... necesitaríamos miles de años.
+Observa: aumentando el número de bits de la clave aumentamos exponencialmente el coste de romper el sistema. Con 128 bits, $2^{128}\approx 3{,}4\cdot 10^{38}$ claves, costaría unos $3\cdot 10^{27}$ €: más de $10^{13}$ veces el PIB mundial
 
 ## Fortaleza de un algoritmo
 <!-- _class: with-success -->
@@ -442,7 +448,11 @@ Para comparar la seguridad de los algoritmos usamos el concepto de **fortaleza**
 
 En los algoritmos bien diseñados, **su fortaleza depende solo del tamaño de la clave**: claves más largas tienen una fortaleza mayor
 
-**La fortaleza o seguridad de un algoritmo es el tamaño en bits de su espacio de claves.** Es decir, el número de claves diferentes posibles que se tienen que probar para romperlo por fuerza bruta. Normalmente se expresa en bits.
+**La fortaleza (*security strength*) de un algoritmo es el número de operaciones, en bits, que necesita el mejor ataque conocido para romperlo.** Si el mejor ataque es la fuerza bruta, coincide con el tamaño en bits de su espacio de claves
+
+<!--
+Ejemplos: AES-128 tiene una fortaleza de 128 bits, porque no se conoce nada mejor que la fuerza bruta. DES tiene 56 bits de clave y 56 de fortaleza, pero hoy se rompe por fuerza bruta en horas. RSA con claves de 2048 bits solo tiene una fortaleza de unos 112 bits, porque hay ataques mucho mejores que probar todas las claves.
+-->
 
 
 
@@ -450,10 +460,10 @@ En los algoritmos bien diseñados, **su fortaleza depende solo del tamaño de la
 
 Ejemplos:
 
-- Si el atacante tiene que romper César por fuerza bruta, tiene que probar 28 contraseñas diferentes: entre 4 y 5 bits de fortaleza
+- Si el atacante tiene que romper César por fuerza bruta, tiene que probar 26 claves diferentes: entre 4 y 5 bits de fortaleza
 - Si el atacante tiene que probar $2^{48}$ claves para romper un algoritmo, este algoritmo tiene fortaleza 48 bits
 
-Los algoritmos actuales tienen fortalezas de 128 ó 256 bits, pero ya veremos esto con más detalles en sesiones posteriores
+Los algoritmos actuales tienen fortalezas de 128 o 256 bits, pero ya veremos esto con más detalle en sesiones posteriores
 
 ## Aumentando el espacio de claves en César: mapeo aleatorio
 
@@ -467,7 +477,7 @@ X &\rightarrow F \\
 Y &\rightarrow B \\
 Z &\rightarrow	M \\
 A &\rightarrow	Y \\
-B &\rightarrow	B
+B &\rightarrow	Q
 \end{aligned}
 $$
 
@@ -495,13 +505,13 @@ uhhpsodcdgd sru rwud ohwud
 
 https://www.dcode.fr/caesar-cipher
 
-Si el mensaje es suficientemente largo, **podemos analizar la frecuencia de aparición de los carácteres**
+Si el mensaje es suficientemente largo, **podemos analizar la frecuencia de aparición de los caracteres**
 
-<!-- No recuerdo qué cifré aquí, ni con que clave, pero no parece difícil descubrirlo.
+<!-- Solución: es un César con k=3, y el texto es el inicio del artículo de Wikipedia sobre el cifrado César, sin tildes: "En criptografia, el cifrado Cesar, tambien conocido como cifrado por desplazamiento..."
 
 - Hay letras solas, que en castellano solo pueden ser a, y, o. También e, u, pero es muy improbable. Cualquier otra letra será aún más improbable. Por eso la criptografía clásica en realidad nunca ha usado espacios: da mucha información al adversario
-- Haciendo análisis de frecuencias, la h aparece muchas veces: es muy probable que sea a ó e
-- Los dígrafos hv gh (varias veces...) podrían ser es, el, me, le ó se
+- Haciendo análisis de frecuencias, la h aparece muchas veces: es muy probable que sea a o e
+- Los bigramas hv gh (varias veces...) podrían ser es, el, me, le o se
 
 **La información de contexto nos ayuda a descifrar (espacios, lenguaje...)**. Eso también pasa en una web actual: ¿qué es lo que tiene un mensaje cifrado a un banco inmediatamente después de visitar una tienda?
 -->
@@ -516,7 +526,7 @@ Si el mensaje es suficientemente largo, **podemos analizar la frecuencia de apar
 ## Rotura de algoritmos criptográficos
 <!-- _class: with-success -->
 
-El cifrado César, incluso con mapeos aleatorios, lleva roto como mínimo desde el siglo IX, cuando Al-Kindi describió por primera vez el análisis de frecuencia contra el cifrado César
+La sustitución monoalfabética, incluso con mapeos aleatorios, lleva rota como mínimo desde el siglo IX, cuando Al-Kindi describió por primera vez el análisis de frecuencias
 
 Es decir: no es necesario probar todas las claves ciegamente. Por ejemplo, podemos descartar todas aquellas que darían un texto con un número imposible de Z
 
@@ -558,21 +568,21 @@ Imagen: https://i1.wp.com/nozdr.ru/_media/games/quest/for/cipher/marshrut.png
 
 ![bg left:50% w:90%](images/historia/tabula-rasa.svg)
 
-Johannes Trithemius en 1508, con el primer libro conocido dedicado a la criptografía, inició el sistema de cifrados polialfabéticos...
+Johannes Trithemius escribió en 1508 *Polygraphia* (impresa en 1518), el primer libro impreso dedicado a la criptografía, y popularizó los cifrados polialfabéticos...
 
 ...al principio sin clave.
 
-<!-- La primetra letra del mensaje se cifra con la primera columna, la segunda con la segunda... y así. ¡El texto ya no es analizable por frecuencias!
+<!-- La primera letra del mensaje se cifra con la primera columna, la segunda con la segunda... y así. ¡El texto ya no es analizable con un simple análisis de frecuencias!
 
-Pero no comple la máxima de Shanon: el sistema es seguro solo mientras que la table se mantenga en secreto.
+Pero no cumple la máxima de Shannon: el sistema es seguro solo mientras que el método se mantenga en secreto.
 
-La tabula recta abrió el camino de los cifrados polialfabéticos. Solo unos 20 años después, Battista Bellaso añadió una clave al sistema -->
+El primer cifrado polialfabético conocido es anterior: Leon Battista Alberti lo describió hacia 1467, con su disco de cifrado. Unos 45 años después de Trithemius, Giovan Battista Bellaso añadió una clave al sistema -->
 
 ## Cifrado de Vigenère
 
 [Cifrado polialfabético de Giovan Battista Bellaso en 1553](https://es.wikipedia.org/wiki/Cifrado_de_Vigen%C3%A8re), pero atribuido a Vigenère
 
-![bg right:30%](https://upload.wikimedia.org/wikipedia/commons/1/1a/Vigenere.jpg)
+![bg right:30%](images/historia/Vigenere.jpg)
 
 $k$ ahora será una secuencia de números.
 
@@ -585,7 +595,7 @@ Habitualmente "la clave" son las letras que cifran una letra "índice", normalme
 $k=e(\{23,8,3\}, AAA) =XID$
 
 <!--
-Fíjate: el "tabula recta" es un Vigenère con una clave fija que se se puede cambiar $k=ABCD...WXYZ$
+Fíjate: el "tabula recta" es un Vigenère con una clave fija que no se puede cambiar $k=ABCD...WXYZ$
 -->
 
 ---
@@ -593,7 +603,7 @@ Fíjate: el "tabula recta" es un Vigenère con una clave fija que se se puede ca
 
 $c_i = e(k, m_i) = m_i + k_{(i \mod ||k||)} \mod 26$
 
-$m'_i = d(k, d_i) = c_i - k_{(i \mod ||k||)} \mod 26$
+$m'_i = d(k, c_i) = c_i - k_{(i \mod ||k||)} \mod 26$
 
 Siendo $||k||$ la longitud de la clave
 
@@ -616,10 +626,10 @@ EWO XUX KLR
 
 ...aunque ya había expertos en romperlo en el siglo XIX
 
-Ejemplo de uso: https://www.youtube.com/watch?v=cAN9ll_XolQ Nota: en el video usa "X" como índice, en la dispositiva anterior usábamos "A"
+Ejemplo de uso: https://www.youtube.com/watch?v=cAN9ll_XolQ Nota: en el vídeo usa "X" como índice, en la diapositiva anterior usábamos "A"
 
 <!--
-Images: https://people.duke.edu/~ng46/collections/crypto-disk-us-ww1-front.jp
+Images: https://people.duke.edu/~ng46/collections/crypto-disk-us-ww1-front.jpg
 -->
 
 ## Ejemplo
@@ -630,35 +640,35 @@ https://www.dcode.fr/vigenere-cipher
 
 <!-- clave: SESAME
 
-Ahora el análisis frecuencil es mucho más complejo... ¡pero podemos agrupar los textos en grupos de 6 y aplicar frecuencias a cada columna!
+Ahora el análisis frecuencial es mucho más complejo... ¡pero podemos agrupar los textos en grupos de 6 y aplicar frecuencias a cada columna!
 
-¿Por qué 6? No lo sabemos. Podemos probar, o buscar ciclos (que son comunes) y estimar la longitud de la clabe. En ejemplo, la w está muchas veces en grupos de palabras solos: ¿quizá es la E cifrada con una de esas S de la clave?
+¿Por qué 6? No lo sabemos. Podemos probar, o buscar ciclos (que son comunes) y estimar la longitud de la clave. Por ejemplo, la w está muchas veces en grupos de palabras solos: ¿quizá es la E cifrada con una de esas S de la clave?
 
 -->
 
-## Seguridad de Vigenére
+## Seguridad de Vigenère
 
-Ahora el espacio de claves es (clave de 3 carácteres):
+Ahora el espacio de claves es (clave de 3 caracteres):
 
 $$
 \begin{aligned}
-0 &<k<26^3 \\
-0 &<k<17576
+0 &\leq k<26^3 \\
+0 &\leq k<17576
 \end{aligned}
 $$
 
 Se puede aumentar el espacio de claves indefinidamente con contraseñas más largas.
 
-Para contraseñas de $n$ carácteres:
+Para contraseñas de $n$ caracteres:
 
 $$
-0<k<26^n
+0\leq k<26^n
 $$
 
-Ejemplos :
+Ejemplos, con $10^{11}$ claves por euro:
 
-- Si $n=8$, existen $26^8 = 2·10^{11}$ claves diferentes. Coste de fuerza bruta: 0,5 €
-- Si $n=16$, existen $26^{16} = 4·10^{22}$ claves diferentes. Coste: 100 mil millones de €
+- Si $n=8$, existen $26^8 \approx 2·10^{11}$ claves diferentes. Coste de fuerza bruta: 2 €
+- Si $n=16$, existen $26^{16} \approx 4·10^{22}$ claves diferentes. Coste: 400 000 millones de €
 
 ---
 <!-- _class: with-success -->
@@ -667,7 +677,7 @@ Vulnerabilidad: la repetición de la clave, que además es de longitud adivinabl
 
 Si segmentamos el texto cifrado de acuerdo a la longitud de la contraseña, cada fragmento de texto mostrará las mismas estadísticas del idioma (cifrado César)...
 
-Sólo hace falta adivinar la longitud de la "contraseña" ([Hamming](https://crypto.stackexchange.com/questions/8115/repeating-key-xor-and-hamming-distance/8118#8118), [Kasiski](https://en.wikipedia.org/wiki/Kasiski_examination)) o...
+Solo hace falta adivinar la longitud de la "contraseña" ([Hamming](https://crypto.stackexchange.com/questions/8115/repeating-key-xor-and-hamming-distance/8118#8118), [Kasiski](https://en.wikipedia.org/wiki/Kasiski_examination)) o...
 
 ...como el espacio de longitudes será probablemente limitado, podemos probarlos uno por uno hasta que tenemos una estadística reconocible.
 
@@ -685,17 +695,17 @@ Vigenère está también roto. Su análisis es más laborioso que César, pero n
 - Muy sencilla de transportar y operar
 - [Ejemplo de uso](https://www.101computing.net/enigma-machine-emulator/)
 
-![bg right:40%](https://upload.wikimedia.org/wikipedia/commons/3/36/Arthur_Scherbius_1.jpg)
+![bg right:40%](images/historia/Arthur_Scherbius_1.jpg)
 
 
 <!--
 Entreguerras, guerra civil española, ejército alemán. En la guerra civil española, el bando sublevado utilizaba la versión comercial (que los ingleses sabían leer)
 
-Fijate:
+Fíjate:
 
 - Los rotores podían extraerse e intercambiar sus posiciones
 - Los rotores podían empezar en cualquier letra
-- El panel conectaba (o no) pares de letra entre sí. Al principio tenía 4 cables, luego aumentó a 6. El panel era exclusivo de la versión militar.
+- El panel conectaba (o no) pares de letras entre sí. Al principio tenía 6 cables, y desde 1939, 10. El panel era exclusivo de la versión militar.
 
 La clave era: posición de los rotores, letras iniciales en los rotores, posición de los cables. Todo esto cambiaba cada día.
 
@@ -706,7 +716,7 @@ Además, para evitar que todos los alemanes usasen cada día la misma clave en t
 ---
 <!-- _class: center -->
 
-![w:18em](images/historia/maquina-enigma.jpg) ![h:20em](https://upload.wikimedia.org/wikipedia/commons/6/6c/Enigma-action.svg)
+![w:18em](images/historia/maquina-enigma.jpg) ![h:20em](images/historia/Enigma-action.svg)
 
 <!-- 
 
@@ -732,7 +742,7 @@ Los aliados tenían copias de la versión comercial pero no la versión militar.
 
 Protocolo alemán de uso:
 
-![bg left:50%](https://upload.wikimedia.org/wikipedia/commons/8/82/Kenngruppenheft.jpg)
+![bg left:50%](images/historia/Kenngruppenheft.jpg)
 
 - La posición de los rotores se cambiaba cada día
 - Parte de la clave la escogían los operadores de radio y se enviaba por las ondas al inicio
@@ -741,30 +751,31 @@ Protocolo alemán de uso:
 ---
 
 
-Se rompió "por mal uso", no porque el sistema fuese inseguro:
+Se rompió sobre todo "por mal uso", y por un fallo de diseño:
 
 - Los rotores se cambiaban cada día: no hace falta probar nada de la configuración de ayer.
 - Parte de la clave la escogían los operadores de radio:
     - se enviaba por ondas radio al inicio... **dos veces** (aunque esto cambió en 1940)
-    - Los operadores en medio de una guerra no siempre escogían claves perfectamente aleatorias. A veces era AAA, ó ABC...
+    - Los operadores en medio de una guerra no siempre escogían claves perfectamente aleatorias. A veces era AAA, o ABC...
 - El texto era natural: *nada que reportar*, *hitler*, *meteorología*... aparecían con mucha frecuencia
+- Fallo de diseño: por el reflector, una letra nunca se cifraba como sí misma. Eso permitía descartar posiciones del texto conocido
 
-![bg left:30%](https://upload.wikimedia.org/wikipedia/commons/f/f5/Turing-statue-Bletchley_14.jpg)
+![bg left:30%](images/historia/Turing-statue-Bletchley_14.jpg)
 
 > [Errores humanos, la razón por la cual la máquina Enigma no era impenetrable](https://www.unocero.com/ciencia/errores-humanos-la-razon-por-la-cual-la-maquina-enigma-no-era-impenetrable/)
 
 <!--
 
-En la película, se dice que "hitler" es la palabra que siempre que se repetía. En realidad, "nada que reportar" e "informe metereológico" eran las frases más habituales, y las que se utilizaron para romper el cifrado
+En la película, se dice que "hitler" es la palabra que siempre se repetía. En realidad, "nada que reportar" e "informe meteorológico" eran las frases más habituales, y las que se utilizaron para romper el cifrado
 
 -->
 
 ---
-![bg left:50%](https://upload.wikimedia.org/wikipedia/commons/5/5c/Bombe-rebuild.jpg)
+![bg left:50%](images/historia/Bombe-rebuild.jpg)
 
 Una vez reducido el espacio de clave, identificados qué textos es probable que apareciesen y otros atajos...
 
-...el cifrado del día se podía romper por fuerza bruta en 20 minutos, cada mañana, utilizando una batería de máquinas llamada ["Bombe"](https://www.youtube.com/watch?v=6178TGqHkH0)
+...la clave del día se podía romper por fuerza bruta cada mañana con una batería de máquinas llamadas ["Bombe"](https://www.youtube.com/watch?v=6178TGqHkH0): cada una comprobaba todas las posiciones de un orden de rotores en unos 20 minutos
 
 La Bombe fue creada por [el equipo de Alan Turing](https://en.wikipedia.org/wiki/Bombe) basándose en trabajos previos de [Marian Rejewski](https://en.wikipedia.org/wiki/Bomba_(cryptography))
 
@@ -791,21 +802,24 @@ header: Confidencialidad perfecta
 One-time-pad (cifrado Vernam)
 
 ## Confidencialidad perfecta
+<!-- _class: smaller-font -->
 
-![bg left:40%](https://upload.wikimedia.org/wikipedia/commons/4/4d/Lorenz-SZ42-2.jpg)
+![bg left:40%](images/historia/Lorenz-SZ42-2.jpg)
 
 **Seguridad perfecta o incondicional**: no se puede deducir ninguna propiedad del texto original en claro, incluso aunque el atacante tenga recursos infinitos (tiempo, dinero)
 
-- [Gilbert Vernam](https://es.wikipedia.org/wiki/Gilbert_Vernam) inventó y patentó una máquina de cifrado en 1917
-- Shannon demostró en 1945 que esa máquina tenía cifrado perfecto
-- En la foto, [la máquina de Lorenz](https://es.wikipedia.org/wiki/C%C3%B3digo_Lorenz), usada por los alemanes para secretos de alto nivel
+- [Gilbert Vernam](https://es.wikipedia.org/wiki/Gilbert_Vernam) inventó una máquina de cifrado en 1917 (patentada en 1919). Joseph Mauborgne propuso que la clave fuese aleatoria y de un solo uso
+- Shannon demostró en 1945 (publicado en 1949) que ese sistema tenía cifrado perfecto
+- En la foto, [la máquina de Lorenz](https://es.wikipedia.org/wiki/C%C3%B3digo_Lorenz), usada por los alemanes para secretos de alto nivel. Ojo: no era un cifrado perfecto
 
-> [Communication Theory of Secrecy Systems](http://netlab.cs.ucla.edu/wiki/files/shannon1949.pdf), Claude E. Shannon, Bell System Technical Journal, vol.28-4, page 656--715, Oct. 1949.
+> [Communication Theory of Secrecy Systems](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x), Claude E. Shannon, Bell System Technical Journal, vol.28-4, page 656--715, Oct. 1949.
 
 <!-- 
 excepto la longitud... y el momento de enviarlo, ...y el número de mensajes
 
-La fotogradía no es la máquina patentada por Vernam, sino la máquina de Lorenz, usada en la Segunda Guerra mundial por los alemanes para mensajes que necesitaban permanecer secretos mucho tiempo (comunicaciones dipomáticas, por ejemplo). La máquina de Lorentz era similar a la de Vernam
+La fotografía no es la máquina patentada por Vernam, sino la máquina de Lorenz, usada en la Segunda Guerra mundial por el alto mando alemán para mensajes de alto nivel. La máquina de Lorenz combinaba el mensaje con la clave mediante XOR, como la de Vernam, pero la clave la generaban unas ruedas: no era aleatoria, y los británicos la rompieron (Bill Tutte, y después la máquina Colossus).
+
+La máquina original de Vernam usaba una cinta de clave en bucle, que se repetía. Mauborgne propuso que la clave fuese aleatoria y no se repitiese nunca: eso es el one-time pad.
 -->
 
 ---
@@ -818,12 +832,14 @@ $$
 P[m|c] = P[m]
 $$
 
-<!-- Desde que los matemáticos entraron en la criptografía, existe definiciones de todos los términos tan exactas y formales como incomprensibles para un profano
+<!-- Desde que los matemáticos entraron en la criptografía, existen definiciones de todos los términos tan exactas y formales como incomprensibles para un profano
 
 Cosas que implica:
 
 - Lo que dijimos antes: dado un texto cifrado, no conocemos nada de su texto en claro
-- Dado un texto cifrado, el mensaje en claro podría ser cualquiera:
+- Dado un texto cifrado, el mensaje en claro podría ser cualquiera
+
+Estas definiciones formales están puestas para que veáis que detrás de todo lo que vemos existen unas matermáticas formales y precisas. Para esta asignatura no es necesario que os aprendáis las definiciones formales, solo que sepáis que existen
 -->
 
 ---
@@ -857,20 +873,20 @@ El castillo captura este mensaje: "Atacamos a las F"
 
 ---
 
-- La primera vez, el castillo no tiene forma saber a qué hora le atacarán ni aunque pruebe todas las claves. **Este cifrado es perfecto**
+- La primera vez, el castillo no tiene forma de saber a qué hora le atacarán ni aunque pruebe todas las claves. **Este cifrado es perfecto**
 - Pero puede aprovechar el primer mensaje para descifrar los siguientes que usen la misma clave:
     - Si no le han atacado a la 1, sabe que F no es 1
     - Si no le han atacado a las 2, sabe que F no es 2
     - Si le atacan a las 3, sabe que F es 3
 - Tras cada ataque, los atacantes tienen que cambiar qué significan las letras. **La clave solo puede usarse una vez**.
-- Si el castillo intercepta un mensaje tio HK, sabe que H es 1 ó 2 porque no existe la "hora 37": el mapeo tiene que ser completo. Es decir, **la clave tiene que ser tan larga como el mensaje**
+- Si el castillo intercepta un mensaje tipo HK, sabe que H es 1 o 2 porque no existe la "hora 37": el mapeo tiene que ser completo. Es decir, **la clave tiene que ser tan larga como el mensaje**
 
 ## Condiciones de la confidencialidad perfecta
 <!-- _class: with-warning -->
 
-Shanon (1949) demostró que para tener confidencialidad perfecta el sistema de cifrado tienen que cumplir obligatoriamente las siguientes características:
+Shannon (1949) demostró que para tener confidencialidad perfecta el sistema de cifrado tiene que cumplir obligatoriamente las siguientes características:
 
-- La clave debe tan larga como el mensaje
+- La clave debe ser tan larga como el mensaje
 - La clave solo se usa una vez
 - Totalmente aleatoria
 
@@ -878,13 +894,13 @@ Problema: ¿cómo distribuimos estas claves tan largas?
 
 El cifrado perfecto no se puede descifrar, pero la necesidad de claves largas limita su uso
 
-> [Communication Theory of Secrecy Systems](http://netlab.cs.ucla.edu/wiki/files/shannon1949.pdf), Claude E. Shannon, Bell System Technical Journal, vol.28-4, page 656--715, Oct. 1949.
+> [Communication Theory of Secrecy Systems](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x), Claude E. Shannon, Bell System Technical Journal, vol.28-4, page 656--715, Oct. 1949.
 
 <!--
-En realidad esto ya se sabía antes de que Vernan inventase su máquina. Pero el invento de Vernan permitió usar este tipo de cifrado, y además Shannon acabó formalizando la teoría matemática que empezó la criptografía moderna
+En realidad esto ya se sabía antes de que Vernam inventase su máquina. Pero el invento de Vernam permitió usar este tipo de cifrado, y además Shannon acabó formalizando la teoría matemática que empezó la criptografía moderna
 -->
 
-## Convirtiendo Vigènere en cifrado perfecto: cifrado Vernam (*one time pad)*
+## Convirtiendo Vigenère en cifrado perfecto: cifrado Vernam (*one-time pad*)
 
 El cifrado de Vigenère sufría un problema similar al del César (aunque camuflado): manifestaba la estadística del mensaje en claro en el mensaje cifrado
 
@@ -892,17 +908,21 @@ Podemos evitar que se manifieste la estadística en el texto cifrado si utilizam
 
 ```
 Msg: ELMENSAJEQUEQUEREMOSCIFRARPUEDESERCUALQUIERA
-Key: LACLAVEDEBESERTANLARGACOMOELMENSAJEYSEREPITE
+Key: UYYAYLWCMZZCYJTHKPUKAZEHBHSMWDJZRIMFPONKBBHL
 
-Cif: PLOPNNEMIRYWULXRRXOJIIHFMFTFQHRKEAGSSPHYXMKE
+Cif: YJKELDWLQPTGODXYOBICCHJYBYHGAGNRVZOZPZDEJFYL
 ```
+
+<!--
+La clave tiene que ser aleatoria. Si usamos como clave un texto con sentido (por ejemplo "LACLAVEDEBESERTANLARGACOMOELMENSAJE..."), tenemos un cifrado de clave corrida (running key): tanto el mensaje como la clave tienen la estadística del idioma, y se puede romper.
+-->
 
 ---
 
 Vernam patentó el *one-time-pad* de una manera similar pero equivalente:
 
-$c = e(k,m)=k \otimes m$
-$m' = d(k,c) = e(k,c)=k \otimes c$
+$c = e(k,m)=k \oplus m$
+$m' = d(k,c) = e(k,c)=k \oplus c$
 
 La longitud en bytes de $k$ es igual que la longitud en bytes de $m$.
 
@@ -918,9 +938,9 @@ La NSA tenía 86.000 *one-time-pads* solo para el año 1972.
 
 ---
 
-El teléfono rojo entre Washington y Moscú fue un teletipo que usaba cifrado de bloque de un solo uso
+El teléfono rojo entre Washington y Moscú fue un teletipo que usaba cinta de un solo uso (*one-time tape*)
 
-La clave $k$ se intercambiaba por valija diplomática en cinta perforada que se entregaba en ambos sentidos. Mientras no hiciese falta, se guardaba protegida y  se destruía después de ser usada
+La clave $k$ se intercambiaba por valija diplomática en cinta perforada que se entregaba en ambos sentidos. Mientras no hiciese falta, se guardaba protegida y se destruía después de ser usada
 
 Además, el *one-time-pad* permitía trabajar de forma segura sin intercambiar ningún algoritmo secreto que diera ventaja técnica al enemigo
 
@@ -950,8 +970,8 @@ Cuesta tanto enviar $k$ de forma segura como enviar directamente $m$ en claro po
 
 ---
 
-- Al final de la segunda guerra mundial, EEUU descifró el *one-time-pad* usado por los diplomáticos alemanes porque [utilizaban contraseñas no totalmente aleatorias y podían adivinarse](https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Lorenz_cipher).
-- 1944: EEUU descifró mensajes de la URSS a Australia... porque utilizaban el mismo *one-time-pad* que la URSS usaba con EEUU.
+- Al final de la segunda guerra mundial, EEUU descifró los *one-time-pads* de los diplomáticos alemanes porque las claves no se generaban de forma totalmente aleatoria.
+- [Proyecto Venona](https://en.wikipedia.org/wiki/Venona_project) (desde 1943): EEUU descifró mensajes soviéticos porque la URSS había reutilizado páginas de sus *one-time-pads*. Entre otras cosas, destaparon espionaje soviético en Australia.
 - 1962 (ataque canal lateral): las máquinas usadas para cifrar eran eléctricas y emitían un campo magnético, que Japón podría haber aprovechado para captar qué cifraba la embajada de EEUU: [TEMPEST](https://www.governmentattic.org/18docs/Hist_US_COMSEC_Boak_NSA_1973u.pdf)
 
 
@@ -965,7 +985,7 @@ header: ""
 
 ![center w:45em](images/historia/esquema-clasica.png)
 
----
+## Resumen
 
 - La información de contexto puede ayudar a descifrar un mensaje
 - Definimos la fortaleza de un algoritmo como el tamaño de la clave en bits, si no se puede romper más que por fuerza bruta
@@ -973,18 +993,18 @@ header: ""
 - La criptografía perfecta es posible, pero no práctica
 - El mejor sistema de cifrado puede caer si se usa de forma incorrecta:
     - no hay que reutilizar claves
-    - la fuente de aletoriedad tiene que ser realmente aleatoria
+    - la fuente de aleatoriedad tiene que ser realmente aleatoria
     - el diseño de buenos protocolos no es evidente
-- Hasta los '70 la criptografía o era "insegura" (cifrados César, Vigenere, Enigma) o no era "práctica" (*one-time-pad*)
+- Hasta los '70 la criptografía o era "insegura" (cifrados César, Vigenère, Enigma) o no era "práctica" (*one-time-pad*)
 
 ## 1976, el año que empezó todo...
 
-La NSA selecciona un algoritmo de cifrado simétrico de IBM para comunicaciones de la administración: DES (Data Encryption Standard), que es "casi" perfecto.
+La NBS (hoy NIST), con participación de la NSA, selecciona un algoritmo de cifrado simétrico de IBM para comunicaciones de la administración: DES (Data Encryption Standard), publicado en 1977. Práctico y sin ataques mejores que la fuerza bruta durante años.
 
-Whitfield Diffie y Martin Hellman generan el primer algoritmo práctico de criptografía asimétrica, que permite distribuir fácilmente claves seguras.
+Whitfield Diffie y Martin Hellman publican el primer protocolo de clave pública: un intercambio de claves que permite acordar claves seguras sin haberse visto antes. RSA, el primer cifrado y firma asimétricos práctico, llega en 1977.
 
-<!-- La criptografía actual empezó en 1976: se escogió un algoritmo de cifrado simétrico que es casi perfecto y además práctico, y se
-descubrió la criptogradía asimétrica que permitía publicar parte de la clave. -->
+<!-- La criptografía actual empezó en 1976: se escogió un algoritmo de cifrado simétrico práctico y sin ataques conocidos mejores que la fuerza bruta, y se
+descubrió la criptografía asimétrica que permitía publicar parte de la clave. La clave de 56 bits de DES acabó siendo demasiado corta: en 1998 se rompió por fuerza bruta. -->
 
 ## Referencias
 
@@ -993,7 +1013,7 @@ descubrió la criptogradía asimétrica que permitía publicar parte de la clave
 - La contribución polaca al descifrado de Enigma se encuentra en los boletines 18, 24, 28 del [Boletín Enigma](https://www.ugr.es/~aquiran/cripto/enigma.htm), junto con muchas otras historias de la criptografía
 - https://www.cryptomuseum.com/, con fotografías de aparatos criptográficos históricos.
 - Película: <https://en.wikipedia.org/wiki/The_Imitation_Game>
-- [The Cryptograhic Mathematics of Enigma](https://www.nsa.gov/portals/75/documents/about/cryptologic-heritage/historical-figures-publications/publications/wwii/CryptoMathEnigma_Miller.pdf) Dr. A. Ray Miller, NSA 2019
+- [The Cryptographic Mathematics of Enigma](https://www.nsa.gov/portals/75/documents/about/cryptologic-heritage/historical-figures-publications/publications/wwii/CryptoMathEnigma_Miller.pdf) Dr. A. Ray Miller, NSA 2019
 
 # ¡Gracias!
 <!-- _class: last-slide -->

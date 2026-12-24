@@ -497,7 +497,7 @@ Piensa en la temporada 2 de Breaking Bad, cuando Walter quiere hablar con un tra
 -->
 
 ## Creación de un servicio oculto en Tor
-<!-- _class: two-columns -->
+<!-- _class: two-columns smaller-font -->
 
 ![center](images/anom/hidden-services.png)
 
@@ -511,6 +511,7 @@ Piensa en la temporada 2 de Breaking Bad, cuando Walter quiere hablar con un tra
 > https://medium.com/axon-technologies/hosting-anonymous-website-on-tor-network-3a82394d7a01
 
 ---
+<!-- _class: smaller-font -->
 ![w:18em](images/anom/tor-onion-services-1.png) ![w:18em](images/anom/tor-onion-services-2.png)
 
 - Cuando un servidor quiere ofrecer un servicio, crea una dirección .onion (ejemplo: https://www.bbcweb3hytmzhn5d532owbu6oqadra5z3ar726vq5kgwwn6aucdccrad.onion/) y escoge varios nodos intermediarios

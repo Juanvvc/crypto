@@ -1,6 +1,7 @@
 ---
 marp: true
 title: Criptografía - Índice
+author: Juan Vera
 paginate: true
 footer: '[Inicio](index.html)'
 headingDivider: 2
@@ -18,7 +19,9 @@ theme: marp-viu
 
 **Presentación**
 
-Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
+Juan Vera del Campo
+
+<juan.vera@professor.universidadviu.com>
 
 
 ## Temario
@@ -59,16 +62,16 @@ Intereses:
 - Que te convenzas de que la mejor estrategia para evitar errores de seguridad son los protocolos y algoritmos abiertos
 - Descubrir otros usos de la criptografía: ransomware, bitcoin...
 
-## Intrucciones de uso de las transparencias
+## Instrucciones de uso de las transparencias
 
-- Acceso directo HTML: <http://juanvvc.github.io/crypto/crypto2>
+- Acceso directo HTML: <https://juanvvc.github.io/crypto/crypto2>
     - Pulsa `p` para notas de presentación
     - Puedes "Imprimir a PDF" las presentaciones si usas Chrome o Edge, pero no en Firefox o Safari
 - Código Markdown: <https://github.com/juanvvc/crypto>
 
 Es muy recomendable seguir los enlaces que aparecen en la presentación
 
-[![Licencia de Creative Commons](https://i.creativecommons.org/l/by/4.0/88x31.png)](http://creativecommons.org/licenses/by/4.0/)
+[![Licencia de Creative Commons](../images/generic/cc-by-88x31.png)](https://creativecommons.org/licenses/by/4.0/)
 
 ![bg right:40% w:100%](../images/guia-transparencias.png)
 
@@ -79,13 +82,13 @@ Esto es un ejemplo de notas de profesor. Aquí habrá información adicional, ac
 ## Instrucciones de las actividades
 <!-- _class: with-info -->
 
-1. Después de las algunas sesiones se incluirán enlaces a Google Colab en la zona de Actividades de la asignatura
-1. Los ejercicios son notebook de Google Colab. Comandos básicos:
-    - INTRO: edita línea actual
-    - SHIFT+INTRO: ejecuta línea actual
+1. Después de algunas sesiones se incluirán enlaces a Google Colab en la zona de Actividades de la asignatura
+1. Los ejercicios son *notebooks* de Google Colab. Comandos básicos:
+    - INTRO: edita la celda actual
+    - SHIFT+INTRO: ejecuta la celda actual
 1. Las actividades deben resolverse individualmente
 1. No es necesario saber programar: son preguntas de texto libre
-1. Entregad en un documento separado en formato PDF que sólo incluya el texto de las preguntas y su respuesta
+1. Entregad en un documento separado en formato PDF que solo incluya el texto de las preguntas y su respuesta
 
 Las actividades incluyen información adicional que no está en las clases
 
@@ -96,8 +99,8 @@ Las actividades incluyen información adicional que no está en las clases
     - 50% actividades
 - Es necesario superar con nota media de 5 **cada parte por separado**
 - Actividades:
-    - No es  necesario superar las actividades individuales, solo que **la media de todos las actividades sea superior a 5**
-    - Las actividades no presentados se puntúan como 0
+    - No es necesario superar las actividades individuales, solo que **la media de todas las actividades sea superior a 5**
+    - Las actividades no presentadas se puntúan como 0
     - Se pueden presentar las actividades hasta el día del examen correspondiente
 - En segunda convocatoria, se mantiene la nota de aquella parte que fue superada en primera convocatoria
 
@@ -105,14 +108,14 @@ Las actividades incluyen información adicional que no está en las clases
 <!-- _class: smaller-font -->
 
 - Del profesor: <https://juanvvc.github.io/crypto/>
-- "[*A Graduate Course in Applied Cryptography*](http://toc.cryptobook.us/)".  Dan Boneh   and   Victor Shoup. Con vídeos en:
+- "[*A Graduate Course in Applied Cryptography*](http://toc.cryptobook.us/)".  Dan Boneh y Victor Shoup. Con vídeos en:
     - <https://crypto.stanford.edu/~dabo/courses/OnlineCrypto/>
     - https://www.coursera.org/learn/crypto
     - https://www.coursera.org/learn/crypto2
     - https://www.coursera.org/learn/cryptography
 - "[*The Joy of Cryptography*](https://joyofcryptography.com/)" de Mike Rosulek, 2021
 - "[*A Course in Cryptography*](https://www.cs.cornell.edu/courses/cs4830/2010fa/lecnotes.pdf)" Rafael Pass & Abhi Shelat. Más ligero que el anterior.
-- "[*Handbook of Applied Cryptography*](http://cacr.uwaterloo.ca/hac/)" Alfred J. Menezes. Un clásico para conceptos fundamentales.
+- "[*Handbook of Applied Cryptography*](http://cacr.uwaterloo.ca/hac/)" Alfred J. Menezes, Paul C. van Oorschot y Scott A. Vanstone. Un clásico para conceptos fundamentales.
 - "A Course in Cryptography" Heiko Knospe.
 - "Criptografía Ofensiva. Atacando y defendiendo organizaciones". Dr. Alfonso Muñoz.
 
@@ -136,18 +139,18 @@ Fondo: https://pixabay.com/photos/binding-contract-contract-secure-948442/ Uso c
 
 ## Servicios de seguridad
 
-- **Confidencialidad**: solo el legítimo destinatario debe poder ser capaz de leer el contenido del contrato o cualquier información asociada.
+- **Confidencialidad**: solo el legítimo destinatario debe poder leer el contenido del contrato o cualquier información asociada.
 - **Integridad**: el destinatario debe ser capaz de verificar que el contenido del contrato no ha sido modificado por el camino... ni en el futuro
 - **Autenticidad**: el destinatario debe ser capaz de verificar que el emisor es realmente el autor del contrato
 - **No repudio**: nadie puede decir que ese no es el contrato que ha firmado
 
 ## Protocolos criptográficos
 
-La criptografía actual se basa en **composición** de técnicas primitivas:
+La criptografía actual se basa en **composición**:
 
-- Composición de **operaciones matemáticas** que crean "**puertas criptográficas**" (*cryptographic gates*).
-- Composición de puertas que crean **algoritmos**.
-- Composición de algoritmos que crean **protocolos de seguridad**.
+- Composición de **operaciones matemáticas** que crean **primitivas criptográficas**: AES, RSA, SHA-256...
+- Composición de primitivas que crean **esquemas** o construcciones: AES-GCM, HMAC, RSA-OAEP, cifrado híbrido...
+- Composición de esquemas que crean **protocolos de seguridad**: TLS, SSH, Signal...
 
 La composición es compleja y todo debe funcionar como un reloj.
 
@@ -158,19 +161,19 @@ La composición es compleja y todo debe funcionar como un reloj.
 
 *La criptografía es una herramienta para convertir un montón de problemas diferentes en un problema de gestión de claves*
 
-Lea Kissner, antigua ingeniera principal de seguridad de Google
+Lea Kissner, que dirigió la tecnología de privacidad en Google y la ingeniería de privacidad en Twitter
 
-- **Contraseña**: palabra que utilizamos para entrar en un sistema. "Sesamo"
+- **Contraseña**: palabra que utilizamos para entrar en un sistema. "Sésamo"
 - **Clave criptográfica**: conjunto de números que dan seguridad a un sistema: "82198329382371291821201"
 
 <!--
 Si la clave es lo único que tiene que ser secreto, tenemos que protegerla a toda costa.
 
-En este curso no estudiaremos cómo proteger las claves, pero tened en cuenta que, al ser la pieza central de la seguridad de un sistema, es necesario que los usuarios de criptografía dispongan de algún modo de gestión segura de claves criptogrtáficas
+Al ser la pieza central de la seguridad de un sistema, es necesario que los usuarios de criptografía dispongan de algún modo de gestión segura de claves criptográficas. Veremos algunas herramientas, como las [PKI](../07-pki.html).
 
 Una contraseña no es lo mismo que una clave criptográfica. Las contraseñas suelen ser mucho más inseguras que una clave (a veces no son aleatorias o están pensadas para que las pueda recordar un humano) A veces las contraseñas serán el primer paso para entrar en un sistema seguro, pero **no son buenas claves criptográficas**
 
-En muchas ocasiones un sistema se romperá no por que la criptopgrafía sea débil, sino porque incluye un paso de control con contraseña que es habitualmente la parte más débil de un protocolo.
+En muchas ocasiones un sistema se romperá no porque la criptografía sea débil, sino porque incluye un paso de control con contraseña que es habitualmente la parte más débil de un protocolo.
 -->
 
 # ¡Gracias!

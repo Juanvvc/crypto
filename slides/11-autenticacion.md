@@ -417,7 +417,7 @@ El sistema operativo puede ayudarnos. Por ejemplo, en Windows, la autenticación
 
 1. [Desafío-respuesta / firma digital](#32)
 1. [Contraseñas](#42)
-1. [Tokens](#53)
+1. [Tokens](#52)
 
 # Desafío - Respuesta
 <!-- _class: lead -->
