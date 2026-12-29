@@ -839,7 +839,7 @@ Cosas que implica:
 - Lo que dijimos antes: dado un texto cifrado, no conocemos nada de su texto en claro
 - Dado un texto cifrado, el mensaje en claro podría ser cualquiera
 
-Estas definiciones formales están puestas para que veáis que detrás de todo lo que vemos existen unas matermáticas formales y precisas. Para esta asignatura no es necesario que os aprendáis las definiciones formales, solo que sepáis que existen
+Estas definiciones formales están puestas para que veáis que detrás de todo lo que vemos existen unas matemáticas formales y precisas. Para esta asignatura no es necesario que os aprendáis las definiciones formales, solo que sepáis que existen
 -->
 
 ---

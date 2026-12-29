@@ -4,7 +4,7 @@ title: Criptografía - Cifrado simétrico
 author: Juan Vera
 keywords: criptografía,simétrica,aes,chacha,salsa
 paginate: true
-footer:
+footer: '[Inicio](index.html)'
 headingDivider: 2
 theme: marp-viu
 math: mathjax
@@ -23,7 +23,9 @@ math: mathjax
 
 **AES y ChaCha**
 
-Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
+Juan Vera del Campo
+
+<juan.vera@professor.universidadviu.com>
 
 # Como decíamos ayer...
 
@@ -46,7 +48,7 @@ A partir de 1976:
 <!--
 La confidencialidad es perfecta en cifrados tipo Vernam si la clave:
 
-- Es perfectamente aleatorio
+- Es perfectamente aleatoria
 - Solo se usa una vez
 - Es tan larga como el mensaje
 
@@ -63,10 +65,10 @@ Hoy veremos como solucionarlo:
 
 1. [Confidencialidad computacional](#4)
 1. [Cifrado de flujo](#17)
-1. [ChaCha20](#33)
-1. [Cifrado de bloque](#43)
-1. [Cifrado AES](#52)
-1. [Resumen](#77)
+1. [ChaCha20](#32)
+1. [Cifrado de bloque](#42)
+1. [Cifrado AES](#50)
+1. [Resumen y referencias](#77)
 
 # Confidencialidad computacional
 <!-- _class: lead
@@ -81,25 +83,27 @@ $$
 P[m|c] = P[m]
 $$
 
-Puede demostrarse matemáticamete que es necesario:
+Puede demostrarse matemáticamente que es necesario:
 
 - Que la clave sea tan larga como el mensaje
 - Que la clave sea totalmente aleatoria
 - Que la clave se use solo una vez, y después se descarte
 
-La confidencialidad prerfecta no es práctica
+La confidencialidad perfecta no es práctica
 
 <!--
 Transparencia recordatorio
 
-Desde que los matemáticos entraron en la criptografía, existe definiciones de todos los términos tan exactas y formales como incomprensibles para un profano
+Desde que los matemáticos entraron en la criptografía, existen definiciones de todos los términos tan exactas y formales como incomprensibles para un profano
 
-Cosas que implica:
+Para este curso, no es necesario aprenderse las formalidades matemáticas, solo saber que existen y qué implica.
+
+Cosas que implica la definición formal:
 
 - Dado un texto cifrado, no conocemos nada de su texto en claro
 - Dado un texto cifrado, el mensaje en claro podría ser cualquiera:
 
-Si el cifrado es XHAJSJXXNFHFDOIOJUMNFNNNF existe una clave que descifra "ATACAREMOS A LAS 8 EN PUNTO" y otra que descifra "SE HA QUEDADO BUENA TARDE", así que un atacante no puede distinguir el mensaje real de todos los mensajes falsos posibles.
+Si el cifrado es XHAJSJXXNFHFDOIOJUMNF existe una clave que descifra "ATACADALASOCHOENPUNTO" y otra que descifra "SEHAQUEDADOBUENATARDE", así que un atacante no puede distinguir el mensaje real de todos los mensajes falsos posibles.
 
 Es decir: ni siquiera por fuerza bruta podemos atacar el sistema de cifrado, porque no sabremos si el mensaje que hemos obtenido es el bueno
 -->
@@ -112,15 +116,18 @@ Es decir: ni siquiera por fuerza bruta podemos atacar el sistema de cifrado, por
 - **Confidencialidad perfecta**: a partir del texto cifrado no es posible deducir ninguna propiedad del texto en claro aunque el atacante tenga **capacidad computacional infinita**
 - **Confidencialidad computacional**: a partir del texto cifrado no es posible deducir ninguna propiedad del texto en claro aunque el atacante tenga **capacidad computacional razonable**
 
-![bg right:35% w:80%](https://www.researchgate.net/profile/Dominique-Elser/publication/288713921/figure/fig1/AS:614285285802002@1523468433568/Color-online-Computational-vs-Information-theoretic-security-The-four-ciphers-data.png)
+![bg right:35% w:80%](images/simetrica/computational-vs-information-theoretic.png)
 
 >  Imagen: Nitin Jain, Birgit Stiller, Imran Khan, Dominique Elser, Christoph Marquardt & Gerd Leuchs (2016) "Attacks on practical quantum key distribution systems (and how to prevent them)". [DOI: 10.1080/00107514.2016.1148333](https://www.tandfonline.com/doi/abs/10.1080/00107514.2016.1148333)
 
+<!--
+Como conseguir confidencialidad perfecta es difícil o poco práctico, lo que hacemos es "relajar" los requisitos y definir cuál es nuestro objetivo: la confidencialidad computacional
+-->
 
 ---
 
 
-**Seguridad computacional**: un sistema es seguro computacionalmente si cualquier algoritmo probabilístico en tiempo polinomial solo puede romper el algoritmo con probabilidad negligible en $\|n\|$
+**Seguridad computacional**: un sistema es seguro computacionalmente si cualquier algoritmo probabilístico en tiempo polinomial solo puede romper el algoritmo con probabilidad despreciable (*negligible*) en $n$
 
 Informalmente: un atacante no puede descifrar el mensaje:
 
@@ -132,7 +139,7 @@ Con la seguridad computacional hay que definir el objetivo: "quiero un sistema c
 
 El parámetro $n$ suele estar relacionado con la **longitud en bits de la clave**
 
-<!-- Desde que los matemáticos entraron en la criptografía, existe definiciones de todos los términos tan exactas y formales como incomprensibles para un profano
+<!-- Desde que los matemáticos entraron en la criptografía, existen definiciones de todos los términos tan exactas y formales como incomprensibles para un profano
 
 Lo importante es que relajamos el sistema lo suficiente como para que, por un tiempo determinado, ningún atacante con unos recursos razonables pueda descifrar el mensaje -->
 
@@ -144,19 +151,13 @@ La criptografía computacionalmente segura permite $n \ll \|m\|$
 - Es un cifrado práctico: la clave es mucho más pequeña que el mensaje y por tanto es fácil de distribuir
 - Pero si es demasiado pequeña, es posible hacer fuerza bruta
 - No es criptografía perfecta: en teoría será posible descifrar un mensaje, pero queremos que sea demasiado caro descifrarlo
-- **Fortaleza de un sistema criptográfico**: número de claves que hay que probar por fuerza bruta (en bits)
+- **Fortaleza de un sistema criptográfico** (*security strength*): número de operaciones, en bits, que necesita el mejor ataque conocido. Si el mejor ataque es la fuerza bruta, coincide con el tamaño en bits del espacio de claves
 
 Hay que usar una clave lo suficientemente grande como para que no sea posible hacer fuerza bruta pero lo suficientemente pequeña como para que el sistema sea práctico
 
-<!-- Recordad: en el cifrado de Verman no sabíamos si habíamos encontrado una clave porque, dado un mensaje cifrado, existe una clave que puede dar cualquier mensaje imaginable con la misma longitud que el original
+<!-- Recordad: en el cifrado de Vernam no sabíamos si habíamos encontrado una clave porque, dado un mensaje cifrado, existe una clave que puede dar cualquier mensaje imaginable con la misma longitud que el original
 
 Ahora no sucede así: si al descifrar por fuerza bruta encontramos algo con sentido, con gran probabilidad hemos encontrado la clave y el mensaje es el original
-
-Recordad: los ordenadores mejoran constantemente.
-
-Los algoritmos se diseñan para que, con la tecnología actual, se tarde miles de años en hacer fuerza bruta. Pero la tecnología mejora con el tiempo, y eso también se tiene en cuenta: aunque "se venda" que un cifrado "no puede romperse en miles de años", en realidad eso es relativo a la tecnología actual y el algoritmo tiene una caducidad de unas pocas décadas.
-
-La mejor estrategia puede ser simplemente esperar 20 años para tener un ordenador que haga esa misma fuerza bruta de forma instantánea
 -->
 
 ---
@@ -167,7 +168,7 @@ La mejor estrategia puede ser simplemente esperar 20 años para tener un ordenad
 
 Los algoritmos se diseñan para que, con la tecnología actual, se tarde miles de años en hacer fuerza bruta. Pero la tecnología mejora con el tiempo, y eso también se tiene en cuenta: aunque "se venda" que un cifrado "no puede romperse en miles de años", en realidad eso es relativo a la tecnología actual y el algoritmo tiene una caducidad de unas pocas décadas.
 
-La mejor estrategia puede ser simplemente esperar 20 años para tener un ordenador que haga esa misma fuerza bruta de forma instantánea
+La mejor estrategia puede ser simplemente esperar 20 años para tener un PC que haga esa misma fuerza bruta de forma instantánea
 
 -->
 
@@ -182,16 +183,15 @@ Curiosamente, también es una de las ramas más optimistas, mostrando cómo incl
 ## Tamaños recomendados de clave
 <!-- _class: with-success -->
 
-[El NIST recomienda](https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final) (2020, sección 5.6.3) claves en las que un atacante
-tenga que hacer $2^{112}$ pruebas.
+[El NIST recomienda](https://doi.org/10.6028/NIST.SP.800-57pt1r5) (SP 800-57 parte 1 rev. 5, 2020, sección 5.6.3) una fortaleza mínima de 112 bits: que un atacante tenga que hacer $2^{112}$ pruebas.
 
-Es decir, según el NIST antes de 2030 las claves han de tener una longitud mínima de $\|k\|=112$ bits
+Es decir, según el NIST, hasta 2030 las claves simétricas han de tener una longitud mínima de $\|k\|=112$ bits
 
-A partir del 2030 prevé recomendar $\|k\|=128$ bits
+A partir de 2030, el mínimo pasa a ser $\|k\|=128$ bits
 
 Es decir: con una clave de 128 bits podemos cifrar un mensaje de **cualquier longitud**, y es razonable que nadie pueda descifrarlo en un futuro previsible
 
-En cifrado simétrico, el tamaño en bits de su clave es igual a la **fortaleza** del sistema
+En un cifrado simétrico que no esté roto, el tamaño en bits de su clave es igual a su **fortaleza** (con excepciones, como 3DES: clave de 168 bits y fortaleza de 112)
 
 ---
 
@@ -207,7 +207,7 @@ Observa que las recomendaciones tienen una fecha de caducidad
 
 ## Rompiendo algoritmos
 
-Recuerda: definimos un que un algoritmo está **criptográficamente roto** si se conoce un ataque más eficiente que la fuerza bruta
+Recuerda: definimos que un algoritmo está **criptográficamente roto** si se conoce un ataque más eficiente que la fuerza bruta
 
 Para la criptografía simétrica, buscaremos **algoritmos computacionalmente seguros y que no estén rotos**
 
@@ -217,13 +217,13 @@ Cuando la comunidad criptográfica rompe un algoritmo, se sustituye por otro
 
 ---
 
-NIST: *The  most  important  approach  is  to  be  flexible;  the  use  of  implementations  and  applications  that  can  most  easily  be  adapted  to  the  cryptographic  security  offerings  and  a  plan  for  transitioning  to  them  offer  the  best  solution*
+NIST: *The most important approach is to be flexible; the use of implementations and applications that can most easily be adapted to the cryptographic security offerings and a plan for transitioning to them offer the best solution*
 
 ![w:22em center](images/simetrica/nist-usage.png)
 
-La amenaza conocida que puede modificar el calendario es la **computación cuántica**
+La amenaza conocida que puede modificar el calendario es la **computación cuántica** ([tema 10](10-postcuantica.html))
 
-<!-- ¿Qué pasa con la criptografía cuántica? El cifrado asimétrico se verá más afectado que el simétrico
+<!-- ¿Qué pasa con la computación cuántica? El cifrado asimétrico se verá más afectado que el simétrico
 
 
 https://csrc.nist.gov/projects/post-quantum-cryptography
@@ -237,17 +237,25 @@ https://csrc.nist.gov/projects/post-quantum-cryptography
 
 
 ---
-<!-- _class: center -->
+<!-- _class: center  with-info -->
 
 Flujo|Bloque
 --|--
-Más rápido|Más lento (a menos que exista ayuda del hardware)
-Fácil de programar: pequeños dispositivos|Más complejo
-Implementado en software|Implementado en hardware
+Muy rápido en software, sin ayuda del hardware|Muy rápido con aceleración por hardware (AES-NI, ARMv8)
+Necesita un *nonce* que no se repita|Necesita un modo de operación (y a veces *padding*)
+Un error afecta al bit concreto|Un error afecta al bloque entero,
+Relativamente reciente|Estandarizados desde hace décadas
 RC4, **ChaCha20**|3DES, **AES**
 
+En la práctica, la diferencia se difumina: AES-CTR puede usarse como algoritmo de flujo, y ChaCha20-Poly1305 usa bloques.
+
+> https://crypto.stackexchange.com/questions/101184/why-block-ciphers
+
+
 <!--
-Nosotros veremos en detalle los algoritmos ChaCha20 y AES, que los dos más utilizados actualmente
+Nosotros veremos en detalle los algoritmos ChaCha20 y AES, que son los dos más utilizados actualmente. Un cifrado de bloque en modo CTR, que veremos al final, se comporta como un cifrado de flujo
+
+En realidad los algoritmos de flujo y de bloque sirven para los mismo así que, ¿por qué tenemos dos familias? Por razones históricas: los criptógrafos encontraron antes algoritmos de bloque seguros que algoritmos de flujo, así que su implementación y soporte software/hardware tiene años de ventaja con respecto a los algoritmos de flujo
 -->
 
 # Cifrado de flujo
@@ -265,7 +273,7 @@ $$\|k\|=\|m\|$$
 
 Para después hacer:
 
-$$c=e(k,m) = k \otimes m$$
+$$c=e(k,m) = k \oplus m$$
 
 ---
 <!-- _class: center -->
@@ -282,27 +290,17 @@ para después hacer:
 
 $c = k_{\text{generada}} \oplus m$
 
-## Cifrado de flujo: algoritmo
-
-![w:20em center](images/simetrica/symmetric-example.png)
-
-Idea de diseño: generamos un flujo pseudo-aleatorio de bytes tan largo como el mensaje a cifrar y haces un XOR
-
-<!--
-Recordatorio: este es el esquema para hacer un cifrador de flujo.
--->
-
 ## Generadores de números aleatorios
 
 La función *PRNG* (*Pseudo Random Number Generator*) es un generador de bits que tiene como entrada una **semilla** (que será la clave de cifrado $k$) y tiene como salida el flujo de bits que aplicaremos sobre el mensaje para cifrarlo con *XOR*
 
 La velocidad del cifrado depende totalmente de la velocidad del PRNG, porque el XOR es instantáneo
 
-![bg right:50%](https://upload.wikimedia.org/wikipedia/commons/1/1c/6sided_dice_%28cropped%29.jpg)
+![bg right:50%](images/simetrica/6sided_dice.jpg)
 
 ---
 
-![bg left:50%](https://upload.wikimedia.org/wikipedia/commons/4/4d/Lorenz-SZ42-2.jpg)
+![bg left:50%](images/historia/Lorenz-SZ42-2.jpg)
 
 La seguridad del cifrado depende del generador PRNG utilizado...
 
@@ -310,11 +308,13 @@ La seguridad del cifrado depende del generador PRNG utilizado...
 
 (vamos a repetir esto muchas veces en el curso)
 
-[Lorenz SZ](https://en.wikipedia.org/wiki/Lorenz_cipher#Cryptanalysis) fue una máquina alemana de cifrado de flujo, rota porque un operador envió dos mensajes diferentes seguidos sin cambiar la clave.
+[Lorenz SZ](https://en.wikipedia.org/wiki/Lorenz_cipher#Cryptanalysis) fue una máquina alemana de cifrado de flujo. En agosto de 1941 un operador reenvió casi el mismo mensaje con la misma clave: los británicos recuperaron el flujo de clave y, a partir de él, dedujeron cómo funcionaba la máquina.
 
 ## Cifrado de flujo: algoritmo
 
-![w:25em center](images/simetrica/symmetric-example.png)
+![w:20em center](images/simetrica/symmetric-example.png)
+
+Idea de diseño: generamos un flujo pseudoaleatorio de bytes tan largo como el mensaje a cifrar y hacemos un XOR
 
 ¿Cómo generamos un flujo pseudo-aleatorio a partir de una clave corta que podamos reutilizar varias veces?
 
@@ -323,7 +323,7 @@ La seguridad del cifrado depende del generador PRNG utilizado...
 
 Supongamos que tenemos una función PRNG, y usamos una clave k como semilla del PRNG para cifrar un flujo de datos en una conexión
 
-Si ciframos dos mensajes cifrados $c_1$ y $c_2$ con la misma clave (semilla), un atacante puede hacer:
+Si ciframos dos mensajes $m_1$ y $m_2$ con la misma clave (semilla) y obtenemos $c_1$ y $c_2$, un atacante puede hacer:
 
 $$
 \begin{aligned}
@@ -338,9 +338,9 @@ $$
 
 ¡Un atacante puede hacer XOR de los dos textos cifrados y obtener el XOR de los textos en claro!
 
-Nunca hay que usar la misma clave (ni generada) con dos mensajes diferentes
+Nunca hay que usar el mismo flujo de clave $k_{\text{g}}$ con dos mensajes diferentes
 
-> Información adicional: [Chosen plaintext attacks](https://en.wikipedia.org/wiki/Chosen-plaintext_attack)
+> Información adicional: [reutilización de clave](https://en.wikipedia.org/wiki/Stream_cipher_attacks#Reused_key_attack), [chosen plaintext attacks](https://en.wikipedia.org/wiki/Chosen-plaintext_attack)
 
 <!--
 Qué puede hacer un atacante con el xor de los textos en claro:
@@ -350,7 +350,7 @@ Qué puede hacer un atacante con el xor de los textos en claro:
 
 Es decir, este esquema falla ante ataques de "chosen plaintext attacks": si el enemigo puede forzarnos a cifrar algo, el sistema está roto.
 
-Los algotitmos se diseñan para ser resistenentes a ciertos problemas. Por ejemplo, ese "chosen plantext attack", que es un juego como el que hemos visto antes. Puedes encontrar otros ataques en: https://en.wikipedia.org/wiki/Attack_model
+Los algoritmos se diseñan para ser resistentes a ciertos problemas. Por ejemplo, ese "chosen plaintext attack", que es un juego como el que hemos visto antes. Puedes encontrar otros ataques en: https://en.wikipedia.org/wiki/Attack_model
 
 Mira el ejemplo de ataque japonés en el Pacífico de wikipedia
 -->
@@ -359,7 +359,7 @@ Mira el ejemplo de ataque japonés en el Pacífico de wikipedia
 
 Cambiamos la clave (la semilla del PRNG) en cada transmisión
 
-Esto es correcto pero costoso, y volvemos a los problemas de la confidencilidad perfecta: cómo distribuimos una clave diferente para cada mensaje
+Esto es correcto pero costoso, y volvemos a los problemas de la confidencialidad perfecta: cómo distribuimos una clave diferente para cada mensaje
 
 ## Intento 3: la clave tiene una parte constante y otra variable
 
@@ -368,24 +368,29 @@ Generar **variaciones de las claves en cada transmisión**
 Supongamos que la semilla no es directamente la clave, sino una función de la clave y otro parámetro $r$
 
 $$
-k_{generada} = PRNG(f(k, r))
+k_{g} = PRNG(f(k, r))
 $$
 
 Y $r$ lo enviamos con cada transmisión: $c' = c \| r$
 
-Ahora la semilla "es diferente" con cada tranmisión
+Ahora la semilla "es diferente" con cada transmisión
 
 Pero tenemos que asumir que un atacante conoce $r$ porque monitoriza nuestras comunicaciones
 
-## *Nonce*: *number used only once*
+---
+<!-- _class: with-success -->
 
-Curiosamente: **¡esto es correcto!**: reservar algunos bits de la clave para un contador:
+Curiosamente: **¡esto es correcto!** La clave $k$ es secreta y fija, y la acompañamos de un valor **público** llamado nonce $r$ que **cambia en cada mensaje**, por ejemplo un contador
 
-SESAMO_1, SESAMO_2, SESAMO_3...
+Es como si la clave fuese SESAMO y las semillas, SESAMO_1, SESAMO_2, SESAMO_3...: el atacante conoce el número, pero no SESAMO
 
-Este elemento se conoce como *nonce* y forma parte de muchos algoritmos criptográficos
+El *nonce* no tiene que ser secreto ni aleatorio: solo tiene que **no repetirse nunca** con la misma clave
 
-![bg w:90% right:50%](https://upload.wikimedia.org/wikipedia/commons/4/4f/Nonce-cnonce-uml.svg)
+$$
+k_{g} = PRNG(f(k, r))
+$$
+
+[Nonce](https://es.wikipedia.org/wiki/Nonce): número arbitrario que se puede usar una única vez en una comunicación criptográfica
 
 ## Seguridad de los algoritmos de flujo
 
@@ -401,11 +406,11 @@ Si tenemos una comunicación bidireccional como HTTPS (TLS) hace falta:
 
 El cifrado de flujo es tan seguro como:
 
-- La corrección de la hipótesis de que la función PRNG sea realmente PRNG
-- El espacio de claves (de semillas) sea tan grande que sea improbable que un ataque de fuerza bruta sea factible
+- La hipótesis de que la función PRNG sea realmente un buen PRNG
+- Que el espacio de claves (de semillas) sea tan grande que un ataque de fuerza bruta no sea factible
 - Que se cumplan las hipótesis de uso:
-	- clave diferente en cada comunicación
-	- *nonce* y $k$ escogidos totalmente el azar.
+	- la clave $k$, escogida totalmente al azar
+	- el par ($k$, *nonce*) no se repite nunca
 
 <!--
 
@@ -417,11 +422,11 @@ El cifrado de flujo es tan seguro como:
 <!-- _class: with-info -->
 
 - RC4 (histórico): obsoleto
-- ChaCha: derivado del Salsa20 y probablemente la única alternativa al AES en TLS 1.3
-    - Parte constante: $\|k\|=256\ bits$
-    - Parte variable: $\|nonce\|=64\ bits$
+- ChaCha20: derivado de Salsa20 y la única alternativa a AES en TLS 1.3 (como ChaCha20-Poly1305)
+    - Parte constante: $\|k\|=256$ bits
+    - Parte variable: $\|nonce\|=64$ bits (original) o 96 bits (RFC 8439, TLS)
 
-![bg right:40%](https://upload.wikimedia.org/wikipedia/commons/4/47/Salsa_round_function.svg)
+![bg right:40%](images/simetrica/Salsa_round_function.svg)
 
 ChaCha es el algoritmo de cifrado simétrico de flujo más usado
 
@@ -429,23 +434,23 @@ ChaCha es el algoritmo de cifrado simétrico de flujo más usado
 
 Un comentario rápido sobre [RC4/ARC4/RCFOUR](https://en.wikipedia.org/wiki/RC4):
 
-- Ron Rivest de RSA en 1987 (volveremos a hablar de Ron Rivest y de RSA)
+- Creado por Ron Rivest de RSA en 1987 (volveremos a hablar de Ron Rivest y de RSA)
 - Secreto comercial hasta 1994
 - Muy rápido y simple de implementar
 - Muy utilizado hasta 2015: WEP, WPA, SSL, TLS...
 - Claves de 40 a 2048 bits
-- Hoy en día considerado roto y no se recomienda su uso.
+- Hoy en día considerado roto y **no se recomienda su uso**.
 
-![bg left:30%](https://upload.wikimedia.org/wikipedia/commons/7/79/Ronald_L_Rivest_photo.jpg)
+![bg left:30%](images/simetrica/Ronald_L_Rivest_photo.jpg)
 
 ## PRNG: seguridad
 
 La seguridad del cifrado de flujo y de otros sistemas criptográficos está basada en que podamos generar números aleatorios que un atacante no pueda adivinar... y esto no es sencillo
 
-Como los generadores aleatorios son importantes en criptografía, tenemos una anexo hablando de ellos:
+Como los generadores aleatorios son importantes en criptografía, tenemos un anexo hablando de ellos:
 
-- [Anexo 2: Generación de números aleatorios](A2-rng.html)
-- [Ejercicios práctico](https://colab.research.google.com/github/Juanvvc/crypto/blob/main/ejercicios/03/4%20-%20Random%20numbers.ipynb)
+- [Anexo: Números aleatorios y HSM](A2-rng.html)
+- [Ejercicio práctico](https://colab.research.google.com/github/Juanvvc/crypto/blob/master/ejercicios/03/4%20-%20Random%20numbers.ipynb)
 
 > Información adicional: https://www.incibe-cert.es/blog/comprobando-aleatoriedad
 
@@ -455,9 +460,9 @@ Curiosidad: "un atacante no puede distinguir... con una probabilidad..." En aná
 
 Seguimos.
 
-Los ordenadores no pueden generar números realmente aleatorios ya que solo usan algoritmos. Para generar números realmente aleatorios es necesaria ayuda externa: pulsaciones de teclado, movimiento de ratón...
+Un algoritmo, por sí solo, no puede generar números realmente aleatorios. Para eso hace falta una fuente física de entropía: pulsaciones de teclado, movimiento de ratón, ruido eléctrico... Las CPU modernas (instrucciones RDRAND/RDSEED) y los TPM incluyen generadores físicos de este tipo. Lo vemos en el anexo.
 
-Fíjate que incluso las pulsaciones de teclado no son del todo aleatorias: después de una vocal es posible que venta una consonante. Por la noche habrá menos pulsaciones que durante el día... Son fuentes mejores de aletoriedad, pero no perfectas
+Fíjate que incluso las pulsaciones de teclado no son del todo aleatorias: después de una vocal es posible que venga una consonante. Por la noche habrá menos pulsaciones que durante el día... Son fuentes mejores de aleatoriedad, pero no perfectas
 
 -->
 
@@ -468,23 +473,23 @@ header: ChaCha20 -->
 
 ## ChaCha20: características
 
-Basado en [Salsa20 (2017)](https://cr.yp.to/snuffle/spec.pdf), de Daniel J. Bernstein
+Basado en [Salsa20 (2005)](https://cr.yp.to/snuffle/spec.pdf), de Daniel J. Bernstein.
 
-[ChaCha20 (RFC 8439, 2018)](https://tools.ietf.org/html/rfc8439), es la variante estandarizada
+[ChaCha20 (RFC 8439, 2018)](https://www.rfc-editor.org/rfc/rfc8439), es la variante estandarizada
 
 Cifrado simétrico de flujos de bytes. Claves de 256 bits.
 
 Sustituto "de facto" para el antes ubicuo RC4. Se usa en:
 
-- TLS (en Android) ya que es más rápido que AES en hardware no especializado
-- El `/dev/urandom` de Linux
-- Varias VPNs
+- TLS, sobre todo en dispositivos sin aceleración de AES por hardware
+- El generador `/dev/urandom` de Linux
+- VPNs como WireGuard, y SSH
 
-![bg right:30%](https://upload.wikimedia.org/wikipedia/commons/1/1a/Dan_Bernstein_27C3.jpg)
+![bg right:30%](images/simetrica/Dan_Bernstein_27C3.jpg)
 
-<!-- ChaCha20 es muy nuevo, pero ha tenido un éxito rápido.
+<!-- ChaCha20 tuvo un éxito rápido: Google lo adoptó en 2014 para Chrome en Android.
 
-Es especialmente interesante en móviles, que tienen procesaror ARM y no están optimizados para otros cifradores como AES -->
+Es especialmente interesante en procesadores sin instrucciones específicas para AES (muchos móviles antiguos, dispositivos IoT). Los procesadores ARM modernos ya tienen aceleración de AES -->
 
 ## Cifrado con Python
 
@@ -521,33 +526,39 @@ Base64 **NO ES UN CIFRADO**. Es una **CODIFICACIÓN** para representar cadenas b
 
 ## Descifrado con Python
 
-``` python 
-# La clave key se ontiene por canal seguro
+```python
+import json
+from base64 import b64decode
+from Crypto.Cipher import ChaCha20
+
+# La clave key se obtiene por un canal seguro
 # el receptor recibe el mensaje anterior {nonce, ciphertext}
+received = json.loads(result)
 nonce = b64decode(received['nonce'])
 ciphertext = b64decode(received['ciphertext'])
 
 cipher = ChaCha20.new(key=key, nonce=nonce)
 plaintext = cipher.decrypt(ciphertext)
-print("The message was " + plaintext)
+print("The message was " + plaintext.decode())
 ```
 
-## Diagrama de flujo
+## ChaCha20: algoritmo
 
-![w:25em center](images/simetrica/ChaCha20.png)
+En las páginas siguientes veremos algunos detalles internos del algoritmo. No hace falta que los aprendas todos, solo lo importante: es un algoritmo muy rápido porque contiene solo funciones sencillas. ¡Podrías implementarlo en unos pocos minutos!
+
+![w:95% bg left:60%](images/simetrica/ChaCha20.png)
 
 <!--
 
+ChaCha20 es el algoritmo generador PRNG, y su salida después hace XOR con el mensaje
 
-ChaCha20 es el algoritmo generador PRNG, y su dalida después hace XOR con el mensaje
+El algoritmo es así:
 
-El algorutmos es así:
-
-- Creación de una matriz de 512 bits: clave, nonce, pos=0
+- Creación de una matriz de 512 bits: constante, clave, pos=0, nonce
 - 10 veces:
 	- QR(columnas)
-	- QR(filas)
-- La salida es la matriz de 512 bist (con un paso previo y sencillo de difusion)
+	- QR(diagonales)
+- Al final se suma la matriz inicial a la resultante: la salida son 512 bits
 
 Cada ejecución de ChaCha20 genera un flujo de 512 bits. El primero con pos=0. Si se necesita un nuevo flujo porque el mensaje es más largo, entonces se genera otra matriz con pos=1 y se generan otros 512 bits. Y después pos=2, pos=3....
 
@@ -566,13 +577,13 @@ Pos.|Pos.|Nonce|Nonce
 
 - Matriz 4x4 de 16 palabras de 32 bits
 - **Key**: 256 bits
-- **Pos**: contador de 0 hasta $2^{64}$ Es decir, 64 bits (en la RFC, 32 bits)
+- **Pos**: contador de bloques de 64 bits (en la RFC, 32 bits)
 - **Nonce**: valor aleatorio de 64 bits (en la RFC, 96 bits)
 - "expand 32-byte k" = `0x657870616e642033322d62797465206b` es [un número "*no llevo nada en la manga*"](https://es.wikipedia.org/wiki/N%C3%BAmeros_sin-nada-sacado-de-la-manga)
 
 ## Función quarter round QR
 
-![bg left:40%](https://upload.wikimedia.org/wikipedia/commons/9/99/ChaCha_Cipher_Quarter_Round_Function.svg)
+![bg left:40%](images/simetrica/ChaCha_Quarter_Round.svg)
 
 Aplicada sobre 4 palabras de 32 bits, las difunde:
 
@@ -584,7 +595,7 @@ a += b; d ^= a; d <<<= 8;
 c += d; b ^= c; b <<<= 7;
 ```
 
-Solo tiene sumas, rotaciones y XOR: es una [función ARX](https://en.wikipedia.org/wiki/Block_cipher#Operations), que impide ataques de canal lateral por *timing*.
+Solo tiene sumas, rotaciones y XOR: es una [función ARX](https://en.wikipedia.org/wiki/Block_cipher#Operations), que facilita implementaciones en tiempo constante, resistentes a ataques de canal lateral por *timing*.
 
 ---
 
@@ -622,23 +633,33 @@ void chacha_block(uint32_t out[16], uint32_t const in[16])
 }
 ```
 
-> Fuente: [Wikipedia](https://en.wikipedia.org/wiki/Salsa20#ChaCha_variant))
+> Fuente: [Wikipedia](https://en.wikipedia.org/wiki/Salsa20#ChaCha_variant)
+
+<!--
+Este es el algoritmos completo de ChaCha. Fíjate: es tan sencillo que cabe en una sola página.
+-->
 
 ## Variantes
 
-... la comunidad aún no está segura de cómo usarlo ...
+El tamaño del *nonce* cambia según la versión:
 
-Nonce length|Description|Max data|If random nonce and same key
+*Nonce*|Versión|Datos máx. por mensaje|Mensajes máx. con *nonce* aleatorio y la misma clave
 --|--|--|--
-8 bytes (default)|The original ChaCha20 designed by Bernstein.|No limitations|Max 200 000 mensajes, el contador limita
-12 bytes|The TLS ChaCha20 as defined in RFC7539.|256 GB|Max 13 billions messages
-24 bytes|XChaCha20, still in draft stage.|256 GB|No limitations
+8 bytes|ChaCha20 original de Bernstein|Sin límite práctico|~200 000
+12 bytes|ChaCha20 de TLS (RFC 8439)|256 GB|~13 000 millones
+24 bytes|XChaCha20 (borrador del IETF)|256 GB|Sin límite práctico
 
-> [The Salsa20 family of stream ciphers](https://cr.yp.to/snuffle/salsafamily-20071225.pdf), Daniel J. Bernstein, 2007
+Con *nonces* aleatorios, el límite lo pone la probabilidad de que se repita un *nonce* (paradoja del cumpleaños)
+
+> Fuente: [documentación de PyCryptodome](https://pycryptodome.readthedocs.io/en/latest/src/cipher/chacha20.html)
 
 ## Vulnerabilidades
 
-Ninguna conocida, siempre que se cumplan las condiciones de uso: no se puede repetir clave y nonce.
+Ninguna conocida, siempre que se cumplan las condiciones de uso: no se puede repetir clave y *nonce*.
+
+Pero ChaCha20 solo ofrece **confidencialidad**: un atacante puede modificar bits del cifrado sin que se pueda detectar.
+
+En la práctica se usa **ChaCha20-Poly1305** (RFC 8439), que añade autenticación al cifrado. Veremos al final de esta sesión un caso parecido, con los modos autenticados de AES.
 
 
 # Cifrado de bloque
@@ -651,42 +672,35 @@ Combinación de varias capas de sustitución (s-boxes) y permutación (p-boxes)
 
 ![center](images/historia/modern-algorithms.png)
 
-Neceistamos cortar el mensaje en **bloques**
+Cada caja completa cifra $n$ bits (normalmente 128 bits) en paralelo mediante una combinación de sustitución y permutación
 
 <!--
 Gracias a la ayuda de los computadores modernos podemos hacer redes complejas pero, en esencia, seguimos haciendo permutaciones y sustituciones
 -->
 
 ---
-<style scoped>{font-size: 180%}</style>
 
 
-Cada caja es un cifrado de bloque, una combinación de sustituci´n y permutación
+Si tenemos mensajes más largos que $n$ deberemos de segmentarlos en **bloques**
 
-Si tenemos mensajes más largos que $n$ deberemos de segmentarlos en bloques de tamaño $n$
+![center w:25em](images/simetrica/ECB_encryption.svg)
 
-![center w:30em](https://upload.wikimedia.org/wikipedia/commons/d/d6/ECB_encryption.svg)
-
-El cifrado de bloque es el más utilizado con el cifrado simétrico: es rápido y no necesita exigentes o lentos algoritmos PRNG.
+Formalmente, un cifrado de bloque es una **permutación pseudoaleatoria** (PRP, *pseudorandom permutation*): cada clave escoge una permutación de los $2^n$ bloques posibles.
 
 <!--
-Nota importante: la figura muestra un confrado de bloque totalmente inseguro, como veremos en un momento
+Nota importante: la figura muestra un cifrado de bloque totalmente inseguro, como veremos en un momento
 
 Fíjate: los bloques no tienen memoria, al contrario de lo que pasaba en el cifrado de flujo. Veremos que esto es una de sus debilidades.
 -->
 
-El cifrado de bloque se suele definir como una **serie de permutaciones**.
-
 ## Construcción de cifrados de bloque
 
-Hay dos clases de cifrado de bloque. Es decir, dos maneras de implementar PRP:
+Cada una de las cajas de un cifrado de bloque se construye con dos operaciones básicas:
 
-- cifrado de sustitución: monoalfabéticos y polialfabéticos
-- cifrados de transposición
+- **Sustitución**: da **confusión**, que permite dificultar la obtención de la clave a partir del texto cifrado.
+- **Transposición**: da **difusión**, que permite difundir las redundancias del texto en claro, de forma que no aparezca en el cifrado.
 
-Fijate: igual que los cifrados clásicos.
-
-Por sí solas, las 2 clases básicas de cifrado de bloque son inseguras pero combinándolas podemos obtener seguridad creciente.
+Etapas o rounds: los cifrados de **sustitución** y **transposición** se agrupan en parejas y se aplican varias veces (con diferentes claves) hasta obtener un cifrado seguro
 
 ## Sustitución polialfabética
 <!-- _class: center -->
@@ -713,11 +727,11 @@ $pos_2$|$pos_4$
 $pos_3$|$pos_3$
 $pos_4$|$pos_1$
 
-No solo la frecuencia de los símbolos de entrada se mantiene, si no que los propios símbolos se mantiene (aunque en posiciones diferentes)
+No solo la frecuencia de los símbolos de entrada se mantiene, sino que los propios símbolos se mantienen (aunque en posiciones diferentes)
 
 ## Composición
 
-Si componemos el cifrado total como una serie de $n$ cifrados de bloque, podemos escribir:
+Si componemos el cifrado total como una sucesión de varias etapas de sustitución/transposición, poremos escribir
 
 $$
 \begin{aligned}
@@ -728,52 +742,37 @@ c_n &= e_n(k_n, c_{n-1})\\
 \end{aligned}
 $$
 
-Cada clave $k_i$ podría ser independiente, pero habitalmente se genera mediante un proceso llamado **expansión de clave**
+La clave de cada etapa $k_i$ podría ser independiente, pero habitualmente se genera mediante un proceso llamado **expansión de clave** a partir de la clave principal $k$
 
 $$
 k \xrightarrow{\text{PRNG}} \{k_1, k_2, \dotsc, k_n\}
 $$
 
----
 
-
-- **Substitución**: da **confusión**, que permite dificultar la obtención de la clave a partir del texto cifrado.
-- **Transposición**: da **difusión**, que permite difundir las redundancias del texto en claro, de forma que no aparezca en el cifrado.
-
-Etapas o rounds: los cifrados de **sustitución** y **transposición** se agrupan en parejas y se aplican varias veces (con diferentes claves) hasta obtener un cifrado seguro
-
-$$
-c_i = e_i(k_i, c_{i-1})
-$$
-
-El objetivo de la criptografía moderna es maximizar la difusión y la confusión (según Shannon)
-
-
-## Cifrado TES / 3DES
+## Cifrado TDES / 3DES
 <!-- _class: smaller-font -->
 
-Unas palabras sobre [TDES (NIST SP 800-67, 2017)](https://csrc.nist.gov/publications/detail/sp/800-67/rev-2/final)
+Unas palabras sobre [TDES (NIST SP 800-67 rev. 2, 2017, retirado en 2024)](https://csrc.nist.gov/publications/detail/sp/800-67/rev-2/final)
 
-- Publicado en 1995.
-- Es un [DES (FIPS 46-3, 1999, retirado)](https://csrc.nist.gov/publications/detail/fips/46/3/archive/1999-10-25) aplicado tres veces, con tres claves diferentes:
+- Estandarizado en 1998-1999 (ANSI X9.52, FIPS 46-3).
+- Es un [DES (FIPS 46-3, 1999, retirado)](https://csrc.nist.gov/publications/detail/fips/46/3/archive/1999-10-25) aplicado tres veces, con tres claves diferentes ($DES'$ es descifrar):
 
 $$
 c = DES(k_3, DES'(k_2, DES(k_1, m)))
 $$
 
-- DES tiene claves de 56 bits, pero al aplicarlo tres veces subimos la longitud de la clave hasta que alcanzamos una fortaleza válida de 112 bits (nota que no es $3*52$ bits: ataque [Meet in the middle](https://en.wikipedia.org/wiki/Meet-in-the-middle_attack))
-- Claves más cortas, y por tanto más débil que AES
-- Se usa poder aprovechar todo el hardware DES que ya existía desde 1976
+- DES tiene claves de 56 bits, pero al aplicarlo tres veces subimos la longitud de la clave hasta que alcanzamos una fortaleza válida de 112 bits (nota que no es $3 \cdot 56=168$ bits: ataque [Meet in the middle](https://en.wikipedia.org/wiki/Meet-in-the-middle_attack))
+- Más débil que AES: claves más cortas y bloque de 64 bits, vulnerable a [Sweet32](https://sweet32.info/) (2016)
+- Se usó temporalmente para poder aprovechar todo el hardware DES que existía desde 1977
+- Hoy está prohibido: el NIST no permite cifrar con 3DES desde 2024
 
-
-![bg right:30% w:90%](https://upload.wikimedia.org/wikipedia/commons/2/25/Data_Encription_Standard_Flow_Diagram.svg)
 
 <!--
 DES es un algoritmo de IBM que lo empezó todo: probó que era posible la confidencialidad computacional, es decir, conseguir un sistema que un atacante no pudiese romper en un tiempo razonable.
 
-DES ha quedadado obsoleto no porque esté roto, sino porque su espacio de claves es muy pequeño: se pueden probar todas las claves de 56 bits en pocas horas.
+DES ha quedado obsoleto sobre todo porque su espacio de claves es muy pequeño: se pueden probar todas las claves de 56 bits en menos de un día. Existen ataques teóricos mejores que la fuerza bruta (criptoanálisis lineal y diferencial), así que con nuestra definición también está roto, pero en la práctica el ataque que se usa es la fuerza bruta.
 
-Pero al combinarlo tres veces, con tres claves diferentes, y aumentar su espacio de claves hasta 112 bits, el sistema 3DES es seguro hasta el 2030, según la opinión del NIST
+Al combinarlo tres veces, con tres claves diferentes, 3DES alcanza una fortaleza de 112 bits. Aun así, su bloque de 64 bits lo hace vulnerable (Sweet32), y el NIST prohíbe cifrar con 3DES desde el 1 de enero de 2024 (SP 800-131A rev. 2). Solo se permite descifrar datos antiguos.
 -->
 
 # Cifrado AES
@@ -782,9 +781,9 @@ header: AES -->
 
 ## Advanced Encryption Standard (AES)
 
-Desarrollado por Vincent Rijmen y Joan Daemen (aka: Rijndael), que ganaron el concurso celebrado por el NIST para sustituir a DES en 2001.
+Desarrollado por Vincent Rijmen y Joan Daemen (aka: Rijndael), que ganaron el concurso que el NIST convocó para sustituir a DES: seleccionado en 2000 y publicado en 2001.
 
-[AES (FIPS 197, 2001)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197.pdf) es un cifrado de bloque:
+[AES (FIPS 197, 2001, actualizado en 2023)](https://doi.org/10.6028/NIST.FIPS.197-upd1) es un cifrado de bloque:
 
 - longitud de bloque: 128 bits (16 Bytes)
 - longitud de clave: 128, 192 ó 256 bits
@@ -796,22 +795,27 @@ Desarrollado por Vincent Rijmen y Joan Daemen (aka: Rijndael), que ganaron el co
 <!--
 AES fue desarrollado por Vincent Rijmen y Joan Daemen en el COSIC de la KU Leuven, Bélgica.
 
-Es totalmente ubicuo en la seguridad actual: se usa para todo, en todos lados. ChaCha20 es el único algoritmo que puee hacerle sombra.
+Es totalmente ubicuo en la seguridad actual: se usa para todo, en todos lados. ChaCha20 es el único algoritmo que puede hacerle sombra.
 
 Hay hardware especializado en cifrar y descifrar AES, entre ellas las CPUs de computadora de sobremesa.
 -->
 
 ## Algoritmo
+<!-- _class: smaller-font with-warning -->
 
 Parte de una matriz de estado que se va modificando durante 10, 12 o 14 rondas según sea el tamaño de clave. Inicialmente: la matriz de estado es el texto en claro.
 
 1. `KeyExpansion`: se derivan *round keys* a partir de la clave de cifrado usando el algoritmo *AES key schedule*. Necesarias: una por etapa, y una más.
-1. `AddRoundKey`:  $bloque \otimes k_i$
+1. `AddRoundKey`:  $bloque \oplus k_i$
 1. Cada etapa:
 	- `SubBytes`: sustitución de bytes en función de una tabla fija de 256 entradas
 	- `ShiftRows`: transposición de bytes fija
-	- `MixColumns`: 4 multiplicaciones modulares de 4 Bytes, valores fijos
-	- `AddRoundKey`: $bloque \otimes k_i$ (subclave $k_i$ )
+	- `MixColumns`: cada columna de 4 bytes se multiplica por una matriz fija (en GF($2^8$))
+	- `AddRoundKey`: $bloque \oplus k_i$ (subclave $k_i$ )
+
+La última etapa no tiene `MixColumns`
+
+Las siguientes páginas estas etapas en detalle. No es necesario aprender estos detalles, simplemente se muestran para ver "como funciona" AES
 
 ## Fase 1 de una etapa: SubBytes
 
@@ -833,7 +837,7 @@ Añade **difusión**: los bits de salida dependerán de varios bits de entrada.
 
 ![center  w:30em](images/simetrica/AES-MixColumns.svg)
 
-"4 multiplicaciones modulares de 4 Byte, valores fijos"
+"cada columna de 4 bytes se multiplica por una matriz fija"
 
 ## Fase 4 de una etapa: AddRoundKey
 
@@ -849,13 +853,13 @@ Aquí es donde entran las subclaves, diferentes en cada una de las etapas, y la 
 
 ![center w:20em](images/simetrica/aes-algorithm.png)
 
-En total 10, 12 or 14 etapas según el tamaño de la clave (128, 192 o 256 bits)
+En total 10, 12 o 14 etapas según el tamaño de la clave (128, 192 o 256 bits)
 
 <!--
 Fíjate:
 
-- el algoritmo de cifrado es diferente el algoritmo de descifrado. Se diseñó para optimizar el cifrado.
-- Hay una etapa de expación de clave: de una clave con un tamaño determinado sacamos "subclaves" para cada una de las etapas.
+- el algoritmo de cifrado es diferente del algoritmo de descifrado. Se diseñó para optimizar el cifrado.
+- Hay una etapa de expansión de clave: de una clave con un tamaño determinado sacamos "subclaves" para cada una de las etapas.
 -->
 
 
@@ -863,26 +867,26 @@ Fíjate:
 
 Cada una de las etapas (*rounds*) utiliza una subclave $k_i$ diferente
 
-Cada una de les subclaves $k_i$ [se deriva](https://en.wikipedia.org/wiki/Rijndael_key_schedule) de la clave $k$
+Cada una de las subclaves $k_i$ [se deriva](https://en.wikipedia.org/wiki/Rijndael_key_schedule) de la clave $k$
 
 
-Nota 1: las subclaves se aplican ($\otimes$) "alrededor" de las etapas por tanto hace falta una subclave más que etapas hay (11|13|15)
+Nota 1: las subclaves se aplican ($\oplus$) "alrededor" de las etapas por tanto hace falta una subclave más que etapas hay (11|13|15)
 
 Nota 2: hacen falta más etapas en los AES de clave larga para "aplicar" el mayor espacio de claves sobre el mensaje en claro
 
-## Vulnerabilidades
+## Problema: bloques iguales, cifrados iguales
 
 La estadística del mensaje en claro aparece en el texto cifrado.
 
 Ahora los bloques son de 16 B, no de 1 B por tanto la estadística es menos importante
-(|bloque|=$2^{128}$), pero en secuencias constantes (por ejemplo, como las de un gráfico) se pueden dar bloques enteros idénticos
+(hay $2^{128}$ bloques posibles), pero en secuencias constantes (por ejemplo, como las de un gráfico) se pueden dar bloques enteros idénticos
 
-![center](https://upload.wikimedia.org/wikipedia/commons/f/f0/Tux_ecb.jpg)
+![bg right](images/simetrica/Tux_ecb.jpg)
 
 ---
 <!-- _class: center -->
 
-Un cifrado debe parecerse a esto:
+Un cifrado debe parecerse a esto: entropía máxima
 
 ![center](images/simetrica/bio-c.png)
 
@@ -893,25 +897,29 @@ Práctica:
 <https://colab.research.google.com/github/Juanvvc/crypto/blob/master/ejercicios/03/Demo_AES.ipynb>
 
 ## Modos de operación
+<!-- _class: with-success -->
 
-Esta "vulnerabilidad" es una propiedad de todos los cifrados de bloque
+Este "problema" es una propiedad de todos los cifrados de bloque
 
-La contramedida es la misma para todos: no cifrar nunca bloque a bloque, sino cifrar parte del bloque anterior en el bloque actual.
+La contramedida es la misma para todos: no cifrar nunca cada bloque por separado, sino añadir un elemento variable: encadenar cada bloque con el anterior o cifrar un contador.
 
-Este encadenamiento se denomina modo de operación **y no es opcional**
+Este encadenamiento se denomina **modo de operación** y no es opcional
+
+**Modo de operación**: receta que indica cómo aplicar un cifrado de bloque (que solo sabe cifrar un trozo fijo a la vez, por ejemplo de 128 bits) a un mensaje largo, y cómo conectar unos trozos con otros.
 
 ---
-
-Si acumulamos estado durante el cifrado, podemos utilizar este estado sobre el cifrado del siguiente bloque:
+<!-- _class: with-info -->
 
 - **ECB**: *Electronic Code-Book*,
-    - no-op
+    - Cada bloque se cifra por separado. No debe usarse
 - **CBC**: *Cipher Block Chaining*
-    - el bloque $i−1$ se aplica $\otimes$ sobre el bloque en claro $i$
+    - el bloque anterior $i-1$ se combina con XOR ($\oplus$) con el bloque actual $i$
 - **OFB**: *Output Feedback*
-    - cifras el cifrado anterior, y el resultado $\otimes$ del mensaje en claro
+    - cifras el cifrado anterior, y el resultado se combina con el bloque actual
 - **CTR**: *Counter*
-    - cifras un contador, y el resultado $\otimes$ del mensaje en claro
+    - cifras un contador, y el resultado $\oplus$ del mensaje en claro
+
+Los modos de funcionamiento (excepto ECB) combinan bloques anteriores con el actual, o introducen contadores para evitar que los patrones del mensaje en claro se muestren también en el mensaje cifrado
 
 ## ECB: Electronic Code-Book
 
@@ -920,11 +928,11 @@ Si acumulamos estado durante el cifrado, podemos utilizar este estado sobre el c
 ---
 <!-- _class: center with-warning -->
 
-Fallo obvio: está usando la misma clave para cifrar mensajes diferentes.
+Fallo obvio: es determinista. Con la misma clave y sin ningún elemento variable, bloques iguales dan cifrados iguales.
 
 **Eso nunca se puede hacer.**
 
-![](https://upload.wikimedia.org/wikipedia/commons/5/56/Tux.jpg) ![](https://upload.wikimedia.org/wikipedia/commons/f/f0/Tux_ecb.jpg)
+![](images/simetrica/Tux.jpg) ![](images/simetrica/Tux_ecb.jpg)
 
 No se debe usar un cifrado de bloque en modo ECB
 
@@ -934,7 +942,7 @@ Si siempre ciframos igual el mismo mensaje, ¡un atacante sabrá que estamos rep
 
 **Vector de inicialización**: valor al azar **no secreto** que añadimos al mensaje para hacerlo diferente cada vez
 
-Los mensaje siguientes dependen de los anteriores: **modos de operación** 
+Los bloques siguientes dependen de los anteriores, o de un contador: **modos de operación** 
 
 ![bg right](images/simetrica/loro.png)
 
@@ -942,44 +950,50 @@ Los mensaje siguientes dependen de los anteriores: **modos de operación**
 
 ![center Wikipedia w:35em](images/simetrica/CBC_encryption.svg)
 
-Desventaja: perder un bloque implica que la sincronización se pierde
+Desventajas: el cifrado es secuencial (no se puede paralelizar) y necesita *padding*, que ha permitido ataques de [*padding oracle*](https://en.wikipedia.org/wiki/Padding_oracle_attack)
 
 ## OFB: Output Feedback
 
 ![center Wikipedia w:35em](images/simetrica/OFB_encryption.svg)
 
-Ventaja: puede preparse el cifrado antes de necesitarlo
+Ventaja: el flujo de clave puede prepararse antes de necesitarlo
 
 ## CTR: Counter
 
 ![center Wikipedia w:35em](images/simetrica/CTR_encryption.svg)
 
-Ventaja: perder bloques no afecta a la capacidad de descifrado
+Ventajas: cifrado y descifrado paralelizables, acceso directo a cualquier bloque, y perder bloques no afecta al resto
 
 
 ## Vector de Inicialización (IV)
 
-Vector de inicialización (IV) cumple la misma función que un *nonce*: semilla inicial
+El vector de inicialización (IV) cumple una función parecida a la de un *nonce*: semilla inicial
 
 Impide que el mismo mensaje se cifre de la misma manera
 
 Se tiene que transmitir al receptor, y no hace falta que sea secreto: puede enviarse en el primer mensaje sin cifrar
 
-- IV en CBC: es el hipotético bloque cifrado $−1$
-- IV en OFB: es el bloque que se cifra constantmente $e(e(e(...e(IV))))$ y se aplica sobre los bloques en claro (con $\otimes$)
-- IV en CTR: es el valor inicial del contador que se cifra ECB, y se aplica sobre los bloques en claro (con $\otimes$)
+- IV en CBC: es el hipotético bloque cifrado $-1$. Tiene que ser **impredecible**: un IV predecible permitió el ataque [BEAST](https://en.wikipedia.org/wiki/Transport_Layer_Security#BEAST_attack) contra TLS 1.0
+- IV en OFB: es el bloque que se cifra constantemente $e(e(e(...e(IV))))$ y se aplica sobre los bloques en claro (con $\oplus$)
+- IV en CTR: es el valor inicial del contador que se cifra ECB, y se aplica sobre los bloques en claro (con $\oplus$). No debe repetirse nunca con la misma clave
 
 `AES_128_CTR` es efectivamente un cifrado de flujo, siendo $k$ la semilla, y el IV el *nonce*
 
 
-## Otros modos
+## Modos autenticados (AEAD)
+<!-- _class: smaller-font -->
 
-AES puede usarse también con "modos autenticados": detectan si el atacante ha cambiado algún byte durante la comunicación
+AES puede usarse también con modos autenticados (AEAD, *Authenticated Encryption with Associated Data*): además de cifrar, detectan si el atacante ha cambiado algún byte durante la comunicación
 
+- [GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode): el más usado (TLS, IPsec...)
+- [CCM](https://en.wikipedia.org/wiki/CCM_mode)
 - [OCB](https://en.wikipedia.org/wiki/OCB_mode)
-- [GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode)
 
-![bg right w:80%](https://upload.wikimedia.org/wikipedia/commons/2/25/GCM-Galois_Counter_Mode_with_IV.svg)
+El equivalente con ChaCha20 es ChaCha20-Poly1305 (RFC 8439)
+
+TLS 1.3 solo admite cifrados AEAD: AES-GCM, AES-CCM y ChaCha20-Poly1305
+
+![bg right w:80%](images/simetrica/GCM.svg)
 
 >Información adicional, de la librería que usamos en los ejercicios: https://pycryptodome.readthedocs.io/en/latest/src/cipher/aes.html
 > Explicación del modo GCM: <https://www.youtube.com/watch?v=-fpVv_T4xwA&t=747>
@@ -987,60 +1001,82 @@ AES puede usarse también con "modos autenticados": detectan si el atacante ha c
 <!--
 La autenticación es un servicio que aún no hemos visto, pero tenemos casi toda la segunda parte de la asignatura para ello.
 
-Hasta ahora solo nos preocupábamos de mantener la información secreta, pero no hemos comprobado la identidad de la persona que está hablando. AES tiene algunos modos de uso avanzados que permiten también comprobar esta identidad. Pero aún necesitamos un poco de teoría.
+Hasta ahora solo nos preocupábamos de mantener la información secreta. Los modos AEAD garantizan además la integridad y el origen del mensaje: lo ha escrito alguien que conoce la clave. No identifican a una persona concreta: para eso hacen falta firmas digitales y certificados, que veremos más adelante.
 -->
 
+## AEAD: nunca repetir el *nonce*
+
+En AES-GCM y ChaCha20-Poly1305, repetir un *nonce* con la misma clave es catastrófico:
+
+- Se repite el flujo de clave: el atacante obtiene $m_1 \oplus m_2$ (como en el *Intento 1*)
+- Además, el atacante puede recuperar la clave de autenticación y **falsificar mensajes**
+
+Contramedidas:
+
+- *Nonce* como contador (TLS lo deriva del número de secuencia de cada registro)
+- Con *nonces* aleatorios de 96 bits, cambiar de clave antes de $2^{32}$ mensajes ([NIST SP 800-38D](https://doi.org/10.6028/NIST.SP.800-38D))
+- Modos resistentes a la repetición del *nonce*: AES-GCM-SIV ([RFC 8452](https://www.rfc-editor.org/rfc/rfc8452))
+- XChaCha20-Poly1305: *nonce* de 192 bits, que sí puede escogerse al azar
+
 ## Comparación de algunos modos AES
-<!-- _class: with-success -->
+<!-- _class: with-info -->
 
 - No hay razón para usar AES-ECB, nunca
-- Unos modos necesitan padding (rellenar los huecos)
-- Otros permiten paralelizar el cifrado (OFB) o el descifrado (CBC) o ambos (CTR)
+- Unos modos necesitan *padding* (rellenar el último bloque): ECB y CBC
+- Otros permiten paralelizar el descifrado (CBC) o tanto el cifrado como el descifrado (CTR, GCM). OFB no se paraleliza, pero su flujo de clave puede precalcularse
 - Otros permiten recuperarse ante fallos en la comunicación (CBC, OFB)
-- Otros están especializados en aplicaciones concretas: [XTS](https://en.wikipedia.org/wiki/Disk_encryption_theory#XTS) para cifrados de discos (Bitlocker, TrueCrypt...)
+- Otros están especializados en aplicaciones concretas: [XTS](https://en.wikipedia.org/wiki/Disk_encryption_theory#XTS) para cifrado de discos (BitLocker, VeraCrypt...; ver [tema 14](14-disk.html))
 
-En la actualidad, el modo más usado en comunicaciones en [AES-GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode)
+En la actualidad, el modo más usado en comunicaciones es [AES-GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode)
 
 > https://www.highgo.ca/2019/08/08/the-difference-in-five-modes-in-the-aes-encryption-algorithm/
 > https://stackoverflow.com/questions/1220751/how-to-choose-an-aes-encryption-mode-cbc-ecb-ctr-ocb-cfb
 
-## Vulnerabilidades
+## Vulnerabilidades de AES
+<!-- _class: smaller-font with-info -->
 
-Hay distintos ataques que permiten realizar búsquedas de forma más rápida que un ataque de fuerza bruta
+Hay ataques teóricos más rápidos que la fuerza bruta, pero ninguno práctico:
 
-- AES-128/192/256: recuperación de clave en una quarta parte del tiempo que fuerza bruta. Se pierden 2 bits
-- AES-192/256: si las claves están relacionadas, complejidad $2^{119}$. Contramedida: claves aleatorias
-- el bloque de 128b limita el uso del cifrado hasta $2^{64}$ bloques (268 B) a causa de la paradoja del cumpleaños. Contramedida: cambiar la clave cuando se haya usado para cifrar $2^{68}$ bytes
+- Ataque *biclique* (2011): AES-128 en $2^{126,1}$ operaciones en lugar de $2^{128}$ (se pierden unos 2 bits; menos en AES-192 y AES-256). Necesita $2^{88}$ bloques conocidos
+- Claves relacionadas (2009): AES-256 en $2^{99,5}$ y AES-192 en $2^{176}$. Contramedida: claves aleatorias e independientes
+- El bloque de 128 bits limita los datos que se pueden cifrar con una clave (paradoja del cumpleaños: colisiones a partir de $2^{64}$ bloques, $2^{68}$ bytes). Contramedida: cambiar la clave mucho antes; por ejemplo, AES-GCM con IV aleatorio admite como máximo $2^{32}$ mensajes por clave
 
-AES ha perdido fortaleza pero aún está aguantando.
+Los ataques que sí han funcionado son contra las **implementaciones**: canal lateral (tiempos de acceso a la caché, consumo eléctrico). Por eso se usan instrucciones de hardware (AES-NI) o implementaciones en tiempo constante
+
+AES ha perdido algo de fortaleza, pero aún aguanta
 
 ## Rendimiento
 
+La velocidad depende mucho del procesador:
 
-- AES-128: 1,1 Gbps (seguridad 128 bit)
-- AES-192: 0,9 Gbps (seguridad 192 bit)
-- AES-256: 0,7 Gbps (seguridad 256 bit)
-- Salsa20: 3,2 Gbps (seguridad 256 bit)
-- ChaCha20: 3,2 Gbps (seguridad 256 bit)
-- AES "hardware": ~8 veces más rápido (Intel, 2011)
-- DES: 250 Mbps (seguridad 56 bit)
-- 3DES: 100 Mbps (seguridad 112 bit)
+- Con aceleración por hardware (AES-NI en Intel y AMD desde 2010, extensiones criptográficas de ARMv8), AES-GCM suele ser el más rápido
+- Sin aceleración, ChaCha20-Poly1305 es varias veces más rápido que AES
+- 3DES es mucho más lento que ambos
+
+Compruébalo en tu PC:
+
+```bash
+> openssl speed -evp aes-128-gcm
+> openssl speed -evp aes-256-gcm
+> openssl speed -evp chacha20-poly1305
+> openssl speed -evp des-ede3-cbc
+```
 
 ## Computación cuántica
 <!-- _class: with-success -->
 
 
-- los computadores cuánticos actuales no tienen aplicación práctica: a parte de romper claves sirven para simular... fenómenos de física cuántica
-- se cree que no habrá computación cuántica práctica antes del ~2030
-- Se conoce un algoritmo óptimo para compuración cuántica (Grover) que permite romper el cifrado simétrico, pero para ser robustos a este algoritmo sólo hemos de doblar la longitud de claves. Por ejemplo pasar a AES-256 daría una fortaleza equivalente de 128 bits
+- Los computadores cuánticos actuales aún no tienen aplicación práctica en criptoanálisis: no pueden romper ninguna clave real
+- No se espera computación cuántica criptográficamente relevante antes de ~2030, pero la transición ya ha empezado
+- El algoritmo de Grover (1996) acelera la fuerza bruta contra el cifrado simétrico, y es óptimo: reduce la fortaleza a la mitad. AES-256 tendría una fortaleza equivalente de 128 bits
 
-Se considera que la criptografía simétrica es robusta ante la computación cuántica, pero tendremos que doblar el tamaño de la clave
+La criptografía simétrica es robusta ante la computación cuántica: se recomiendan claves de 256 bits, aunque AES-128 se considera aún aceptable. Más en el [tema 10](10-postcuantica.html)
 
-# Resumen
+# Resumen y referencias
 <!-- _class: lead
 header: '' -->
 
-## Conclusiones
+## Resumen
 <!-- _class: smaller-font -->
 
 - Confidencialidad computacional: hoy en día no es práctico romperla (en 30 años, quizá sí)
@@ -1051,18 +1087,21 @@ header: '' -->
 		- Ejemplos: RC4 (antiguo), ChaCha20
 	- Cifrado de bloque:
 		- Se divide el mensaje en bloques, cada bloque se cifra por separado.
-		- Es necesario utilizar el modo de funcionamiento adecuado
-        - Ejemplos: 3DES (no se usa en protocolos modernos), AES
-- Tamaños de clave recomendatos: a partir de 128 bits, siendo habitual 256 bits
-- Es necesario evitar cifrar dos mensajes diferentes con la misma clave
+		- Es necesario utilizar el modo de operación adecuado: mejor un modo autenticado (AES-GCM)
+		- Ejemplos: 3DES (prohibido desde 2024), AES
+- Tamaños de clave recomendados: a partir de 128 bits, siendo habitual 256 bits
+- Nunca hay que cifrar dos mensajes diferentes con la misma clave y el mismo *nonce* o IV
 
 
 ## Referencias
 
-- [The Salsa20 family of stream cipher](https://cr.yp.to/snuffle/salsafamily-20071225.pdf), Daniel J. Bernstein, 2017
+- [The Salsa20 family of stream ciphers](https://cr.yp.to/snuffle/salsafamily-20071225.pdf), Daniel J. Bernstein, 2007
+- [ChaCha20 and Poly1305 for IETF Protocols](https://www.rfc-editor.org/rfc/rfc8439), RFC 8439, 2018
+- [Advanced Encryption Standard (AES)](https://doi.org/10.6028/NIST.FIPS.197-upd1), NIST FIPS 197, 2001 (actualizado en 2023)
 - [Block Cipher Techniques](https://csrc.nist.gov/projects/block-cipher-techniques), NIST
-- [Recommendation for Key Establishment Using Symmetric Block Ciphers](https://csrc.nist.gov/CSRC/media/Publications/sp/800-71/draft/documents/sp800-71-draft.pdf), NIST 800-71, 2018
-- [Algorithms, key size and parameters report 2014](https://www.enisa.europa.eu/publications/algorithms-key-size-and-parameters-report-2014), ENISA, 2014
+- [Recommendation for Key Establishment Using Symmetric Block Ciphers](https://csrc.nist.gov/CSRC/media/Publications/sp/800-71/draft/documents/sp800-71-draft.pdf), NIST SP 800-71 (borrador), 2018
+- [Cryptographic Mechanisms: Recommendations and Key Lengths](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf), BSI TR-02102-1 (se actualiza cada año)
+- [Transitioning the Use of Cryptographic Algorithms and Key Lengths](https://doi.org/10.6028/NIST.SP.800-131Ar2), NIST SP 800-131A rev. 2, 2019
 - [AES GCM (Advanced Encryption Standard in Galois Counter Mode) - Computerphile](https://www.youtube.com/watch?v=-fpVv_T4xwA&t=747)
 
 ---
