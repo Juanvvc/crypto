@@ -7,6 +7,7 @@ paginate: true
 footer: '[Inicio](index.html)'
 headingDivider: 2
 theme: marp-viu
+math: mathjax
 ---
 
 <style>
@@ -25,20 +26,22 @@ theme: marp-viu
 
 **Cifrado simétrico y cifrado de clave pública**
 
-Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
+Juan Vera del Campo
+
+<juan.vera@professor.universidadviu.com>
 
 # Hoy hablamos de...
 <!-- _class: cool-list toc -->
 
-1. [Servicios de seguridad](#5)
-1. [Cifrado simétrico de bloque: AES](#11)
-1. [Criptografía de clave pública / asimétrica](#26)
-1. [Resumen y referencias](#50)
+1. [Confidencialidad](#4)
+1. [Cifrado simétrico: AES](#12)
+1. [Criptografía de clave pública / asimétrica](#24)
+1. [Resumen y referencias](#39)
 
 ---
 <!-- _class: with-info -->
 
-Esta sesión es un resumen de la asignatura "Criptografía y teoría de códigos", donde desarrollamos los mismos conceptos en 4 ó 5 sesiones. Encontrarás aquí más detalles técnicos de cada tema:
+Esta sesión es un resumen de la asignatura "Criptografía y teoría de códigos", donde desarrollamos los mismos conceptos en 4 o 5 sesiones. Encontrarás aquí más detalles técnicos de cada tema:
 
 - <https://juanvvc.github.io/crypto/02-historia.html>
 - <https://juanvvc.github.io/crypto/03-simetrica.html>
@@ -48,15 +51,18 @@ Esta sesión es un resumen de la asignatura "Criptografía y teoría de códigos
 Este tema es denso pero no se pretende aprender los detalles. Objetivo de la sesión: saber qué son los sistemas de cifrado simétrico y de clave pública, por qué son necesarios los tipos y cuándo se usa cada uno. **Fíjate en estos cuadros azules**
 
 # Confidencialidad
-<!-- _class: lead -->
+<!--
+_class: lead
+header: Confidencialidad
+-->
 
 ## Seguridad computacional (*computational secrecy*)
 <!-- _class: with-info -->
 
 
-Un sistema es seguro computacionalmente si cualquier algoritmo probabilístico en tiempo polinomial solo puede romper el algoritmo con probabilidad negligible en $\|n\|$
+Un sistema es seguro computacionalmente si cualquier algoritmo probabilístico en tiempo polinomial solo puede romper el algoritmo con probabilidad negligible en $|n|$, el tamaño de la clave
 
-...aunque la tecnología mejora y quizá en el futuro sea más fácil
+...con la tecnología actual: quizá en el futuro sea más fácil
 
 Con la seguridad computacional hay que definir el objetivo: "quiero un sistema criptográfico que mantenga este mensaje secreto durante los próximos 100 años"
 
@@ -64,7 +70,7 @@ Con la seguridad computacional hay que definir el objetivo: "quiero un sistema c
 
 > Introducción más detallada y matemática: https://intensecrypto.org/public/lec_02_computational-security.html
 
-<!-- Desde que los matemáticos entraron en la criptografía, existe definiciones de todos los términos tan exactas y formales como incomprensibles para un profano. Esta definición matemática está puesta para mostraros que hay una teoría matemática detrás de todo lo que decimos, pero en este curso no entraremos en las matemáticas de la criptografía
+<!-- Desde que los matemáticos entraron en la criptografía, existen definiciones de todos los términos tan exactas y formales como incomprensibles para un profano. Esta definición matemática está puesta para mostraros que hay una teoría matemática detrás de todo lo que decimos, pero en este curso no entraremos en las matemáticas de la criptografía
 
 Lo importante es que relajamos el sistema lo suficiente como para que, por un tiempo determinado, ningún atacante con unos recursos razonables pueda descifrar el mensaje -->
 
@@ -92,10 +98,10 @@ Images: free for commercial use:
 
 Posibles defensas contra la fuerza bruta:
 
-- **Cerradura**: aumentando el tamaño de la clave, el atacante pasará más tiempo intentanto abrir la cerradura
+- **Cerradura**: aumentando el tamaño de la clave, el atacante pasará más tiempo intentando abrir la cerradura
 - **Tarjeta**: limitamos el número de intentos antes de bloquear la tarjeta, o hacemos que cada intento cueste dinero
 
-Que el descifrado sea costoso tiene el problema de que también le costará al receptor, que descifra legítimamente. Actualmente no se recomienda esta estrategia
+Que el descifrado sea costoso tiene el problema de que también le costará al receptor, que descifra legítimamente. En los algoritmos de cifrado no se usa esta estrategia (sí con contraseñas: funciones lentas a propósito como Argon2 o PBKDF2)
 
 Estrategia actual: **obligar al atacante a que tenga que probar muchas claves**
 
@@ -117,25 +123,25 @@ Contraseñas: podemos aumentar el tamaño de clave aumentando tanto el número c
 
 Tipo|Ejemplo|# de claves diferentes|Tamaño en bits
 --|--|--|--
-PIN de 4 números|3659|9999|$log_2(1000)\approx13\ bits$|
-4 letras mayúsculas|CASA|614656|$log_2(614656)\approx\ 19 bits$
+PIN de 4 números|3659|10000|$\log_2(10000)\approx13$ bits
+4 letras mayúsculas|CASA|614656|$\log_2(614656)\approx 19$ bits
 4 letras + especiales|Ca*4|33362176|25 bits
-5 letras + especiales|Ca*4S|2535525376|32 bits
+5 letras + especiales|Ca*4S|2535525376|31 bits
 41 letras + especiales|o18uIo=...9f89fdA!S|$10^{77}$|256 bits
 54 mayúsculas|KJASWE...SAJKSAJF|$10^{77}$|256 bits
 77 números|923821321...12998|$10^{77}$|256 bits
 
 En criptografía solemos medir la longitud de una clave con **la cantidad de bits que necesitamos para guardarla**
 
-Medir las claves en bits nos permite comparar "su fortaleza": mismo número de bits, misma seguridad
+Medir las claves en bits nos permite comparar "su fortaleza": mismo número de bits, misma seguridad (si la clave se escoge al azar: las contraseñas que escogen las personas son mucho más predecibles)
 
 <!--
 
 Fíjate en estos casos:
 
 - a mismo número de caracteres, mayores posibilidades (números...) aumenta el tamaño en bits
-- a mismo número de posibilidades, aumentar el número de caracter aumenta el tamaño en bits
-- una contraseña de 54 letras mayúsculas tiene el mismo número de bits que una contraseña de letras minúsculas, mayúscuas, números y caracteres especiales: misma seguridad
+- a mismo número de posibilidades, aumentar el número de caracteres aumenta el tamaño en bits
+- una contraseña de 54 letras mayúsculas tiene el mismo número de bits que una contraseña de 41 caracteres entre letras minúsculas, mayúsculas, números y caracteres especiales: misma seguridad
 
 -->
 
@@ -147,12 +153,12 @@ Cada vez que aumentamos un bit se dobla el número de claves posibles
 
 Eso tiene un crecimiento exponencial: rápidamente llegamos a números enormes
 
-Veremos que claves de 256 bits es el estándar actual para tamaño de clave
+Hoy el mínimo para una clave simétrica es 128 bits, y se recomiendan 256 bits para proteger a largo plazo
 
 
 ![bg left](../images/historia/rice.jpg)
 
-> https://www.pragatiedible.com/the-legend-of-rice-and-chess-exponential-growth/
+> https://web.archive.org/web/20241206182200/https://www.pragatiedible.com/the-legend-of-rice-and-chess-exponential-growth/
 
 ---
 
@@ -172,18 +178,24 @@ Característica|Cifrado de clave secreta|Cifrado de clave pública
 --|--|--
 Eficiencia|Muy rápido|Lento
 Claves|1 (secreta, compartida)|2 (una pública y otra privada)
-Tamaño de clave|256 bits|15360 bits (RSA), 512 bits (curvas elípticas)
-Servicios|Confidencialidad|Intercambio de claves simétricas (Diffie-Hellman), firma digital (RSA)
-Ejemplos|**AES**, ChaCha|**RSA**, ECDSA, ECDH
+Tamaño de clave típico|128-256 bits|2048-4096 bits (RSA), 256 bits (curvas elípticas)
+Servicios|Confidencialidad e integridad (AEAD)|Intercambio de claves simétricas (Diffie-Hellman), firma digital (RSA, ECDSA, EdDSA)
+Ejemplos|**AES**, ChaCha20|**RSA**, ECDSA, EdDSA, ECDH
 
 <!--
 ECDSA: Elliptic Curve DSA
+EdDSA: Edwards-curve DSA (Ed25519)
 ECDH: Elliptic Curve Diffie-Hellman
+
+Ninguno de los algoritmos de clave pública de la tabla resiste un ordenador cuántico: se están sustituyendo por ML-KEM y ML-DSA (criptografía poscuántica)
 -->
 
 
 # Cifrado simétrico: AES
-<!-- _class: lead -->
+<!--
+_class: lead
+header: Cifrado simétrico AES
+-->
 
 Y sus "modos" de cifrado
 
@@ -195,28 +207,28 @@ Y sus "modos" de cifrado
 - Ventajas: muy rápido
 - Desventajas: ¿cómo compartimos la clave?
 - Ejemplos actuales: **AES** (es el que veremos en detalle), ChaCha
-- Ejemplos rotos y obsoletos: RC4, DES, TDES
+- Ejemplos rotos u obsoletos: RC4, DES, 3DES
 
 Una sola clave cifra y descifra. **Ambas partes tienen que conocer la clave**
 
 
 <!-- Se llama cifrado simétrico o de clave secreta porque cifrar y descifrar es lo mismo, y con la misma clave, que tiene que permanecer secreta para todas las personas que no estén en la conversación -->
 
-## Advanced Encryption System (AES)
+## Advanced Encryption Standard (AES)
 <!-- _class: with-info -->
 
 Es un **cifrado simétrico**: misma clave para cifrar y descifrar
 
-[AES (FIPS 197, 2001)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197.pdf) desarrollado por Vincent Rijmen y Joan Daemen (aka: Rijndael), que ganaron el concurso celebrado por el NIST para sustituir a DES en 2001
+[AES (FIPS 197, 2001)](https://doi.org/10.6028/NIST.FIPS.197-upd1) desarrollado por Vincent Rijmen y Joan Daemen (aka: Rijndael), que ganaron en 2000 el concurso celebrado por el NIST para sustituir a DES
 
 ![bg left:40%](../images/simetrica/leuven.jpg)
 
-AES: sistema de cifrado simétrico por bloques y dos variantes: claves de 128 ó 256 bits
+AES: sistema de cifrado simétrico por bloques con tres variantes: claves de 128, 192 o 256 bits
 
 <!--
 AES fue desarrollado por Vincent Rijmen y Joan Daemen en el COSIC de la KU Leuven, Bélgica.
 
-Es totalmente ubicuo en la seguridad actual: se usa para todo, en todos lados. ChaCha20 es el único algoritmo que puee hacerle sombra.
+Es totalmente ubicuo en la seguridad actual: se usa para todo, en todos lados. ChaCha20 es el único algoritmo que puede hacerle sombra.
 
 Hay hardware especializado en cifrar y descifrar AES, entre ellas las CPUs de computadora de sobremesa.
 -->
@@ -224,7 +236,7 @@ Hay hardware especializado en cifrar y descifrar AES, entre ellas las CPUs de co
 
 ## AES: Cifrado de bloque
 
-Divide el mensaje a cifrar en bloques de 128bits (16B) y cifra cada bloque por separado
+Divide el mensaje a cifrar en bloques de 128 bits (16 bytes) y cifra cada bloque
 
 ![center w:30em](../images/simetrica/ECB_encryption.svg)
 
@@ -241,27 +253,30 @@ Práctica:
 <https://colab.research.google.com/github/Juanvvc/crypto/blob/master/ejercicios/03/Demo_AES.ipynb>
 
 ## Modos de operación
-<!-- _class: with-warning -->
 
-Ordenación de los bloques de cifrado para evitar repeticiones, añadir autenticación, eficiencia en el cifrado o descifrado...
+![bg right w:90%](../images/simetrica/GCM.svg)
 
-En la imagen, modo GCM
+Receta que indica cómo aplicar un cifrado de bloque (que solo sabe cifrar un trozo fijo a la vez, por ejemplo de 128 bits) a un mensaje largo, y cómo conectar unos trozos con otros.
 
-![bg right w:90%](https://upload.wikimedia.org/wikipedia/commons/2/25/GCM-Galois_Counter_Mode_with_IV.svg)
+Objetivo: evitar repeticiones, añadir autenticación, eficiencia en el cifrado o descifrado...
 
-Cada modo de operación tiene ventajas y desventajas según para qué queremos usar el sistema
+<!--
 
-## Ejemplo: modo ECB (Electronic Code-Book). El loro que repite
+Hoy se usan **modos autenticados (AEAD)**, que dan confidencialidad e integridad a la vez: AES-GCM (en la imagen) o ChaCha20-Poly1305
+
+-->
+
+## Ejemplo: modo ECB (Electronic Code-Book)
 
 ![center Wikipedia w:35em](../images/simetrica/ECB_encryption.svg)
 
-## Elemento aleatorio: vector de inicialización
+No se debe usar un cifrado de bloque en modo ECB
 
-Si siempre ciframos igual el mismo mensaje, ¡un atacante sabrá que estamos repitiendo lo mismo que antes!
+## Vector de inicialización
 
-**Vector de inicialización**: valor al azar **no secreto** que añadimos al mensaje para hacerlo diferente cada vez
+Problema del modo ECB: si siempre ciframos igual el mismo mensaje, ¡un atacante sabrá que estamos repitiendo lo mismo que antes!
 
-Los bloques siguientes dependen de los anteriores, o de un contador: **modos de operación** 
+**Vector de inicialización (IV) o *nonce***: valor **no secreto** que se usa como entrada del modo de operación para que el cifrado sea diferente cada vez. Según el modo, tiene que ser impredecible (CBC) o basta con que **no se repita nunca con la misma clave** (CTR, GCM)
 
 ![bg right](../images/simetrica/loro.png)
 
@@ -269,13 +284,32 @@ Los bloques siguientes dependen de los anteriores, o de un contador: **modos de 
 
 ![center Wikipedia w:35em](../images/simetrica/CBC_encryption.svg)
 
+Fíjate: los bloques siguientes dependen de los anteriores, lo que evita que patrones en el mensaje de entrada se muestren en el cifrado
+
 Rápido para descifrar, no tanto para cifrar
 
-## Ejemplo: modo OFB (Output Feedback)
+## Ejemplo: modo CTR (Counter)
 
-![center Wikipedia w:35em](../images/simetrica/OFB_encryption.svg)
+![center Wikipedia w:35em](../images/simetrica/CTR_encryption.svg)
 
-Rápido para cifrar, no tanto para descifrar
+Fíjate: los bloques siguientes dependen de los anteriores, lo que evita que patrones en el mensaje de entrada se muestren en el cifrado
+
+Rápido para cifrar y para descifrar (paralelizable). Es la base del modo GCM
+
+## Modos autenticados (AEAD)
+<!-- _class: smaller-font -->
+
+AES puede usarse también con modos autenticados (AEAD, *Authenticated Encryption with Associated Data*): además de cifrar, detectan si el atacante ha cambiado algún byte durante la comunicación
+
+- [GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode): el más usado (TLS, IPsec...)
+- [CCM](https://en.wikipedia.org/wiki/CCM_mode)
+- [OCB](https://en.wikipedia.org/wiki/OCB_mode)
+
+El equivalente con ChaCha20 es ChaCha20-Poly1305 (RFC 8439)
+
+TLS 1.3 solo admite cifrados AEAD: AES-GCM, AES-CCM y ChaCha20-Poly1305
+
+![bg right w:80%](../images/simetrica/GCM.svg)
 
 ## Problema del cifrado simétrico
 <!-- _class: with-info -->
@@ -284,22 +318,23 @@ Rápido para cifrar, no tanto para descifrar
 
 El cifrado simétrico permite enviar mensajes computacionalmente seguros
 
-Solo necesitamos que las dos partes tenga una clave secreta en común
+Solo necesitamos que las dos partes tengan una clave secreta en común
 
 ¿Cómo conseguimos que las dos personas que no se han visto nunca tengan una clave secreta común?
 
 <!--
 Parecería que con lo que conocemos ya hemos resuelto el problema de comunicar dos personas de forma secreta
 
-Pero en realidad tenemos un "elefante en la habitación": ¿cómo se intercambian una clave de forma segura dos personas que no han hablado nunca antes, ni tienen otra forma de comunicació que Internet?
+Pero en realidad tenemos un "elefante en la habitación": ¿cómo se intercambian una clave de forma segura dos personas que no han hablado nunca antes, ni tienen otra forma de comunicación que Internet?
 
 Este es el problema de intercambio de clave. No fue resuelto hasta 1976 con una serie de conceptos completamente nuevos: cada persona tiene dos claves, una pública conocida por todo el mundo y otra privada y secreta. El algoritmo inventado en 1976 se llama Diffie-Hellman, y aún lo estamos utilizando.
-
-Antes de empezar necesitaremos un poco de teoría de complejidad. Vamos allá.
 -->
 
 # Criptografía de clave pública / asimétrica
-<!-- _class: lead -->
+<!--
+_class: lead
+header: 'Clave pública y RSA'
+-->
 
 Diffie-Hellman, RSA y curvas elípticas
 
@@ -314,9 +349,9 @@ Cada persona tiene dos claves:
 - $pk$: clave pública de una persona, todos la conocen
 - $sk$: clave privada. Solo el propietario la conoce, **nadie más puede conocer mi clave privada, ni siquiera las personas con las que hablo**
 
-Una clave para cifrar y otra diferente para cifrar (relacionadas entre sí)
+Una clave para cifrar y otra diferente para descifrar (relacionadas entre sí)
 
-> Compara con criptografía simétrica: misma clave para cifrar y descifrar, Bob y Alice tienen que manetenarla en secreto
+> Compara con criptografía simétrica: misma clave para cifrar y descifrar, Bob y Alice tienen que mantenerla en secreto
 > Nota: para no confundirnos al hablar, usaremos siempre "de clave pública" y no "asimétrica", pero son sinónimos
 
 ## Esquema de cifrado
@@ -339,35 +374,41 @@ Una clave para cifrar y otra diferente para cifrar (relacionadas entre sí)
 -->
 
 ## Protocolo Diffie-Hellman: intercambio de claves simétricas
+<!-- _class: smaller-font -->
 
-Utilizado para **acordar una clave simétrica entres dos personas antes de las comunicaciones**
+Utilizado para **acordar una clave simétrica entre dos personas antes de las comunicaciones**
 
-Idea básica:
+1. Acuerdan un primo grande $p$ y un generador $g$ (públicos)
+1. Alice escoge en secreto un número al azar $a$, y Bob, $b$
+1. Se envían $A=g^{a} \mod p$ y $B=g^{b} \mod p$
+1. Ambos calculan la misma clave: $s = B^{a} = A^{b} = g^{ab} \mod p$
 
-1. Bob envía a Alice una parte de la clave simétrica que usarán, cifrándola con la clave pública de Alice.
-1. Alice envía a Bob una parte de la clave simétrica que usarán, cifrándola con la clave pública de Bob.
-1. La clave final es la combinación de ambas partes, que solo las conocen Alice y Bob
+Nadie cifra nada: un atacante ve $g$, $p$, $A$ y $B$, pero no sabe calcular $s$ (problema del logaritmo discreto)
 
-![bg right:40% w:80%](https://upload.wikimedia.org/wikipedia/commons/4/46/Diffie-Hellman_Key_Exchange.svg)
+Cuidado: D-H no autentica a la otra parte, así que necesita firmas digitales para evitar ataques *man in the middle*
+
+![bg right:40% w:80%](../images/complejidad/Diffie-Hellman_Key_Exchange.svg)
 
 ## RSA: claves públicas y privadas
 
 ![bg left](../images/asimetrica/rsa-creators.jpg)
 
-Fue el primer método de cifrado conocido que usaba claves públicas y privadas
+Fue el primer sistema de clave pública publicado que permitía cifrar y firmar (Diffie-Hellman, de 1976, solo acuerda claves)
 
 Sigue usándose en la actualidad
 
-[A method for obtaining digital signatures and public-key cryptosystems](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.607.2677), Ron **R**ivest, Adi **S**hamir, Leonard **A**dleman, 1978
+[A method for obtaining digital signatures and public-key cryptosystems](https://doi.org/10.1145/359340.359342), Ron **R**ivest, Adi **S**hamir, Leonard **A**dleman, 1978
 
 Está basado en la dificultad en factorizar números grandes
 
 > Background: https://hsto.org/getpro/habr/post_images/453/10e/602/45310e602d784a489301bf1996edef68.jpg
 
 <!--
-Fundaron la empresa RSA Security LLC, que sigue siendo uno de los mayores proveedores de seguridad del mundo
+Fundaron la empresa RSA Data Security (1982), hoy RSA Security, que ha cambiado varias veces de dueño
 
-- Hablamos de Ron Rivest en el tema 3, creador de RC4
+En 1973 Clifford Cocks había ideado un sistema equivalente en el GCHQ británico, pero se mantuvo en secreto hasta 1997
+
+- Ron Rivest es también el creador de RC4 y MD5
 - Adi Shamir hizo más aportaciones fundamentales a la criptografía
 - Leonard Adleman ha seguido investigando en teoría de la complejidad
 -->
@@ -375,17 +416,17 @@ Fundaron la empresa RSA Security LLC, que sigue siendo uno de los mayores provee
 ## El protocolo RSA: generación de par de claves
 <!-- _class: smaller-font -->
 
-1. Escoge dos números $p$, $q$ primos
+1. Escoge dos números primos $p$, $q$ grandes, aleatorios, distintos y de tamaño parecido
 1. Calcula: $n = pq$. Su número de bits es el **tamaño de clave**
 1. Calcula:
     - Protocolo original: $\phi = (p-1)(q-1)$
-    - Versión moderna: $\phi = mcm(p-1, q-1)$
-1. Escoge al azar $e \lt \phi$ que sea coprimo de $\phi$ (sin factores en común)
+    - Versión moderna (función de Carmichael): $\lambda = \text{mcm}(p-1, q-1)$
+1. Escoge $e \lt \phi$ que sea coprimo de $\phi$ (sin factores en común). En la práctica, casi siempre $e = 65537$
 1. Calcula: $d = e^{-1} \mod \phi$
 1. Claves:
     - $sk=\{d, n\}$
     - $pk=\{e, n\}$
-1. Se descartan $p$, $q$, $\phi$
+1. $p$, $q$ y $\phi$ se mantienen en secreto. Las implementaciones guardan $p$ y $q$ en la clave privada para descifrar y firmar más rápido (teorema chino del resto, CRT)
 
 ---
 
@@ -418,8 +459,9 @@ Privada = (
 
 Observa:
 
-- Las claves RSA son números muy largos
-- Hay una relación entre la clave pública y la privada, pero si un atacante tiene la clave pública solo podría obtener la privada por fuerza bruta
+- Las claves RSA son números muy largos (aquí, $n$ tiene 2048 bits)
+- La clave privada incluye $p$, $q$ y $u = p^{-1} \mod q$ para acelerar los cálculos (CRT)
+- Hay una relación entre la clave pública y la privada: quien factorice $n$ obtiene la privada. Para claves de este tamaño, nadie sabe hacerlo en un tiempo razonable
 
 
 ## El protocolo: cifrado y descifrado
@@ -432,26 +474,34 @@ Descifrado: Alice utiliza su clave privada $sk_A=\{d, n\}$
 
 $$m'=c^d \mod n$$
 
+Esto es RSA «de libro» (*textbook RSA*): en la práctica hay que añadir relleno aleatorio (OAEP) antes de cifrar
+
 ---
 
 ```
-- Mensaje: 15
-['- Cifrado: 11383802449161344350546832178226978312769309764351458181932',
- '5884150859852715868196703424496486345974985183893431270220618898117243',
- '4074085942357664667616949933359742818670009369869295239555869272197041',
- '7020148341206050989756453017030709933803245840985556605690245075625974',
- '4824619122348481566547445114274307863274834976209360938117505178524351',
- '8625517598374787237599491455109425834142763325667103578756108900333176',
- '9469681010573259781173212314493268678653351108939467583746792211641767',
- '9369248678561075313076494330212825885965313134794742288632771011791982',
- '96868029138582228042383220689872478270738650868856170833992652968076']
+Mensaje: m = 15
+Cifrado: c = 15^65537 mod n =
+146518923157898550750845797756422582909965602133594148224713533429035690662
+877089333191800989343731091434582118189737900924685043246863970602601647559
+476127564452063155885039234588270884075383919139375857154336797575700945967
+376036475891126660459477055805861556844336380594971351437050245957586788417
+399923071984670082914246421728396789901716718119053925358392316683914149748
+869173787765511034380346234832727693755962918267253273844383197389866327012
+828067084424126211072829965940147602780156583877527164084623124983942769843
+889085641478571094937228508319226313397767348269710012509779606951151711442
+05893410465206694
 ```
 
 Observa:
 
 - En RSA solo podemos cifrar números. Si queremos cifrar un mensaje de texto, primero lo convertimos a un número
 - El resultado también es un número
-- RSA puede cifrar como máximo números tan largos como la clave
+- RSA puede cifrar como máximo números menores que $n$ (con relleno OAEP, aún menos: 190 bytes con una clave de 2048 bits)
+- Con OAEP, cifrar dos veces el mismo mensaje da resultados diferentes
+
+<!--
+Este es el cifrado «de libro», sin relleno, con la clave de la transparencia anterior: c = 15^e mod n. Se puede comprobar en Python con pow(15, 65537, n), y descifrar con pow(c, d, n)
+-->
 
 ## Velocidad de proceso
 <!-- _class: with-info -->
@@ -459,48 +509,40 @@ Observa:
 Para crear el par de claves hay que buscar:
 
 - números muy grandes que sean primos (y otras condiciones): $p$ y $q$
-- número muy grande $e$ que sea coprimo de $pq$
+- un número $e$ que sea coprimo de $\phi$ (normalmente, $e=65537$)
 - inversos de un número entero: $d=e^{-1} \mod \phi$
 
-Es decir: la elección de un par de claves **es un proceso muy lento**. Segundos, minutos, horas si las claves son grandes
+Es decir: la elección de un par de claves **es un proceso lento** comparado con otros sistemas: de milisegundos a segundos, según el tamaño
 
-A cambio: el cifrado y descifrado **son relativamente rápidos** comparados con otros sistemas de cifrado de clave pública
+Cifrar y verificar firmas **es rápido** porque $e$ es pequeño. Descifrar y firmar es más lento, y más que con curvas elípticas
 
-El cifrado de clave pública es muy lento comparado con cualquier proceso de cifrado simétrico
+En cualquier caso, el cifrado de clave pública es **muy lento comparado con cualquier proceso de cifrado simétrico**
 
 ## Tamaño de claves
 <!-- _class: with-info -->
 
-![bg left:20%](https://upload.wikimedia.org/wikipedia/commons/6/69/Ulam_1.png)
+Contra la factorización (RSA) y el logaritmo discreto (D-H) existen algoritmos **subexponenciales** (GNFS, cálculo de índices), mucho más rápidos que la fuerza bruta
 
-Hemos visto que tanto Diffie-Hellman como RSA necesitan números primos
+Por eso: la criptografía de clave pública basada en estos problemas necesita claves mucho más largas que la criptografía simétrica
 
-Los números primos están muy separados entre sí: el número de primos menores que $N$ es $\approx \ln(N)$
-
-Ejemplo: hay $\approx\ln(2^{4096})=2839$ números primos menores de $2^{4096}$
-
-"Son pocos primos"
-
-La criptografía de clave pública necesita claves mucho más largas que la criptografía simétrica
-
-> Fuente: https://en.wikipedia.org/wiki/Prime_number_theorem
-> Gráfico: https://en.wikipedia.org/wiki/Ulam_spiral
+No es porque falten primos: hay unos $2^{4084}$ primos menores que $2^{4096}$ ([teorema de los números primos](https://en.wikipedia.org/wiki/Prime_number_theorem))
 
 ## Tamaño de clave
 <!-- _class: smaller-font -->
 
-Simétrica|RSA|D-H ($p$, $q$)
+Simétrica (bits)|RSA (bits)|D-H ($p$, $q$)
 --|--|--
 80|1024|1024, 160
-128|3072|3072, 224
+112|2048|2048, 224
+128|3072|3072, 256
 192|7680|7680, 384
 256|15360|15360, 512
 
 Es decir: para intercambiar una clave AES-256 aprovechando todos sus bits, necesitamos claves RSA de 15360 bits
 
-Si usamos tamaños de clave RSA de 4096 bits (tamaño típico), podremos intercambiar una clave simétrica equivalente a AES-128
+El tamaño más habitual de RSA es 2048 bits (112 bits de fortaleza, aceptable hasta 2030). Con RSA de 3072 o 4096 bits podremos intercambiar una clave equivalente a AES-128
 
-La gran ventaja de las curvas elípticas en criptografía (EEC) es que nos permiten utilizar criptografía de clave pública con una clave **mucho más pequeña** y pone la criptografía de clave pública al alcance de pequeños dispositivos
+La gran ventaja de las curvas elípticas en criptografía (ECC) es que nos permiten utilizar criptografía de clave pública con una clave **mucho más pequeña** y pone la criptografía de clave pública al alcance de pequeños dispositivos
 
 > https://www.keylength.com/en/compare/
 
@@ -510,6 +552,8 @@ Nota: podemos intercambiar claves AES-256 con un D-H de 1024 bits. Solo que, de 
 
 A cambio, las curvas elípticas son más complejas de entender y programar pero eso como usuarios no es algo que importe
 
+Ni RSA, ni D-H, ni las curvas elípticas resisten un ordenador cuántico suficientemente grande. Por eso se están adoptando algoritmos poscuánticos: ML-KEM para acordar claves y ML-DSA para firmar (NIST, 2024)
+
 -->
 
 ## Usos de la criptografía de clave pública
@@ -517,7 +561,7 @@ A cambio, las curvas elípticas son más complejas de entender y programar pero 
 
 ¿Por qué no la usamos para todo?
 
-- Es mucho más lenta que la ciptografía de clave privada como AES/ChaCha
+- Es mucho más lenta que la criptografía simétrica (de clave secreta) como AES/ChaCha20
 - Solo permite cifrar textos muy cortos
 
 Pero tiene otras ventajas:
@@ -526,21 +570,24 @@ Pero tiene otras ventajas:
 - Es la única que nos permite firmas digitales
 - A través de las firmas podemos autenticar a la otra parte
 
-Problema de la criptografía de clave pública: ¿cómo hacemos llegar nuestra clave pública a nuestros interlocutores sin que un atacante pueda cambiarla y hacerse pasar por notrosos?
+Problema de la criptografía de clave pública: ¿cómo hacemos llegar nuestra clave pública a nuestros interlocutores sin que un atacante pueda cambiarla y hacerse pasar por nosotros?
 
 ## Criptografía híbrida: lo mejor de los dos mundos
 
 1. Usamos **criptografía de clave pública** para:
-    - Identificar con quién estamos hablando: RSA
-    - Intercambiar una clave secreta: Diffie-Hellman (y su versión moderna ECDH)
-1. Una vez que tenemos la clave, seguimos cifrando con **cifrando simétrico** AES
+    - Identificar con quién estamos hablando: firmas RSA, ECDSA o EdDSA
+    - Intercambiar una clave secreta: Diffie-Hellman (y su versión moderna ECDH, combinada ya con ML-KEM poscuántico en TLS)
+1. Una vez que tenemos la clave, seguimos con **cifrado simétrico** autenticado: AES-GCM o ChaCha20-Poly1305
 
 ![bg right:50%](../images/conceptos/https.png)
 
 > https://blog.bytebytego.com/p/how-https-works-youtube-diagram-as
 
 # Resumen y referencias
-<!-- _class: lead -->
+<!--
+_class: lead
+header: ''
+-->
 
 ## Criptografía simétrica o de clave secreta (SKC)
 
@@ -550,8 +597,8 @@ Problema de la criptografía de clave pública: ¿cómo hacemos llegar nuestra c
 - Ventajas: muy rápido
 - Desventajas: ¿cómo compartimos la clave?
 - Cifrado simétrico de bloque (AES):
-    - Se divide el mensaje en bloques, cada bloque se cifra por separado.
-    - Es necesario utilizar el modo de funcionamiento más conveniente
+    - Se divide el mensaje en bloques de 128 bits
+    - El modo de operación encadena los bloques para que bloques iguales no den cifrados iguales. Hoy se usan modos autenticados (AEAD) como GCM
 
 <!-- Se llama cifrado simétrico o de clave secreta porque cifrar y descifrar es lo mismo, y con la misma clave, que tiene que permanecer secreta para todas las personas que no estén en la conversación -->
 
@@ -565,7 +612,7 @@ Cada persona tiene dos claves:
 - $pk$: clave pública de una persona, todos la conocen
 - $sk$: clave privada. Solo el propietario la conoce, **nadie más puede conocer mi clave privada, ni siquiera las personas con las que hablo**
 - Desventaja: mucho más lento que la criptografía simétrica
-- Ejemplos: RSA, ECDSA, Diffie-Hellman (DH) y sus versiones sobre curvas elípticas
+- Ejemplos: RSA, ECDSA, EdDSA, Diffie-Hellman (DH) y sus versiones sobre curvas elípticas. Poscuánticos: ML-KEM, ML-DSA
 
 ---
 
@@ -573,32 +620,35 @@ Característica|Cifrado de clave secreta|Cifrado de clave pública
 --|--|--
 Eficiencia|Muy rápido|Lento
 Claves|1 (secreta, compartida)|2 (una pública y otra privada)
-Tamaño de clave|256 bits|15360 bits (RSA), 512 bits (curvas elípticas)
-Servicios|Confidencialidad|Intercambio de claves simétricas (Diffie-Hellman), firma digital (RSA)
-Ejemplos|**AES**, ChaCha|**RSA**, ECDSA, ECDH
+Tamaño de clave típico|128-256 bits|2048-4096 bits (RSA), 256 bits (curvas elípticas)
+Servicios|Confidencialidad e integridad (AEAD)|Intercambio de claves simétricas (Diffie-Hellman), firma digital (RSA, ECDSA, EdDSA)
+Ejemplos|**AES**, ChaCha20|**RSA**, ECDSA, EdDSA, ECDH
 
 
 <!--
 ECDSA: Elliptic Curve DSA
+EdDSA: Edwards-curve DSA (Ed25519)
 ECDH: Elliptic Curve Diffie-Hellman
+
+Ninguno de los algoritmos de clave pública de la tabla resiste un ordenador cuántico: se están sustituyendo por ML-KEM y ML-DSA (criptografía poscuántica)
 -->
 
-## Servicios de seguridad a primitivas
+## De servicios de seguridad a primitivas
 
 Objetivo|Primitiva|Algoritmos
 --|--|--
-**Confidencialidad**|cifrado simétrico|AES, Chacha
-**Integridad**|hash, firma simétrica|SHA256, algunos modos de AES
-**Autenticidad**|firma digital|RSA, ECDSA
-**No repudio**|firma digital|RSA, ECDSA
-**Acordar clave**|acuerdos de clave/encapsulación|ECDH (Diffie-Hellman)
+**Confidencialidad**|cifrado simétrico|AES, ChaCha20
+**Integridad**|código de autenticación de mensajes (MAC), cifrado autenticado|HMAC-SHA256, AES-GCM, ChaCha20-Poly1305
+**Autenticidad**|firma digital|RSA, ECDSA, EdDSA, ML-DSA
+**No repudio**|firma digital|RSA, ECDSA, EdDSA, ML-DSA
+**Acordar clave**|acuerdos de clave/encapsulación|ECDH (Diffie-Hellman), ML-KEM
 
 ## Referencias
 
 - [Block Cipher Techniques](https://csrc.nist.gov/projects/block-cipher-techniques), NIST
-- [Recommendation for Key Establishment Using Symmetric Block Ciphers](https://csrc.nist.gov/CSRC/media/Publications/sp/800-71/draft/documents/sp800-71-draft.pdf), NIST 800-71, 2018
-- [Algorithms, key size and parameters report 2014](https://www.enisa.europa.eu/publications/algorithms-key-size-and-parameters-report-2014), ENISA, 2014
-- [Nuevas direcciones en la criptografía](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.37.9720) Whitfield Diffie y Martin Hellman, 1976
+- [Recommendation for Key Management: Part 1 – General](https://doi.org/10.6028/NIST.SP.800-57pt1r5), NIST SP 800-57 Pt. 1 Rev. 5, 2020
+- [BSI TR-02102-1: Cryptographic Mechanisms: Recommendations and Key Lengths](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf), BSI (actualización anual)
+- [New directions in cryptography](https://doi.org/10.1109/TIT.1976.1055638), Whitfield Diffie y Martin Hellman, 1976
 - [Asymmetric Encryption - Simply explained](https://www.youtube.com/watch?v=AQDCe585Lnc)
 - [Diffie-Hellman Key Exchange explained (Python)](https://medium.com/@sadatnazrul/diffie-hellman-key-exchange-explained-python-8d67c378701c)
 
