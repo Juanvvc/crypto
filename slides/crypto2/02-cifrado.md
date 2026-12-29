@@ -255,13 +255,13 @@ Cada modo de operación tiene ventajas y desventajas según para qué queremos u
 
 ![center Wikipedia w:35em](../images/simetrica/ECB_encryption.svg)
 
----
+## Elemento aleatorio: vector de inicialización
 
 Si siempre ciframos igual el mismo mensaje, ¡un atacante sabrá que estamos repitiendo lo mismo que antes!
 
 **Vector de inicialización**: valor al azar **no secreto** que añadimos al mensaje para hacerlo diferente cada vez
 
-Los mensaje siguientes dependen de los anteriores: **modos de operación** 
+Los bloques siguientes dependen de los anteriores, o de un contador: **modos de operación** 
 
 ![bg right](../images/simetrica/loro.png)
 
@@ -324,15 +324,19 @@ Una clave para cifrar y otra diferente para cifrar (relacionadas entre sí)
 ![w:17em center](../images/asimetrica/IMG_0056.PNG)
 
 - Todos conocen la clave $K_{pub}$ de Bob, solo Bob conoce la clave $K_{priv}$
-- **Cualquier puede cifrar un mensaje para Bob, solo Bob puede descifrarlo**: confidencialidad
+- **Cualquiera puede cifrar un mensaje para Bob, solo Bob puede descifrarlo**: confidencialidad
 - Cuidado: con este tipo de cifrado solo podemos cifrar mensajes pequeños
 
 ## Esquema de firma electrónica
 
 ![w:17em center](../images/asimetrica/IMG_0055.PNG)
 
-- Solo Bob puede cifrar con su clave $K_{priv}$ y cualquier puede descifrar con $K_{pub}$
-- Pero si pueden descifrar el mensaje, **todos saben que el mensaje solo puede haberlo enviado Bob: autenticación**
+- Solo Bob puede firmar con su clave $K_{priv}$ y cualquiera puede verificar con $K_{pub}$
+- Si la firma es válida, **todos saben que el mensaje solo pudo haberlo enviado Bob y que no ha cambiado: autenticación, integridad y no repudio**
+
+<!--
+ Nota: en RSA, firmar se parece a "cifrar con la privada", pero no en otros algoritmos
+-->
 
 ## Protocolo Diffie-Hellman: intercambio de claves simétricas
 
