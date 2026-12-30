@@ -1,6 +1,6 @@
 # Introducción a la criptografía
 
-Este es un curso de introducción a la criptografía orientado a alumnos de grado en Ingeniería Informáctica y alumnos de postgrado de un máster de ciberseguridad.
+Este es un curso de introducción a la criptografía orientado a alumnos de grado en Ingeniería Informática y alumnos de postgrado de un máster de ciberseguridad.
 
 Presentación en
 [juanvvc.github.io/crypto/](https://juanvvc.github.io/crypto/index.html),
@@ -9,10 +9,12 @@ el apartado "Contenido".
 
 ## Un repositorio, dos asignaturas
 
-Por motivos históricos, este curso está dividido en dos asignaturas diferentes: uno centrado en confidencialidad (más detalle) y otro en autenticación (más alto nivel). El curso de autenticación resume al principio algunas de las ideas del curso de confidencialidad. Cada curso sigue un subconjunto de los contenidos listados más abajo.
+Por motivos históricos, este curso está dividido en dos asignaturas diferentes: uno centrado en confidencialidad (con más detalle técnico, 13 sesiones) y otro en autenticación (de más "alto nivel", 6 sesiones). Al principio del curso de autenticación se resumen algunas de las ideas del curso de confidencialidad.
 
-- [Índice de "Criptografía y Teoría de Códigos"](https://juanvvc.github.io/crypto/index.html)
-- [Índice de "Criptogafía y Autenticación"](https://juanvvc.github.io/crypto/crypto2/index.html)
+- [Índice de "Criptografía y Teoría de Códigos"](https://juanvvc.github.io/crypto/index.html), el curso centrado en cifrado y confidencialidad
+- [Índice de "Criptogafía y Autenticación"](https://juanvvc.github.io/crypto/crypto2/index.html), el curso centrado en autenticación
+
+Cada curso presenta un subconjunto de los contenidos listados en la siguiente sección
 
 ## Contenido completo
 
@@ -20,7 +22,7 @@ Por motivos históricos, este curso está dividido en dos asignaturas diferentes
     - Anexo: [Glosario](https://juanvvc.github.io/crypto/A1-glosario.html) 
 1. [Historia de la criptografía](https://juanvvc.github.io/crypto/02-historia.html)
 1. [Cifrado simétrico o de clave secreta: ChaCha y AES](https://juanvvc.github.io/crypto/03-simetrica.html)
-    - Anexo: [RNG y HSM](https://juanvvc.github.io/crypto/A2-rng.html)
+    - Anexo: [RNG y HSM](https://juanvvc.github.io/crypto/A5-rng.html)
 1. [Teoría de la complejidad y Diffie-Hellman](https://juanvvc.github.io/crypto/04-complejidad.html)
 1. [RSA y Curvas elípticas](https://juanvvc.github.io/crypto/05-asimetrica.html)
 1. [Funciones de hash](https://juanvvc.github.io/crypto/06-hashes.html)
@@ -37,12 +39,14 @@ Por motivos históricos, este curso está dividido en dos asignaturas diferentes
 1. [Cifrado de disco](https://juanvvc.github.io/crypto/14-disk.html)
 
     
-Puedes crear la versión PDF de las transparencias "imprimiendo a PDF" en Google Chrome.
+La sesión especial [cifrado](https://juanvvc.github.io/crypto/crypto2/02-cifrado.html) resume los temas 2, 3, 4 y 5 de la lista de arriba.
+
+Puedes crear la versión PDF de las presentaciones "imprimiendo a PDF" en Google Chrome.
 
 ## Descarga local
 
 Aunque lo más recomendable es acceder a la versión en línea para ver siempre la
-versión actualizada, si quieres puedes descargarte las transparencias para
+versión actualizada, si quieres puedes descargarte las presentación para
 visualizarlas fuera de línea. Simplemente aprieta el botón `Download ZIP` de
 arriba.
 
@@ -64,7 +68,7 @@ De esta manera tienes una copia local que siempre puedes mantener al día con:
 $ git pull
 ```
 
-Puedes crear las transparencias con:
+Puedes crear las presentaciones en HTML ó PDF con:
  
 ```bash
 # Si no tienes marp instalado, ejecuta esto solo una vez
@@ -77,10 +81,19 @@ make
 make pdfs
 ```
 
+Mira también la sección "GitHub Actions" para una actualización automática de la web y los PDFs.
+
 # Notas de presentación
 
 Puedes acceder a las notas de presentación, que probablemente contengan
 información interesante y extendida, pulsando la tecla `P`
+
+# GitHub Actions
+
+Hay definidas dos acciones automáticas GitHub:
+
+- `marp-to-pages.yml`: después de cada commit, se compilan las presentaciones a formato HTML y se publican en la rama `gh-pages`, que es la que usa Github para crear la wen interna del proyecto
+- `build-release.yml`: si se añade una etiqueta con el formato YYYY-MM-DD a un commit, se compilan las presentaciones a formato PDF y se crea una nueva release en el proyecto
 
 # Licencia
 
@@ -92,6 +105,6 @@ Commons](https://licensebuttons.net/l/by-sa/3.0/88x31.png)](https://creativecomm
 
 Copyright © 2020-2026 [Juan Vera del Campo](https://github.com/juanvvc)
 
-Basado inicialmente en el curso Copyright © 2016-2019 [Jordi Íñigo Griera](https://github.com/jig/crypto), pero muy modificado a lo largo de los años
+Basado inicialmente en el curso Copyright © 2016-2019 de [Jordi Íñigo Griera](https://github.com/jig/crypto) con la misma licencia CC BY-SA, pero muy modificado y actualizado a lo largo de los años.
 
 

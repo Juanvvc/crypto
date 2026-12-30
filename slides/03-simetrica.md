@@ -449,7 +449,7 @@ La seguridad del cifrado de flujo y de otros sistemas criptográficos está basa
 
 Como los generadores aleatorios son importantes en criptografía, tenemos un anexo hablando de ellos:
 
-- [Anexo: Números aleatorios y HSM](A2-rng.html)
+- [Anexo: Números aleatorios y HSM](A5-rng.html)
 - [Ejercicio práctico](https://colab.research.google.com/github/Juanvvc/crypto/blob/master/ejercicios/03/4%20-%20Random%20numbers.ipynb)
 
 > Información adicional: https://www.incibe-cert.es/blog/comprobando-aleatoriedad

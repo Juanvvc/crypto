@@ -79,7 +79,7 @@ Hoy Bitcoin es un activo financiero regulado en muchos países: en EE. UU. hay f
 | Firma digital: ECDSA y Schnorr sobre la curva secp256k1 | Solo el dueño puede gastar sus monedas | [5](05-asimetrica.html), [A4](A4-firmadigital.html) |
 | Hash: SHA-256 doble | Encadenar bloques, *proof of work*, árbol de Merkle | [6](06-hashes.html) |
 | Hash: SHA-256 + RIPEMD-160 | Direcciones | [6](06-hashes.html) |
-| Números aleatorios | Generar claves privadas | [A2](A2-rng.html) |
+| Números aleatorios | Generar claves privadas | [A5](A5-rng.html) |
 
 No hay cifrado: todo es público. Bitcoin no es anónimo sino **seudónimo**
 
@@ -101,9 +101,9 @@ Una cartera (*wallet*) es simplemente un programa o dispositivo que guarda clave
 <!--
 Ejemplo de dirección: bc1q... (Bech32, formato SegWit) o 1... (Base58, formato antiguo)
 
-Las carteras hardware (Ledger, Trezor...) son pequeños HSM: la clave privada no sale nunca del dispositivo (anexo A2)
+Las carteras hardware (Ledger, Trezor...) son pequeños HSM: la clave privada no sale nunca del dispositivo (anexo A5)
 
-Si la clave privada se genera con un mal generador de números aleatorios, cualquiera puede calcularla: recuerda los casos de las carteras de Android de 2013 y de Profanity en 2022 (anexo A2)
+Si la clave privada se genera con un mal generador de números aleatorios, cualquiera puede calcularla: recuerda los casos de las carteras de Android de 2013 y de Profanity en 2022 (anexo A5)
 -->
 
 ## Transacciones

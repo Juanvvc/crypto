@@ -89,7 +89,7 @@ El NIST es la agencia de estandarización de EEUU, y entre las cosas que estanda
 
 - **Autorización**: ¿está el interlocutor autorizado a acceder a estos datos? ([autenticación](../11-autenticacion.html))
 - **Acuerdo de claves**: permite que un grupo de actores genere una clave sin que nadie externo al grupo la conozca ([cifrado](02-cifrado.html))
-- **Partición de secretos**: permite repartir un secreto entre un grupo de actores, exigiendo un mínimo de actores para recomponerlo ([anexo A2](../A2-rng.html))
+- **Partición de secretos**: permite repartir un secreto entre un grupo de actores, exigiendo un mínimo de actores para recomponerlo ([anexo A5](../A5-rng.html))
 - **Esteganografía**: queremos ocultar que dos personas están hablando ([tema 9](../09-esteganografia.html))
 - **Anonimato**: el emisor quiere ocultar su identidad ([anonimato](../12-anonimato.html))
 - etcétera

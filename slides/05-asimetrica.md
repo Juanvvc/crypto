@@ -714,7 +714,7 @@ Nota que un atacante no podría calcular $s$ a partir de $A$ o $B$: $A+B=(a+b)P$
 
 ECDSA es la adaptación de DSA a curvas elípticas, estándar desde 1999-2000 (ANSI X9.62, FIPS 186-2). [FIPS 186-5 (2023)](https://doi.org/10.6028/NIST.FIPS.186-5) añade **EdDSA** (Ed25519), una firma moderna con la curva de Bernstein
 
-Cuidado: ECDSA necesita un número aleatorio $k$ diferente en cada firma. Si se repite o es predecible, un atacante obtiene la clave privada: así se rompió la PS3 y se robaron bitcoins de carteras Android ([anexo de números aleatorios](A2-rng.html)). EdDSA calcula $k$ de forma determinista y evita el problema
+Cuidado: ECDSA necesita un número aleatorio $k$ diferente en cada firma. Si se repite o es predecible, un atacante obtiene la clave privada: así se rompió la PS3 y se robaron bitcoins de carteras Android ([anexo de números aleatorios](A5-rng.html)). EdDSA calcula $k$ de forma determinista y evita el problema
 
 > No veremos DSA en esta asignatura, es similar a RSA aunque está basado en un problema diferente
 

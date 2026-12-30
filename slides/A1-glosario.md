@@ -113,7 +113,7 @@ Objetivo|Primitiva|Algoritmos
 - [RSA](05-asimetrica.html): Sistema de firma digital / cifrado asimétrico
 - [ECDSA](05-asimetrica.html): Otro istema de firma digital / cifrado asimétrico (no lo vemos en este curso)
 - [TLS](A2-protocolos.html). Transport Layer Security, protocolo de comunicación que combina en varias etapas cifrado simétrico y asimétrico
-- [HSM](A2-rng.html): Hardware Secure Module
+- [HSM](A5-rng.html): Hardware Secure Module
 
 # Matemáticas
 <!-- _class: lead -->

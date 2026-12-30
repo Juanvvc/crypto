@@ -145,7 +145,7 @@ El NIST es la agencia de estandarización de EEUU, y entre las cosas que estanda
 
 - **Autorización**: ¿está el interlocutor autorizado a acceder a estos datos? ([tema 11](11-autenticacion.html))
 - **Acuerdo de claves**: permite que un grupo de actores genere una clave sin que nadie externo al grupo la conozca ([tema 5](05-asimetrica.html))
-- **Partición de secretos**: permite repartir un secreto entre un grupo de actores, exigiendo un mínimo de actores para recomponerlo ([anexo A2](A2-rng.html))
+- **Partición de secretos**: permite repartir un secreto entre un grupo de actores, exigiendo un mínimo de actores para recomponerlo ([anexo A5](A5-rng.html))
 - **Esteganografía**: queremos ocultar que dos personas están hablando ([tema 9](09-esteganografia.html))
 - **Anonimato**: el emisor quiere ocultar su identidad ([tema 12](12-anonimato.html))
 - etcétera
@@ -296,7 +296,7 @@ Lea Kissner, que dirigió la tecnología de privacidad en Google y la ingenierí
 <!--
 Si la clave es lo único que tiene que ser secreto, tenemos que protegerla a toda costa.
 
-Al ser la pieza central de la seguridad de un sistema, es necesario que los usuarios de criptografía dispongan de algún modo de gestión segura de claves criptográficas. Veremos algunas herramientas: las PKI (tema 7) y los HSM y la partición de secretos (anexo A2, números aleatorios y HSM).
+Al ser la pieza central de la seguridad de un sistema, es necesario que los usuarios de criptografía dispongan de algún modo de gestión segura de claves criptográficas. Veremos algunas herramientas: las PKI (tema 7) y los HSM y la partición de secretos (anexo A5, números aleatorios y HSM).
 
 Una contraseña no es lo mismo que una clave criptográfica. Las contraseñas suelen ser mucho más inseguras que una clave (a veces no son aleatorias o están pensadas para que las pueda recordar un humano) A veces las contraseñas serán el primer paso para entrar en un sistema seguro, pero **no son buenas claves criptográficas**
 

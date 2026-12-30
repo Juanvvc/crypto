@@ -27,7 +27,7 @@ Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
 1. [Conceptos básicos](01-conceptos.html)
 1. [Criptografía clásica](02-historia.html)
 1. [Criptografía de clave simétrica: ChaCha y AES](03-simetrica.html)
-    - Anexo: [RNG y HSM](A2-rng.html)
+    - Anexo: [RNG y HSM](A5-rng.html)
 1. [Teoría complejidad y acuerdo Diffie-Hellman](04-complejidad.html)
 1. [Criptografía de clave pública: RSA](05-asimetrica.html)
 
