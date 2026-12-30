@@ -1,6 +1,8 @@
 ---
 marp: true
 title: Criptografía - Ransomware
+author: Juan Vera
+keywords: ransomware,incident response,blue team,forensics,raas
 paginate: true
 footer: '[Inicio](index.html)'
 headingDivider: 2
@@ -15,10 +17,18 @@ theme: marp-viu
 	/* section footer { display: none; } */
 </style>
 
-# Cybersecurity and Ransomware
-<!-- _class: first-slide -->1. [Examples: Venus, Conti, Babuk, LockBit](#3)
+<!--
+Nota: esta presentación funciona como introducción a Incident Response y es "un descanso" entre otras sesiones más densas
 
-Juan Vera del Campo - <juan.vera@professor.universidadviu.com>
+Los datos deberían actualizarse anualmente
+-->
+
+# Cybersecurity and Ransomware
+<!-- _class: first-slide -->
+
+Juan Vera del Campo
+
+<juan.vera@professor.universidadviu.com>
 
 # Hoy hablamos de...
 <!-- _class: cool-list with-warning -->
@@ -33,9 +43,12 @@ Las transparencias de esta sesión están en inglés
 
 
 # Incident Response
-<!-- _class: lead -->
+<!--
+_class: lead
+header: 'Incident Reponse'
+-->
 
-![bg left:30%](https://4.bp.blogspot.com/_zEu14PgjWqw/Scira1SKjnI/AAAAAAAAAEY/YB5HavzpxyI/s1600/kevin-mitnick4.jpg)
+![bg left:30%](images/actors/kevin-mitnick4.jpg)
 
 ---
 <!-- _class: vertical-bottom no-logo -->
@@ -53,7 +66,7 @@ Las transparencias de esta sesión están en inglés
 > https://www.linkedin.com/pulse/cybersecurity-domain-map-ver-30-henry-jiang/
 
 <!--
-These are the different roles in the cybersecurity field. Each one of the colors is a general domain, and each of the bubbles a specialist. You will probably develop your career moving from bubble to bubble, and occasionaly from domain to domain.
+These are the different roles in the cybersecurity field. Each one of the colors is a general domain, and each of the bubbles a specialist. You will probably develop your career moving from bubble to bubble, and occasionally from domain to domain.
 -->
 
 
@@ -66,7 +79,7 @@ These are the main domains in cybersecurity:
 
 - Defense, avoiding the bad guys to enter the premises
 - Firefighters, fixing things when things go down
-- Reactive, or forensic analysists. They act after a security incident
+- Reactive, or forensic analysts. They act after a security incident
 - Hacking, to find vulnerabilities, test the security of the system or learn about new things
 - Engineers, to develop the security systems
 - Management roles
@@ -82,7 +95,7 @@ These are the main domains in cybersecurity:
 1. *Forensics Analysts*
 1. *Red team*
 1. *White team*
-   
+
 This is not an exhaustive list!
 
 ---
@@ -95,15 +108,15 @@ In this session, we will focus on the Incident Management team, part of the Blue
 <!--
 This is a typical organigram for the cybersecurity departments of a big company
 
-The CISO (Chief Information Security Officer) is the main responsible of the cybersec in an organization. It can report directly to the CEO (general manager of the company) or to the CIO (Chief Information Officer, he/she manages all other aspects of the information technologies) Check: https://blogs.cisco.com/security/should-the-ciso-report-to-the-cio
+The CISO (Chief Information Security Officer) is the main responsible of the cybersec in an organization. It can report directly to the CEO (general manager of the company) or to the CIO (Chief Information Officer, who manages all other aspects of the information technologies) Check: https://blogs.cisco.com/security/should-the-ciso-report-to-the-cio
 
-Many companies cannot afford to have dedicated departments, and some of these are oursourced. For example, it is common outsourcing the Security Operations Center, the Incident Management and the Red Teams, specialy if cyber is not your core business.
+Many companies cannot afford to have dedicated departments, and some of these are outsourced. For example, it is common outsourcing the Security Operations Center, the Incident Management and the Red Teams, especially if cyber is not your core business.
 -->
 
 ## Blue Team
 <!-- _class: with-info -->
 
-![bg left:30%](https://www.gannett-cdn.com/media/2018/05/22/DetroitFreeP/DetroitFreePress/636625890103757998-22966-Kimberly-Blackwell.JPG)
+![bg left:30%](images/actors/Kimberly-Blackwell.jpg)
 
 - Security **operation/analyst**
 - Filter logs, set alarms...
@@ -116,11 +129,11 @@ Many companies cannot afford to have dedicated departments, and some of these ar
 
 > https://csrc.nist.gov/glossary/term/Blue_Team
 
-<!-- 
+<!--
 
 There are several "sub-roles" inside the blue team:
 
-- Security Office Center tier 1: monitor systems and respond to common security events
+- Security Operations Center (SOC) tier 1: monitor systems and respond to common security events
 - SOC tier 2: respond to exceptional security events
 - SOC tier 3: configure alarms, filter data...
 - Threat intelligence: learn about current attacks and check if your company has the defenses against them
@@ -131,7 +144,7 @@ They are usually the security department of a company, in the IT department, and
 Large companies are starting to outsource the monitoring of the security systems,
 and the SOC (i.e., "the monitoring") is run by an external entity.
 
-Skills: reading, detailed-oriented, kwowledge about a security product. No coding required!
+Skills: reading, detail-oriented, knowledge about a security product. No coding required!
 -->
 
 ## Incident Responders
@@ -145,7 +158,7 @@ Skills: reading, detailed-oriented, kwowledge about a security product. No codin
 - Negotiate with the attackers
 - Time is important!
 
-![bg left:30%](https://c1.peakpx.com/wallpaper/76/787/715/training-portrait-firefighter-fire-wallpaper.jpg)
+![bg left:30%](images/actors/firefighter.jpg)
 
 **Goal**: mitigate and remediate security breaches
 
@@ -175,30 +188,34 @@ Skills: very good communication skills and cold blood
 - What happened, in depth?
 - Can we prosecute the attackers?
 - Time is not important
-- They are usually independant consultants, or they work in law enforcement
+- They are usually independent consultants, or they work in law enforcement
 
-![bg left:30%](https://upload.wikimedia.org/wikipedia/commons/d/d0/Forensic_Scene_Investigator_photographing_evidence.jpg)
+![bg left:30%](images/actors/Forensic_Scene_Investigator.jpg)
 
 **Goal**: identify causes and criminals
 
 <!--
 
-You have seem this many times in movies: https://www.youtube.com/watch?v=Vxq9yj2pVWk
+You have seen this many times in movies: https://www.youtube.com/watch?v=Vxq9yj2pVWk
 
-A forensic analysts:
+A forensic analyst:
 
-- investigates some special security events that the SOC cannot decide if there was an intrusion or not. For example, there is some logon attempts from the machine used by the company CEO and monitoring is not enough. The antivirus does not say something. Is is compromised?
-- Identify the identity of the bad guys. Can we prosecute them? Did they receive assistance from someone inside?
+- investigates some special security events that the SOC cannot decide if there was an intrusion or not. For example, there are some logon attempts from the machine used by the company CEO and monitoring is not enough. The antivirus does not say something. Is it compromised?
+- Find out who the bad guys are. Can we prosecute them? Did they receive assistance from someone inside?
 - Act as Expert Witness in a trial
 
 Forensics analysts check very carefully a security event. Time is usually not important to them.
 
-Forensic analysts, specially if they must act as Expert Witness, are external to a company
+Forensic analysts, especially if they must act as Expert Witness, are external to a company
 
 -->
 
 # Ransomware
-<!-- _class: lead -->
+<!--
+_class: lead
+header: 'Ransomware'
+-->
+
 
 ---
 
@@ -210,9 +227,9 @@ Forensic analysts, specially if they must act as Expert Witness, are external to
 ## Ransomware: a definition
 
 - Malware that encrypts the victim's files, making them inaccessible, and demands a ransom payment to decrypt them
-- recovering the files without the decryption key is "not possible"
-- You pay for the decryption key using Bitcoin or similar crytos
-- Typically carried out using a Trojan disguised as a legitimate file that the user is tricked into downloading or opening when it arrives as an email attachment 
+- recovering the files without the decryption key is usually "not possible" (a few flawed families have free decryptors: <https://www.nomoreransom.org/>)
+- You pay for the decryption key using Bitcoin or similar cryptos (Monero)
+- Typically carried out using a Trojan disguised as a legitimate file that the user is tricked into downloading or opening when it arrives as an email attachment
 - Also, attackers are known to compromise a company infrastructure and once they are inside, run ransomware
 
 > https://en.wikipedia.org/wiki/Ransomware
@@ -224,9 +241,9 @@ Forensic analysts, specially if they must act as Expert Witness, are external to
 > https://www.coveware.com/blog/2025/4/29/the-organizational-structure-of-ransomware-threat-actor-groups-is-evolving-before-our-eyes
 
 <!--
-El ransomware es uno de los mayores peligros para una compañía, y también uno de los ataques más lucrativos...
+Ransomware is one of the biggest dangers for a company, and also one of the most profitable attacks...
 
-...hasta 2020. Enseguida veremos qué pasó en 2020 y cómo respondieron los atacantes
+...but payments are going down: companies have better backups and pay less often. We will see soon how attackers reacted: exfiltration and extortion
 -->
 
 ## Ransomware groups
@@ -249,7 +266,7 @@ They say the plate on that automobile says, in Russian, "THIEF"
 
 > https://www.fbi.gov/wanted/cyber/apt-41-group
 > https://attack.mitre.org/groups/G0096/
-> https://www.fireeye.com/current-threats/apt-groups.html
+> https://cloud.google.com/security/resources/insights/apt-groups (Mandiant)
 > https://en.wikipedia.org/wiki/Double_Dragon_(hacking_group)
 
 <!--
@@ -266,7 +283,7 @@ Notice:
 ![center w:30em](images/ransomware/infection-chain.png)
 
 > https://www.trendmicro.com/en_us/research/21/i/examining-the-cring-ransomware-techniques.html
-> Steps standarized in the Mitre Attack Matrix: https://attack.mitre.org/
+> Steps standardized in the MITRE ATT&CK matrix: https://attack.mitre.org/
 
 ## Ransomware-as-a-service
 <!-- _class: smaller-font -->
@@ -277,32 +294,35 @@ Notice:
 - Affiliates earn a percentage of each successful ransom payment
 
 <!--
-- Hay mafias perfectamente organizadas detrás del ransomware y está totalmente profesionalizado
-- OJO: está tan profesionalizado que si pagas, es MUY PROBABLE que recuperes tus archivos
-- OJO2: si un atacante no recupera sus archivos, enseguida se correrá la voz y "el mayorista" tomaría el control
+- There are perfectly organized gangs behind ransomware, and it is fully professionalized
+- Big groups care about their "reputation": if victims who pay do not get their files back, word spreads and fewer victims pay
+- BUT: paying does not guarantee anything. Decryptors are often slow or buggy, and stolen data may be sold or published anyway
 
-Por ejemplo: nosotros hemos detectado el "modus operandi" asociado a APT41 varias veces. ¡Pero eso no significa que haya sido APT41! Varios grupos pueden estar usando el mismo software, o el mismo manual, o APT41 puede estar colaborando con otros grupos (es habitual: APT41 espía, luego vende el acceso a otros grupos que plantan ransomware)
+For example: we have detected the "modus operandi" associated with APT41 several times. But that does not mean it was APT41! Several groups can be using the same software, or the same manual, or APT41 can be collaborating with other groups (this is common: APT41 spies, then sells the access to other groups that deploy ransomware)
 -->
 
 ---
-<!-- _class: two-columns smaller-font-->
+<!-- _class: two-columns smaller-font -->
 
-![](https://documents.trendmicro.com/images/TEx/articles/RaaS9lgHDuB.jpg)
+![](images/ransomware/trendmicro-raas.jpg)
 
 - The ransomware is created by a central group of **developers**. They provide:
     - the "brand name"
-    - "the infrastruture"
+    - "the infrastructure"
     - documentation
-    - support ot the affiliates
+    - support to the affiliates
     - Examples: Conti, Lockbit...
 - They sell a service to the **affiliates**, for a percentage of the gains
-- Access is usually carried out by other group that sells the credentials: **access brokers**
-    - Examples: Redline
+- Access is usually carried out by other group that sells the credentials: **initial access brokers**
+    - Credentials are often stolen with *infostealers* such as RedLine (disrupted by the police in 2024)
 
 > https://www.trendmicro.com/vinfo/us/security/definition/ransomware-as-a-service-raas
 
 # Examples: Venus, Conti, Babuk, LockBit
-<!-- _class: lead -->
+<!--
+_class: lead
+header: 'Ransomware examples'
+-->
 
 ---
 
@@ -310,11 +330,14 @@ Por ejemplo: nosotros hemos detectado el "modus operandi" asociado a APT41 varia
 
 > [The organizational structure of ransomware threat actor groups is evolving before our eyes](https://www.coveware.com/blog/2025/4/29/the-organizational-structure-of-ransomware-threat-actor-groups-is-evolving-before-our-eyes)
 > [The New Ransomware Groups Shaking Up 2025](https://thehackernews.com/2025/03/the-new-ransomware-groups-shaking-up.html)
+> [Ransomware groups in 2026: who is active, how they operate and how to track them](https://www.cyfirma.com/cyberpedia/ransomware-groups/)
 
 <!--
-Fijaos que no hay tantas variantes de ransomware: solo unas pocas familias. Fijas también en que cambian muy rápidamente: de las 10 variantes más usadas, 5 han aparecido en los últimos 3 meses y otras 5 han desaparecido. Es un mundo que cambia MUY RAPIDAMENTE
+Notice that there are not that many ransomware variants: only a few families. Notice also that they change very fast: of the 10 most used variants, 5 appeared in the last 3 months and another 5 disappeared. It is a world that changes VERY FAST
 
-¿Cómo es que hay tan pocas variantes de ransomware?
+Why are there so few ransomware families?
+
+Because the code of several big families has leaked, and new groups reuse it: Babuk's source code (2021), Conti's source code (2022) and the LockBit 3.0 builder (2022). Many "new" ransomware families are rebranded versions of these
 -->
 
 ## Venus
@@ -328,38 +351,38 @@ Old ransomware, code can be examined:
 
 ![bg left:40% w:100%](images/ransomware/ransomware-conti-leak.png)
 
-The most active RaaS group during 2022
+The most active RaaS group during 2021 and early 2022
 
 On August, 2021, a disgruntled member of the Conti ransomware program [leaked the manuals and technical guides used by the Conti gang to train affiliate members](https://threatpost.com/affiliate-leaks-conti-ransomware-playbook/168442/)
 
-On February 2022, the war in Ukraine divided the group between supporters of each side and a new leak ocurred. [Check all four parts of this article](https://krebsonsecurity.com/2022/03/conti-ransomware-group-diaries-part-i-evasion/)
+On February 2022, the war in Ukraine divided the group between supporters of each side and a new leak occurred. [Check all four parts of this article](https://krebsonsecurity.com/2022/03/conti-ransomware-group-diaries-part-i-evasion/)
 
-Shortly after that, the group disappeared
+Shortly after that, in May 2022, the group disappeared
 
 <!--
-En la imagen hay una parte de los manuales, traducidos al inglés. El material original tiene los manuales solo en ruso.
+The image shows part of the manuals, translated into English. The original material has the manuals only in Russian.
 
-No hace falta un gran conocimiento técnico para llevar a cabo un ataque de ransomware: puedes comprar el malware y los manuales detallados, y ofrecen un "servicio técnico de cibercriminales" para ayudarte a usarlo. Luego, desarrolladores y atacantes van a medias.
+You do not need much technical knowledge to carry out a ransomware attack: you can buy the malware and detailed manuals, and they offer "cybercriminal tech support" to help you use it. Then developers and attackers share the profits.
 
-Fíjate: de esta manera, un desarrollador de ransomware no se expone y es poco probable que se le pueda detener algún día. 
+Notice: this way, a ransomware developer is not exposed, and it is unlikely that they will ever be arrested.
 -->
 ---
 
 ![center w:20em](images/ransomware/babuk-leaks.png)
 
-> Check: <https://ransomwatch.telemetry.ltd/#/profiles?id=conti>
+> Check: <https://www.ransomware.live/>
 > Alternative: <https://darkfeed.io/ransomgroups/>
 
 <!--
-Ejemplo de una página web de un grupo de atacantes que ha tenido mucho éxito durante 2021: Babyk/Babuk. Aquí se pueden ver sus últimos ataques con éxito y la amenaza de publicar los datos robrados.
+Example of the web page of a very successful group during 2021: Babyk/Babuk. Here you can see their latest successful attacks and the threat to publish the stolen data.
 
-Estos grupos tienen páginas en la dark web que son visitable con Tor o similares
+These groups have pages in the dark web that can be visited with Tor or similar
 
-- Los investigadors conocen estas páginas
-- Los grupos de atacantes conocen estas páginas
-- Si tu información está ahí, es necesario darla como comprometida
-- En enlace propuesto https://www.ransomwatch.org/ (gestionado por investigadores de seguridad) hace capturas periódicas de las páginas de muchos grupos conocidos que tienen sus páginas en .onion
-- Podéis encontrar "List of ransomware groups" en varios sitios. Los enlaces dejan de funcionar a menudo
+- Researchers know these pages
+- Attacker groups know these pages
+- If your information is there, you must consider it compromised
+- The proposed link https://www.ransomware.live/ (run by security researchers) periodically tracks the .onion pages of many known groups
+- You can find a "List of ransomware groups" in several places. The links often stop working
 -->
 
 
@@ -379,15 +402,15 @@ Modern Ransomware and exfiltration
 1. It will encrypt the second ChaCha8 key using the first key and nonce. After that, the first key is then encrypted using the encrypted second key and nonce.
 1. This encrypted first key is treated as the Elliptic-curve Diffie–Hellman (ECDH) private key for the local machine.
 1. It generates a shared secret using the local private key and the author’s hard-coded public key.
-1. This shared secret goes thorugh a SHA256 hashing algorithm to generate 2 ChaCha8 keys, which are used to encrypt files later.
+1. This shared secret goes through a SHA256 hashing algorithm to generate 2 ChaCha8 keys, which are used to encrypt files later.
 1. In order to be able to decrypt files, Babuk stores the local public key in the file `ecdh_pub_k.bin` in the APPDATA folder.
 
 ---
 
 1. Using FindFirstFileW and FindNextFileW calls, it goes through each directory to look for files and sub-directories.
-1. Babuk only goes down 16 directory layers deep, so it potentially does not encrypt every single folders in the drive to save time.
-1. For small files that are les than 41943040 bytes or roughly 41 MB in size, the file is mapped entirely and encrypted with ChaCha8 two times.
-1. With large files, encryption is a bit different. To save time, the entire file is divided into three equally-large regions. For each of these regions, only the first 10485760 bytes or 10 MB will be encrypted.
+1. Babuk only goes down 16 directory layers deep, so it potentially does not encrypt every single folder in the drive to save time.
+1. For small files that are less than 41943040 bytes (40 MiB) in size, the file is mapped entirely and encrypted with ChaCha8 two times.
+1. With large files, encryption is a bit different. To save time, the entire file is divided into three equally-large regions. For each of these regions, only the first 10485760 bytes (10 MiB) will be encrypted.
 1. Babuk uses the two ChaCha8 keys generated from the ECDH shared secret’s SHA256 hash as the encrypting keys and the first 12 bytes of the shared secret as nonce.
 
 ---
@@ -427,7 +450,7 @@ Steps:
 
 The blog is in the Dark Web (onion) and the address changes frequently
 
-> https://ransomwatch.telemetry.ltd/#/INDEX
+> https://www.ransomware.live/
 
 ---
 
@@ -443,25 +466,30 @@ The mastermind behind LockBit, one of the most prolific and damaging ransomware 
 - Cyber extortion is less anonymous:
     - [Black Basta exposed: A look at a cybercrime data leak](https://intel471.com/blog/black-basta-exposed-a-look-at-a-cybercrime-data-leak)
     - [NCA published the identities of key Lockbit affiliates](https://www.nationalcrimeagency.gov.uk/news/lockbit-leader-unmasked-and-sanctioned)
-    - [Snowfake was identified and arrested in October](https://www.wired.com/story/connor-moucka-snowflake-hack-arrest-extradition/)
+    - [Snowflake hacker was identified and arrested in October 2024](https://www.wired.com/story/connor-moucka-snowflake-hack-arrest-extradition/)
 - Supply chain is under constant threat of disturbance.
 
 > https://www.coveware.com/blog/2025/4/29/the-organizational-structure-of-ransomware-threat-actor-groups-is-evolving-before-our-eyes
 
 # Managing an incident
-<!-- _class: lead -->
+<!--
+_class: lead
+header: 'Managing an incident'
+-->
 
 ---
 
+1. **Preparation**: plans, playbooks, contacts, tested backups... before anything happens
 1. **Identification**: what happened?
-1. **Containment**: Examples: isolate the network segment that is under attack; temporary fixes to allow systems to be used in production; rebuild clean systems
+1. **Containment**: Examples: isolate the network segment that is under attack; temporary fixes to allow systems to be used in production
 1. **Eradication**: remove malware from all affected systems; change passwords
-1. **Recovery**: bring affected production systems back online carefully
+1. **Recovery**: rebuild clean systems and bring them back online carefully
+1. **Lessons learned**: what should we change?
 
 ![bg right:40% w:90%](images/ransomware/incident-management.png)
 
 > https://www.eccouncil.org/cybersecurity-exchange/incident-handling/what-is-incident-response-life-cycle/
-> https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r2.pdf
+> [NIST SP 800-61 Rev. 3](https://doi.org/10.6028/NIST.SP.800-61r3), 2025 (replaces Rev. 2, aligned with NIST CSF 2.0)
 
 ## What happened?
 
@@ -471,7 +499,7 @@ The mastermind behind LockBit, one of the most prolific and damaging ransomware 
 - Is there any persistence? Are the attackers still in the system?
 - Can we recover normal operations? Are backups working?
 - Was there any data exfiltration?
-- Do we need a public communication?
+- Do we need a public communication? Legal deadlines: GDPR (72 h for personal data breaches), NIS2 (24 h early warning). In Spain, report to INCIBE-CERT / police
 
 ![bg left:40% height:100%](images/actors/critical-thinking.jpg)
 
@@ -506,10 +534,12 @@ Image: https://s3-us-west-2.amazonaws.com/courses-images-archive-read-only/wp-co
 ## Defense against ransomware
 <!-- _class: smaller-font -->
 
-- Backup your assests!
-- **Not in the same machine**
+- Backup your assets!
+- **Not in the same machine**: offline or immutable copies
+- **Test that you can restore** them
+- Patch Internet-facing devices (VPN, firewalls) and use MFA
 - Train your employees not to open suspicious links
-- Good enpoint protection
+- Good endpoint protection
 
 ![bg right:60% w:100%](images/ransomware/3-2-1-backup-rule.png)
 
@@ -521,17 +551,17 @@ Image: https://s3-us-west-2.amazonaws.com/courses-images-archive-read-only/wp-co
 
 1. Encrypt data -> Pay to recover your data
 1. Data exfiltration -> Pay to keep your data private
-1. Reputation damage -> Pay to not make the compromise public
+1. Extra pressure (DDoS, contacting your customers, partners or regulators) -> Pay to make it stop
 
 ![center](images/ransomware/unplanned-backup.png)
 
 > https://www.sentinelone.com/cybersecurity-101/what-is-triple-extortion/
-> https://news.sky.com/story/who-are-scattered-spider-the-infamous-young-hacking-group-linked-to-mands-cyber-attack-13358559    
+> https://news.sky.com/story/who-are-scattered-spider-the-infamous-young-hacking-group-linked-to-mands-cyber-attack-13358559
 
 <!--
-Dado que los atacantes han visto que se reducen sus ganancias porque las empresas están usando sus backups...
+Since attackers have seen their profits go down because companies are using their backups...
 
-Han decidido que harán extorsión con los datos. Algunos grupos, como Babyk, han anunciado (abril 2021) que no cifrarán más, que se limitarán a robar información y amenazar con publicarla
+They decided to extort with the data. Some groups, like Babyk, announced (April 2021) that they would not encrypt anymore: they would just steal information and threaten to publish it
 -->
 
 
@@ -542,7 +572,7 @@ Call a professional negotiator: they will
 
 Learn from the attackers
 
-What did they got?
+What did they get?
 
 Ask for proof of exfiltration
 
@@ -556,21 +586,25 @@ Reduce the money request
 > https://www.lmgsecurity.com/ransomware-negotiation-dos-and-donts/
 > https://analyst1.com/blog-negotiating-with-lockbit-uncovering-the-evolution-of-operations-and-newly-established-rules/
 
-![bg saturate:0.5](https://www.openside.group/wp-content/uploads/2015/05/236.jpg)
 
 # Recommendations and references
-<!-- _class: lead -->
+<!--
+_class: lead
+header: ''
+-->
+
 
 ## Recommendations
+<!-- _class: smaller-font -->
 
 - Ransomware is only the last step of the attack:
     - Aim to detect the first steps
     - Train your employees at least for phishing
     - Keep your response team trained
     - Consider using external help
-- Ransomware uses state-of-the-art encryption mechanisms: **files cannot be decrypted without paying the attacker**
+- Ransomware uses state-of-the-art encryption mechanisms: **files usually cannot be decrypted without the attacker's key**. Check <https://www.nomoreransom.org/> just in case. And paying does not guarantee anything
 - Backup your files: https://www.coveware.com/blog/2023/1/19/improved-security-and-backups-result-in-record-low-number-of-ransomware-payments
-    - Do not store the backup in the same machine or it will be encrypted as well!
+    - Do not store the backup in the same machine or it will be encrypted as well! Keep offline or immutable copies and test them
 - After a ransomware event, **check carefully if the attacker is still inside!**
 
 ## References
@@ -580,6 +614,7 @@ Reduce the money request
 - [Reverse engineering of PLAY ransomware](https://chuongdong.com/reverse%20engineering/2022/09/03/PLAYRansomware/)
 - [The organizational structure of ransomware threat actor groups is evolving before our eyes](https://www.coveware.com/blog/2025/4/29/the-organizational-structure-of-ransomware-threat-actor-groups-is-evolving-before-our-eyes)
 - [The New Ransomware Groups Shaking Up 2025](https://thehackernews.com/2025/03/the-new-ransomware-groups-shaking-up.html)
+- [Ransomware groups in 2026: who is active, how they operate and how to track them](https://www.cyfirma.com/cyberpedia/ransomware-groups/)
 
 
 # ¡Gracias!
