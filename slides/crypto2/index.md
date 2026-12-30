@@ -75,7 +75,7 @@ Intereses:
 
 Es muy recomendable seguir los enlaces que aparecen en la presentación
 
-[![Licencia de Creative Commons](../images/generic/cc-by-88x31.png)](https://creativecommons.org/licenses/by/4.0/)
+[![Licencia de Creative Commons](../images/generic/cc-by-sa-88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ![bg right:40% w:100%](../images/guia-transparencias.png)
 

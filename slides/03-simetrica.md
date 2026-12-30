@@ -18,6 +18,10 @@ math: mathjax
 	/* section footer { display: none; } */
 </style>
 
+<!--
+Nota: este tema suelo presentarlo en DOS sesiones, cortando después de ChaCha
+-->
+
 # Cifrado simétrico o de clave secreta
 <!-- _class: first-slide -->
 
