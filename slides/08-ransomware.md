@@ -580,6 +580,8 @@ Gain time
 
 Reduce the money request
 
+![bg opacity:0.2](images/generic/anom-person.jpg)
+
 > https://edition.cnn.com/2021/07/13/tech/ransomware-negotiations/index.html
 > https://searchsecurity.techtarget.com/feature/Ransomware-negotiations-An-inside-look-at-the-process
 > https://www.newyorker.com/magazine/2021/06/07/how-to-negotiate-with-ransomware-hackers
