@@ -47,8 +47,8 @@ las funciones de hash
 
 1. [Funciones de hash](#4)
 1. [Ejemplos de aplicaciones](#23)
-1. [Aplicación: cadena de custodia](#36)
-1. [Resumen y referencias](#44)
+1. [Aplicación: cadena de custodia](#37)
+1. [Resumen y referencias](#45)
 
 # Funciones de hash
 <!--
@@ -466,15 +466,21 @@ Hoy se prefiere un modo de **cifrado autenticado (AEAD)** que lo hace todo a la 
 - Usado en TLS hasta la versión 1.2 con CBC. TLS 1.3 solo permite AEAD
 - Vulnerable a ataques de *padding oracle* (Lucky13, POODLE): [Padding oracle attack](https://en.wikipedia.org/wiki/Padding_oracle_attack)
 
-<!-- ## Merkle Hash tree
+## Árbol de Merkle
+
+![bg right:45% w:95%](images/hashes/Hash_Tree.svg)
 
 Si un archivo grande cambia a menudo y hay que calcular su hash cada vez, llevará mucho tiempo
 
-Solución: calcular hash solo de los bloques que cambien, y agruparlos en un árbol
+Solución: dividirlo en bloques, calcular el hash de cada bloque y agruparlos por parejas en un árbol hasta llegar a un único hash, la **raíz**
+
+- Si cambia un bloque, solo hay que recalcular los hashes de su rama
+- Para demostrar que un bloque forma parte del conjunto basta con $\log_2(n)$ hashes
 
 Permite firmar bases de datos, discos... de forma eficiente
 
-![center w:35em](images/hashes/Hash_Tree.svg)
+<!--
+Ralph Merkle, 1979. Los árboles de Merkle se usan en Git, en sistemas de ficheros (ZFS, Btrfs), en las descargas P2P (BitTorrent), en Certificate Transparency (tema 7), en las firmas post-cuánticas basadas en hash como SLH-DSA (tema 10) y en Bitcoin para resumir las transacciones de cada bloque (anexo A3)
 -->
 
 ## Blockchain

@@ -33,16 +33,19 @@ En esta presentación vamos a hablar de productos comerciales para explorar sus 
 
 Esta presentación no está apoyada por ninguno de estos productos comerciales, ni los respalda, ni los critica
 
-Toma tus propias decisiones
+Simplemente aprovecha estos casos para hablar sobre comunicación en cyberseguridad, DRM, actualizaciones, implementación de medidas de seguridad...
 
 # Bambu Labs
-<!-- _class: lead -->
+<!--
+_class: lead
+title: Bambu Labs
+-->
 
 Reinventar la rueda, comunicación de la seguridad, actualizaciones de dispositivos
 
 ## Impresoras 3D
 
-![bg right](../images/cases/printer.jpg.png)
+![bg right](images/cases/printer.jpg.png)
 
 Existen varias marcas: Anycubic, Elegoo, BambuLabs...
 
@@ -57,7 +60,7 @@ Vamos ver un caso que sucedió en enero de 2025 con el ecosistema de BambuLabs
 - Filamento de terceros
 - Periféricos de terceros
 
-![center w:30em](../images/cases/BambuEcosystem.png)
+![center w:30em](images/cases/BambuEcosystem.png)
 
 <!--
 
@@ -92,7 +95,7 @@ Puedes conectar a la la impresora:
 - Todo firmado digitalmente por la cloud o Bambu Connect
 - Filamento de terceros aún permitido
 
-![center w:30em](../images/cases/BambuEcosystem2.png)
+![center w:30em](images/cases/BambuEcosystem2.png)
 
 ## El anuncio provocó "una revuelta" en la comunidad
 
@@ -133,7 +136,7 @@ O cómo tener un problema reputacional cuando intentas solucionar un problema de
 - No hubo comunicación previa con terceros afectados: [Panda](https://biqu3d.com/blogs/news/pandas-love-bamboo), [Orca](https://github.com/SoftFever/OrcaSlicer/pull/8103#issuecomment-2612855023)
 - Comunicación deficiente: [Bambu's Gaslighting Masterclass: Denying their own documented restrictions ](https://www.youtube.com/watch?v=W6MybDJfmmY)
 
-![bg right:15% h:100%](../images/cases/youtubers-rant.png)
+![bg right:15% h:100%](images/cases/youtubers-rant.png)
 
 ---
 <!-- _class: smaller-font -->
@@ -146,19 +149,19 @@ Los equipos de seguridad necesitamos comunicar conceptos complejos a gente que n
 - Comunicar sin alarmar
 - Dificultades añadidas en entornos internacionales
 
-![bg left](../images/cases/softskills.png)
+![bg left](images/cases/softskills.png)
 
 
 > [The myth of "soft skills": Why intelligence teams need strong communicators](https://redcanary.com/blog/threat-intelligence/strong-communicators/)
 > [The Essential Soft Skills that Cybersecurity Professionals Need to Succeed](https://www.eccu.edu/blog/cybersecurity/soft-skills-cybersecurity-professionals/   )
 > [Mind the Tech Gap Addressing the Conflicts between IT and Security Teams](https://www.routledge.com/Mind-the-Tech-Gap-Addressing-the-Conflicts-between-IT-and-Security-Teams/Robinson/p/book/9781032206172)
 
-## ¿Reamente es necesario?
+## ¿Realmente es necesario?
 
-[![center w:40em](../images/cases/printing-penises.png)](https://www.reddit.com/r/BambuLab/comments/1i3euzi/comment/m7m6ar2/)
+[![center w:40em](images/cases/printing-penises.png)](https://www.reddit.com/r/BambuLab/comments/1i3euzi/comment/m7m6ar2/)
 
 ---
-![center](../images/cases/anycubic-hacked.png)
+![center](images/cases/anycubic-hacked.png)
 
 > [Someone is hacking 3D printers to warn owners of a security flaw ](https://www.bitdefender.com/en-au/blog/hotforsecurity/someone-is-hacking-3d-printers-to-warn-owners-of-a-security-flaw)
 > [Over 3,700 exposed 3D printers open to remote attackers](https://www.csoonline.com/article/566223/over-3700-exposed-3d-printers-open-to-remote-attackers.html?ref=blog.bambulab.com)
@@ -178,7 +181,7 @@ Los equipos de seguridad necesitamos comunicar conceptos complejos a gente que n
 > [The Rise of IoT Attacks: Endpoint Protection Via Trending Technologies](https://www.eccouncil.org/cybersecurity-exchange/ethical-hacking/the-rise-of-iot-attacks-endpoint-protection-via-trending-technologies/)
 
 
-![bg left](../images/cases/smarthome.png)
+![bg left](images/cases/smarthome.png)
 
 <!-- background: https://www.investopedia.com/terms/s/smart-home.asp -->
 
@@ -214,7 +217,7 @@ Propuestas:
 
 ---
 
-![bg left:60% w:100%](../images/cases/firmware-update.png)
+![bg left:60% w:100%](images/cases/firmware-update.png)
 
 - Integridad y autenticidad... con y sin un atacante con capacidades cuánticas
 - Posibilidad de volver atrás
@@ -226,9 +229,9 @@ Propuestas:
 ---
 <!-- _class: with-success -->
 
-Fases recomendadas por el CCN/CERT para la migración a [sistemas de criptografía post-cuántica](../10-postcuantica.html)
+Fases recomendadas por el CCN/CERT para la migración a [sistemas de criptografía post-cuántica](10-postcuantica.html)
 
-![center w:35em](../images/quantum/migracion.png)
+![center w:35em](images/quantum/migracion.png)
 
 La recomendación del CCN/CERT es acabar la fase 1 **durante 2025**
 
@@ -240,7 +243,7 @@ La recomendación del CCN/CERT es acabar la fase 1 **durante 2025**
 - Bambu Connect (una aplicación que instalas en tu PC) **incluye la clave privada de Bambu** para poder hacer firmas digitales
 - Al día siguiente de presentar Bambu Connect... [Bambu Connect’s Authentication X.509 Certificate And Private Key Extracted](https://hackaday.com/2025/01/19/bambu-connects-authentication-x-509-certificate-and-private-key-extracted/)
 
-[![center](../images/cases/bambu-private.png)](https://hackaday.com/2025/01/19/bambu-connects-authentication-x-509-certificate-and-private-key-extracted/)
+[![center](images/cases/bambu-private.png)](https://hackaday.com/2025/01/19/bambu-connects-authentication-x-509-certificate-and-private-key-extracted/)
 
 ---
 
@@ -282,7 +285,10 @@ Estado actual de la situación... uso de un modo desarrollador sin seguridad
 - No reinventes la rueda, usa soluciones conocidas: OAuth, claves público/privadas, cifrado extremo-a-extremo...
 
 # Supernote
-<!-- _class: lead -->
+<!--
+_class: lead
+title: Supernote
+-->
 
 Seguridad física de dispositivos, DRM, DLP
 
@@ -294,7 +300,7 @@ Varias marcas: reMarkable, Supernote, Boox, Kindle...
 
 Vamos a estudiar el caso de Supernote
 
-![bg right](../images/cases/supernote.png)
+![bg right](images/cases/supernote.png)
 
 ## Problemas de seguridad
 
@@ -341,13 +347,13 @@ High-Bandwidth Digital Content Protection (HDCP) funciona cifrando la señal dig
 
 ---
 
-![center w:35em](../images/cases/hdcp.png)
+![center w:35em](images/cases/hdcp.png)
 
 > https://www.cablematters.com/Blog/HDMI/what-is-hdcp-the-complete-guide
 
 ---
 
-![bg left](../images/cases/streaming.png)
+![bg left](images/cases/streaming.png)
 
 El proceso finciona de una forma similar en el streaming de video: el video está cifrado, y como cliente pides de clave de descifrado al gestor de derechos (DRM), y solo te devolverá la clave de descifrado después de comprobar tu identidad y permisos
 
@@ -355,7 +361,7 @@ El proceso finciona de una forma similar en el streaming de video: el video est�
 
 ## DRM en documentos
 
-![center w:20em](../images/cases/drm.png)
+![center w:20em](images/cases/drm.png)
 
 - Prueba que el cliente ha pagado por acceder al documento
 - Que el cliente está utilizando una aplicación visora permitida
@@ -378,7 +384,7 @@ Diferentes documentos del mismo usuario y dentro del mismo dispositivo tendrán 
 > [Complete guide on ePUB DRM security](https://kitaboo.com/epub-drm-security-guide/#adobes-drm)
 > [EPUB 3.3. W3C Recommendation 27 March 2025](https://www.w3.org/TR/epub-33/#sec-container-metainf-encryption.xml)
 
-![bg right:40% w:100%](../images/cases/epub-drm.png)
+![bg right:40% w:100%](images/cases/epub-drm.png)
 
 ---
 
@@ -395,9 +401,9 @@ Diferentes documentos del mismo usuario y dentro del mismo dispositivo tendrán 
 
 ---
 
-Finalmente, es habitual que los documentos incluyan marcas invisibles (*watermarking*) para identificar quién publicó un documento que no debería publicarse. Más información en la [sesión de estagonografía](../09-esteganografia.html)
+Finalmente, es habitual que los documentos incluyan marcas invisibles (*watermarking*) para identificar quién publicó un documento que no debería publicarse. Más información en la [sesión de estagonografía](09-esteganografia.html)
 
-![center](../images/stego/stego-beach.jpg)
+![center](images/stego/stego-beach.jpg)
 
 ## Gestión de información confidencial: DLP en empresas
 
@@ -443,7 +449,7 @@ Si las comunicaciones van cifradas... ¿cómo sabe la empresa qué documentos es
 ## SSL inspection
 <!-- _class: smaller-font  -->
 
-![center w:25em](../images/cases/ssl-inspection.png)
+![center w:25em](images/cases/ssl-inspection.png)
 
 - Es, literalmente, un ataque man-in-the-middle: el firewall empresarial se pone entre tú y el banco y se hace pasar por el banco
     - La empresa ha instalado en tu PC su propio certificado como Root-CA

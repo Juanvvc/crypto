@@ -34,7 +34,11 @@ Juan Vera del Campo
    - [TLS](../A2-protocolos.html)
 1. [Sistemas de autenticación](../11-autenticacion.html)
 1. [Anonimato](../12-anonimato.html)
-1. [Business Email Compromise](../13-bec.html)
+1. *Última sesión, según interés y tiempo*
+   - [Business Email Compromise](../13-bec.html)
+   - [BambuLabs y Supernote](../A6-casospracticos.html)
+   - [Criptografías Post-cuántica](../10-postcuantica.html)
+
 
 # Presentación
 <!-- _class: lead -->

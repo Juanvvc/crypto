@@ -16,6 +16,8 @@ math: mathjax
     the YAML header: section: | */
 </style>
 
+<!-- Nota: esta presentación se puede hacer durante la primera sesión, aunque durante los últimos años he preferido hacer directamente 02-cifrado en la primera sesión -->
+
 # Conceptos básicos de la criptografía
 <!-- _class: first-slide -->
 

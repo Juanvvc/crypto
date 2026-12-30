@@ -21,6 +21,9 @@ math: mathjax
  	}
 </style>
 
+<!-- Nota: esta presentación es un resumen de los temas 02, 03, 04 y 05 y funciona como resumen de la asignatura "Criptografía y Teoría de Códigos" -->
+
+
 # Sistemas de cifrado
 <!-- _class: first-slide -->
 
