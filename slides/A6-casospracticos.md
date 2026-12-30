@@ -1,6 +1,6 @@
 ---
 marp: true
-title: Criptografía - Casos Prácticos
+title: Criptografía - Casos prácticos
 author: Juan Vera
 paginate: true
 keywords: casos prácticos,autenticación,drm,dlp,supernote,bambu,bambulabs
@@ -15,7 +15,7 @@ theme: marp-viu
     the YAML header: section: | */
 </style>
 
-# Casos Prácticos
+# Casos prácticos
 <!-- _class: first-slide -->
 
 Juan Vera del Campo

@@ -100,14 +100,15 @@ Y se dieron cuenta: se puede extender la misma idea para solucionar todo lo dem�
 
 ## Criptografía de clave pública / asimétrica
 
+![center w:25em](images/asimetrica/asimetrica.svg)
+
+
 Cada persona tiene dos claves:
 
-- $pk$: clave pública, todos la conocen
-- $sk$: clave secreta, **nadie más la conoce**
+- $pk$: clave pública de una persona, todos la conocen
+- $sk$: clave privada. Solo el propietario la conoce, **nadie más puede conocer mi clave privada, ni siquiera las personas con las que hablo**
 
 Hay una relación matemática entre ambas: no puedes escogerlas al azar. Pero si conoces la pública, no puedes calcular la privada en un tiempo razonable
-
-![bg right:40% w:90%](images/asimetrica/Public_key_encryption.svg)
 
 > Nota: usaremos "criptografía de clave pública" siempre en vez de "asimétrica", para no confundirnos con la "criptografía simétrica"
 

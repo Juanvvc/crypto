@@ -64,11 +64,12 @@ Hoy veremos como solucionarlo:
 <!-- _class: cool-list toc -->
 
 1. [Confidencialidad computacional](#4)
-1. [Cifrado de flujo](#17)
-1. [ChaCha20](#32)
-1. [Cifrado de bloque](#42)
-1. [Cifrado AES](#50)
-1. [Resumen y referencias](#77)
+1. [Criptogafía simétrica](#15)
+1. [Cifrado de flujo](#19)
+1. [ChaCha20](#34)
+1. [Cifrado de bloque](#44)
+1. [Cifrado AES](#52)
+1. [Resumen y referencias](#79)
 
 # Confidencialidad computacional
 <!-- _class: lead
@@ -229,6 +230,27 @@ La amenaza conocida que puede modificar el calendario es la **computación cuán
 https://csrc.nist.gov/projects/post-quantum-cryptography
 
 -->
+
+# Criptografía simétrica
+<!--
+_class: lead
+header: 'Criptografia simétrica'
+-->
+
+## Criptografía simétrica o de clave secreta (SKC)
+<!-- _class: with-info -->
+
+![center w:20em](images/simetrica/simetrica.svg)
+
+- Ventajas: muy rápido
+- Desventajas: ¿cómo compartimos la clave?
+- Ejemplos actuales: AES, ChaCha
+- Ejemplos rotos u obsoletos: RC4, DES, 3DES
+
+Una sola clave cifra y descifra. **Ambas partes tienen que conocer la clave**
+
+
+<!-- Se llama cifrado simétrico o de clave secreta porque cifrar y descifrar es lo mismo, y con la misma clave, que tiene que permanecer secreta para todas las personas que no estén en la conversación -->
 
 ## Criptografía simétrica: tipos
 
