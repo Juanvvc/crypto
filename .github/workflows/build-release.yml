@@ -3,7 +3,10 @@ name: Build release
 on:
   push:
     tags:
-      - '[0-9][0-9][0-9][0-9]*'
+      - 'v[0-9][0-9][0-9][0-9]*'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -21,7 +24,7 @@ jobs:
       - name: Marp Build PDF (slides folder)
         uses: docker://marpteam/marp-cli:v3.4.0
         with:
-          args: -I slides/ -o release/ --no-config --theme marp-viu --theme-set slides-support/slides/themes -pdf --allow-local-files --html --pdf-notes
+          args: -I slides/ -o release/ --no-config --theme marp-viu --theme-set slides-support/slides/themes --pdf --allow-local-files --html --pdf-notes
         env:
           MARP_USER: root:root
 
@@ -35,4 +38,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME presentación en PDF" \
             --notes "Presentación en formato PDF de Criptografía, version $GITHUB_REF_NAME" \
-            "release/$GITHUB_REF_NAME-securecoding.zip"
+            "release/$GITHUB_REF_NAME-cripto.zip"
