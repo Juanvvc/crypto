@@ -1,12 +1,10 @@
 .DS_Store
 build
-slides/Makefile.remote
-slides/*pdf
+release
 **.swp
 notas.txt
 refs
 .ipynb_checkpoints
-push
 
 # Claude Code: estado local de la herramienta
 .claude/

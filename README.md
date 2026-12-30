@@ -81,6 +81,12 @@ make
 
 # Alternativamente, para crear PDFs en el directorio build
 make pdfs
+
+# Crea la release para el curso de confidencialidad/autenticación
+# Archivos .zip en el directorio release
+make relase-crypto1
+make relase-crypto2
+
 ```
 
 Mira también la sección "GitHub Actions" para una actualización automática de la web y los PDFs.
